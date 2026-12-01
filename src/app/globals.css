@@ -1544,7 +1544,9 @@ html[data-af-vt] header.sticky::before {
    as PDF" drops the site chrome and the on-screen buttons, and shows the
    print-only BYU / AI Foundry line in their place so the PDF is still branded.
    Any link a printed sheet needs is written out as its URL in the copy, since
-   the buttons do not print. The sizes below keep each sheet to one Letter page. */
+   the buttons do not print. The sizes below keep each sheet to one Letter page;
+   the schools page's paste-in paragraph is screen-only (no-print), since it
+   repeats the sheet and cannot be pasted from paper. */
 .print-only {
   display: none;
 }
@@ -1565,12 +1567,24 @@ html[data-af-vt] header.sticky::before {
     padding: 0 !important;
   }
   .print-sheet h1 {
+    margin-top: 6pt !important;
     font-size: 24pt !important;
   }
   .print-sheet h2 {
-    margin-top: 12pt !important;
+    margin-top: 10pt !important;
     font-size: 13pt !important;
     break-after: avoid;
+  }
+  .print-sheet p,
+  .print-sheet ul,
+  .print-sheet table {
+    margin-top: 4pt !important;
+  }
+  .print-sheet li {
+    margin-top: 2pt !important;
+  }
+  .print-sheet .host-line {
+    margin-top: 12pt !important;
   }
   .print-sheet p,
   .print-sheet li,
@@ -1579,11 +1593,8 @@ html[data-af-vt] header.sticky::before {
     line-height: 1.4 !important;
   }
   .print-sheet td {
-    padding-top: 3pt !important;
-    padding-bottom: 3pt !important;
-  }
-  .print-sheet blockquote {
-    break-inside: avoid;
+    padding-top: 2pt !important;
+    padding-bottom: 2pt !important;
   }
   .print-sheet table {
     break-inside: avoid;

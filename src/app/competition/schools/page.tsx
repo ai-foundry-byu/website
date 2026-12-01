@@ -60,6 +60,7 @@ export default function SchoolsPage() {
               For your colleagues, this page: <a href="/competition/schools">aifoundry.byu.edu/competition/schools</a>.
             </p>
             <blockquote
+              className="no-print"
               style={{ ...body, margin: "14px 0 0", padding: "14px 18px", background: "var(--surface-recessed)", borderLeft: "3px solid var(--navy)" }}
             >
               The AI Foundry at BYU Marriott is hosting the MBA Full-Stack Product Builder Case Competition, March 3 to 5,

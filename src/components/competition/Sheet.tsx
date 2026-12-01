@@ -113,7 +113,7 @@ export function DateTable({ rows = KEY_DATES, title = "Dates" }: { rows?: [strin
 
 export function HostLine({ children }: { children?: React.ReactNode }) {
   return (
-    <p style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
+    <p className="host-line" style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
       Hosted by the AI Foundry, an experiential learning experience for MBA and undergraduate students within the BYU
       Marriott Strategy Program. {children}Questions: <a href="mailto:scott.murff@byu.edu">scott.murff@byu.edu</a>
     </p>
