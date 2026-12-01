@@ -3,14 +3,13 @@ import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { Button } from "@/components/ds/Button"
 import { PrintLink } from "@/components/competition/PrintLink"
-import { Bullets, DATES, DateTable, HostLine, SheetHead, body, h2, mailto } from "@/components/competition/Sheet"
+import { Bullets, DATES, sheetMetadata, DateTable, HostLine, SheetHead, body, h2, mailto } from "@/components/competition/Sheet"
 
-export const metadata: Metadata = {
-  title: "Sponsor the MBA Full-Stack Product Builder Case Competition",
-  description:
-    "March 3 to 6, 2027. Twelve teams of two MBA students build a working AI product in 36 hours and demo it for judges at BYU. Sponsors fund the prize pool and meet the teams. Hosted by the AI Foundry at BYU Marriott.",
-  alternates: { canonical: "/competition/sponsors" },
-}
+export const metadata: Metadata = sheetMetadata(
+  "sponsors",
+  "Sponsor the MBA Full-Stack Product Builder Case Competition",
+  "March 3 to 6, 2027. Twelve teams of two MBA students build a working AI product in 36 hours and demo it for judges at BYU. Sponsors fund the prize pool and meet the teams. Hosted by the AI Foundry at BYU Marriott.",
+)
 
 export default function SponsorsPage() {
   return (
@@ -42,18 +41,15 @@ export default function SponsorsPage() {
                 "Your employees may serve as team advisors.",
               ]}
             />
-            <p style={body}>
-              Most of all, you see MBA students who can build with AI, not just pitch it, and you see the work up close.
-            </p>
+            <p style={body}>You see, up close, MBA students who can build with AI, not just pitch it.</p>
 
             <h2 style={h2}>The ask</h2>
             <p style={body}>
               We are looking for four sponsors at $3,000 each. Together that funds the $10,000 prize pool, plus lunch and
-              event costs. In-kind support, such as API credits or technology for the teams, is also welcome. Any
-              sponsorship agreement is signed by BYU, not by students.
+              event costs. In-kind support, such as API credits or technology for the teams, is also welcome.
+              Sponsorship agreements are made with BYU.
             </p>
 
-            <h2 style={h2}>Dates</h2>
             <DateTable />
 
             <div className="no-print" style={{ marginTop: "32px" }}>

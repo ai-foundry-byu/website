@@ -1541,9 +1541,20 @@ html[data-af-vt] header.sticky::before {
 }
 
 /* Competition one-pagers (/competition/sponsors, /judges, /schools): "Print / Save
-   as PDF" drops the site chrome and the on-screen buttons. Link text on these
-   pages is the full URL, so a printed sheet still says where to go. */
+   as PDF" drops the site chrome and the on-screen buttons, and shows the
+   print-only BYU / AI Foundry line in their place so the PDF is still branded.
+   Any link a printed sheet needs is written out as its URL in the copy, since
+   the buttons do not print. The sizes below keep each sheet to one Letter page. */
+.print-only {
+  display: none;
+}
 @media print {
+  @page {
+    margin: 0.5in;
+  }
+  .print-only {
+    display: block !important;
+  }
   body:has(.print-sheet) > header,
   body:has(.print-sheet) header.sticky,
   body:has(.print-sheet) footer,
@@ -1554,7 +1565,22 @@ html[data-af-vt] header.sticky::before {
     padding: 0 !important;
   }
   .print-sheet h1 {
-    font-size: 30pt !important;
+    font-size: 24pt !important;
+  }
+  .print-sheet h2 {
+    margin-top: 12pt !important;
+    font-size: 13pt !important;
+    break-after: avoid;
+  }
+  .print-sheet p,
+  .print-sheet li,
+  .print-sheet td {
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+  .print-sheet td {
+    padding-top: 3pt !important;
+    padding-bottom: 3pt !important;
   }
   .print-sheet blockquote {
     break-inside: avoid;

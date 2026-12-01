@@ -3,14 +3,13 @@ import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { Button } from "@/components/ds/Button"
 import { PrintLink } from "@/components/competition/PrintLink"
-import { Bullets, DATES, DateTable, HostLine, SheetHead, body, h2, mailto } from "@/components/competition/Sheet"
+import { Bullets, DATES, sheetMetadata, DateTable, HostLine, SheetHead, body, h2, mailto } from "@/components/competition/Sheet"
 
-export const metadata: Metadata = {
-  title: "For MBA programs: MBA Full-Stack Product Builder Case Competition",
-  description:
-    "March 3 to 6, 2027. A case competition where teams of two MBA students build a working AI product in 36 hours and demo it for judges at BYU. How your program can back a team. Hosted by the AI Foundry at BYU Marriott.",
-  alternates: { canonical: "/competition/schools" },
-}
+export const metadata: Metadata = sheetMetadata(
+  "schools",
+  "For MBA programs: MBA Full-Stack Product Builder Case Competition",
+  "March 3 to 6, 2027. A case competition where teams of two MBA students build a working AI product in 36 hours and demo it for judges at BYU. How your program can back a team. Hosted by the AI Foundry at BYU Marriott.",
+)
 
 export default function SchoolsPage() {
   return (
@@ -37,7 +36,7 @@ export default function SchoolsPage() {
             <h2 style={h2}>Why it matters for your students</h2>
             <Bullets
               items={[
-                "MBAs prove they can build with AI, not just pitch it. Every team ends with a working product.",
+                "MBAs prove they can build with AI, not just pitch it. Teams build a working product, not a pitch deck.",
                 "They are judged by people who build AI products.",
                 "Product judgment counts. Judges weigh the user problem, product judgment, a working demo and the business case, so it stays an MBA competition, not a contest for the one team with an engineer.",
               ]}
@@ -53,7 +52,6 @@ export default function SchoolsPage() {
               ]}
             />
 
-            <h2 style={h2}>Dates</h2>
             <DateTable />
 
             <h2 style={h2}>Forward this</h2>
@@ -64,8 +62,8 @@ export default function SchoolsPage() {
             <blockquote
               style={{ ...body, margin: "14px 0 0", padding: "14px 18px", background: "var(--surface-recessed)", borderLeft: "3px solid var(--navy)" }}
             >
-              The AI Foundry at BYU Marriott is hosting the MBA Full-Stack Product Builder Case Competition, March 3 to 6,
-              2027. Teams of two MBA students build a working AI product in 36 hours, each with an advisor from a leading
+              The AI Foundry at BYU Marriott is hosting the MBA Full-Stack Product Builder Case Competition, March 3 to 5,
+              2027, with an optional social day on March 6. Teams of two MBA students build a working AI product in 36 hours, each with an advisor from a leading
               AI lab or tech company, then demo it for judges at BYU in Provo, Utah. $10,000 in prizes. Apply as a team at
               aifoundry.byu.edu/competition.
             </blockquote>
