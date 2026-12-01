@@ -131,8 +131,8 @@ export function CompetitionForm() {
       <label style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", alignItems: "flex-start", fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.5 }}>
         <input type="checkbox" name="agreed_terms" value="yes" style={{ marginTop: "4px", width: "18px", height: "18px", flex: "none" }} />
         <span>
-          If our team is selected, both of us will build from Wednesday, January 27 to Thursday, January 28, 2027, and attend
-          in person at BYU in Provo, Utah, on Friday, January 29. Each of us will pay the $50 fee, which includes lunch.
+          If our team is selected, both of us will build from Wednesday, March 3 to Thursday, March 4, 2027, and attend
+          in person at BYU in Provo, Utah, on Friday, March 5. Each of us will pay the $50 fee, which includes lunch.
           <span style={{ color: "var(--royal)" }}> *</span>
           {errors.agreed_terms ? (
             <span style={{ display: "block", color: "var(--royal)", fontWeight: 600, fontSize: "var(--size-caption)", marginTop: "4px" }}>

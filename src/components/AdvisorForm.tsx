@@ -80,8 +80,8 @@ export function AdvisorForm() {
       <label style={{ gridColumn: "1 / -1", display: "flex", gap: "10px", alignItems: "flex-start", fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.5 }}>
         <input type="checkbox" name="agreed_terms" value="yes" style={{ marginTop: "4px", width: "18px", height: "18px", flex: "none" }} />
         <span>
-          If I am matched with a team, I will advise them during the build on January 27 and 28, 2027, travel to BYU in
-          Provo, Utah, at my own expense for Friday, January 29, and serve as a judge that day. I will not score my own team.
+          If I am matched with a team, I will advise them during the build on March 3 and 4, 2027, travel to BYU in
+          Provo, Utah, at my own expense for Friday, March 5, and serve as a judge that day. I will not score my own team.
           <span style={{ color: "var(--royal)" }}> *</span>
           {errors.agreed_terms ? (
             <span style={{ display: "block", color: "var(--royal)", fontWeight: 600, fontSize: "var(--size-caption)", marginTop: "4px" }}>

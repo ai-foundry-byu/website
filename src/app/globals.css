@@ -1539,3 +1539,27 @@ html[data-af-vt] header.sticky::before {
     inset: -10px -4px;
   }
 }
+
+/* Competition one-pagers (/competition/sponsors, /judges, /schools): "Print / Save
+   as PDF" drops the site chrome and the on-screen buttons. Link text on these
+   pages is the full URL, so a printed sheet still says where to go. */
+@media print {
+  body:has(.print-sheet) > header,
+  body:has(.print-sheet) header.sticky,
+  body:has(.print-sheet) footer,
+  .print-sheet .no-print {
+    display: none !important;
+  }
+  .print-sheet section {
+    padding: 0 !important;
+  }
+  .print-sheet h1 {
+    font-size: 30pt !important;
+  }
+  .print-sheet blockquote {
+    break-inside: avoid;
+  }
+  .print-sheet table {
+    break-inside: avoid;
+  }
+}

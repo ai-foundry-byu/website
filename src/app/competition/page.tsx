@@ -7,17 +7,25 @@ import { Eyebrow } from "@/components/ds/Eyebrow"
 export const metadata: Metadata = {
   title: "MBA Full-Stack Product Builder Case Competition",
   description:
-    "January 27 to 29, 2027. Twelve teams of two MBA students, each advised by someone from a top AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
+    "March 3 to 6, 2027. Twelve teams of two MBA students, each advised by someone from a top AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
   alternates: { canonical: "/competition" },
 }
 
 const AGENDA = [
-  ["Wed., Jan. 27", "8 am", "Case released"],
-  ["Thu., Jan. 28", "8 pm", "Entries due"],
-  ["Fri., Jan. 29", "9 am", "First round: every team demos for judges"],
+  ["Wed., Mar. 3", "8 am", "Case released"],
+  ["Thu., Mar. 4", "8 pm", "Entries due"],
+  ["Fri., Mar. 5", "9 am", "First round: every team demos for judges"],
   ["", "Noon", "Lunch and finalists announced"],
   ["", "1:15 pm", "Finalists present to the judges"],
   ["", "3:45 pm", "Winners announced"],
+  ["Sat., Mar. 6", "", "Optional social day for teams and guests"],
+]
+
+const AUDIENCES = [
+  ["/competition/sponsors", "For sponsors"],
+  ["/competition/judges", "For judges and advisors"],
+  ["/competition/schools", "For MBA programs"],
+  ["/competition/advise", "Advise a team"],
 ]
 
 const body: React.CSSProperties = { fontSize: "var(--size-body)", lineHeight: 1.6, color: "var(--text-primary)", margin: "10px 0 0", maxWidth: "62ch" }
@@ -30,7 +38,7 @@ export default function CompetitionPage() {
       <main>
         <section style={{ padding: "64px 24px 48px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <Eyebrow>January 27 to 29, 2027</Eyebrow>
+            <Eyebrow>March 3 to 6, 2027</Eyebrow>
             <h1
               style={{
                 fontFamily: "var(--font-display)",
@@ -49,6 +57,13 @@ export default function CompetitionPage() {
               $10,000 in prizes. Twelve teams of two MBA students, selected by application. Every team is advised by
               someone from a top AI lab.
             </p>
+            <nav aria-label="Competition pages" style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", marginTop: "18px", fontSize: "15px" }}>
+              {AUDIENCES.map(([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </nav>
 
             <h2 style={h2}>The competition</h2>
             <p style={body}>
