@@ -82,7 +82,7 @@ export const KEY_DATES: [string, string, string][] = [
   ["", "Noon", "Lunch and finalists announced"],
   ["", "1:15 pm", "Finalists present to the judges"],
   ["", "3:45 pm", "Winners announced"],
-  ["Sat., Mar. 6", "", "Optional social day for teams (details to come)"],
+  ["Sat., Mar. 6", "", "Skiing, optional"],
 ]
 
 /**

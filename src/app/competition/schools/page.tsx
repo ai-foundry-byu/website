@@ -64,7 +64,7 @@ export default function SchoolsPage() {
               style={{ ...body, margin: "14px 0 0", padding: "14px 18px", background: "var(--surface-recessed)", borderLeft: "3px solid var(--navy)" }}
             >
               The AI Foundry at BYU Marriott is hosting the MBA Full-Stack Product Builder Case Competition, March 3 to 5,
-              2027, with an optional social day on March 6. Teams of two MBA students build a working AI product in 36 hours, each with an advisor from a leading
+              2027, with optional skiing on Saturday, March 6. Teams of two MBA students build a working AI product in 36 hours, each with an advisor from a leading
               AI lab or tech company, then demo it for judges at BYU in Provo, Utah. $10,000 in prizes. Apply as a team at
               aifoundry.byu.edu/competition.
             </blockquote>
