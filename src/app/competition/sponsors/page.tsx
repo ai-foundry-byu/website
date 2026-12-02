@@ -54,7 +54,7 @@ export default function SponsorsPage() {
 
             <div className="no-print" style={{ marginTop: "32px" }}>
               <Button variant="primary" size="lg" href={mailto("Sponsoring the MBA Product Builder Case Competition")}>
-                Email Scott Murff about sponsoring
+                Email us about sponsoring
               </Button>
             </div>
             <PrintLink />

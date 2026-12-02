@@ -54,7 +54,7 @@ export default function JudgesPage() {
             <p style={body}>
               Judges and advisors travel to BYU at their own expense. Lunch on Friday is provided. To advise, sign up at{" "}
               <a href="/competition/advise">aifoundry.byu.edu/competition/advise</a> and we will be in touch about
-              matching. To judge only, email Scott Murff at scott.murff@byu.edu.
+              matching. To judge only, email aifoundry@byu.edu.
             </p>
 
             <div className="no-print" style={{ marginTop: "32px", display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
@@ -62,7 +62,7 @@ export default function JudgesPage() {
                 Sign up to advise
               </Button>
               <Button variant="secondary" size="lg" href={mailto("Judging the MBA Product Builder Case Competition")}>
-                Email Scott about judging
+                Email us about judging
               </Button>
             </div>
             <PrintLink />

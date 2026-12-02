@@ -77,7 +77,7 @@ export default function CompetitionPage() {
 
             <p style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
               Hosted by the AI Foundry, an experiential learning experience for MBA and undergraduate students within the
-              BYU Marriott Strategy Program. Questions: <a href="mailto:scott.murff@byu.edu">scott.murff@byu.edu</a>
+              BYU Marriott Strategy Program. Questions: <a href="mailto:aifoundry@byu.edu">aifoundry@byu.edu</a>
             </p>
           </div>
         </section>

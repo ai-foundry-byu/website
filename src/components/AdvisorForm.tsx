@@ -57,7 +57,7 @@ export function AdvisorForm() {
       <EmptyState
         eyebrow="Thank you"
         title="We have your name."
-        detail="Scott Murff will be in touch about team selection and the trip to Provo."
+        detail="We will be in touch about team selection and the trip to Provo."
       />
     )
   }

@@ -115,11 +115,11 @@ export function HostLine({ children }: { children?: React.ReactNode }) {
   return (
     <p className="host-line" style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
       Hosted by the AI Foundry, an experiential learning experience for MBA and undergraduate students within the BYU
-      Marriott Strategy Program. {children}Questions: <a href="mailto:scott.murff@byu.edu">scott.murff@byu.edu</a>
+      Marriott Strategy Program. {children}Questions: <a href="mailto:aifoundry@byu.edu">aifoundry@byu.edu</a>
     </p>
   )
 }
 
 export function mailto(subject: string) {
-  return `mailto:scott.murff@byu.edu?subject=${encodeURIComponent(subject)}`
+  return `mailto:aifoundry@byu.edu?subject=${encodeURIComponent(subject)}`
 }
