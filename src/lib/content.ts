@@ -1019,6 +1019,9 @@ export const NAV: NavLink[] = [
   { label: "Our work", href: "/work" },
   { label: "Our approach", href: "/approach" },
   { label: "For students", href: "/students" },
+  /* Added 2026-12-01 per JD: the MBA case competition and its sponsor, judge
+     and school pages need a door from every page. */
+  { label: "Competition", href: "/competition" },
 ]
 
 /**

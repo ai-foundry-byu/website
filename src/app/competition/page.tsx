@@ -3,21 +3,20 @@ import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { CompetitionForm } from "@/components/CompetitionForm"
 import { Eyebrow } from "@/components/ds/Eyebrow"
+import { DATES, DateTable } from "@/components/competition/Sheet"
 
 export const metadata: Metadata = {
   title: "MBA Full-Stack Product Builder Case Competition",
   description:
-    "January 27 to 29, 2027. Twelve teams of two MBA students, each advised by someone from a top AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
+    "March 3 to 6, 2027. Twelve teams of two MBA students, each advised by someone from a top AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
   alternates: { canonical: "/competition" },
 }
 
-const AGENDA = [
-  ["Wed., Jan. 27", "8 am", "Case released"],
-  ["Thu., Jan. 28", "8 pm", "Entries due"],
-  ["Fri., Jan. 29", "9 am", "First round: every team demos for judges"],
-  ["", "Noon", "Lunch and finalists announced"],
-  ["", "1:15 pm", "Finalists present to the judges"],
-  ["", "3:45 pm", "Winners announced"],
+const AUDIENCES = [
+  ["/competition/sponsors", "For sponsors"],
+  ["/competition/judges", "For judges and advisors"],
+  ["/competition/schools", "For MBA programs"],
+  ["/competition/advise", "Advise a team"],
 ]
 
 const body: React.CSSProperties = { fontSize: "var(--size-body)", lineHeight: 1.6, color: "var(--text-primary)", margin: "10px 0 0", maxWidth: "62ch" }
@@ -30,7 +29,7 @@ export default function CompetitionPage() {
       <main>
         <section style={{ padding: "64px 24px 48px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <Eyebrow>January 27 to 29, 2027</Eyebrow>
+            <Eyebrow>{DATES}</Eyebrow>
             <h1
               style={{
                 fontFamily: "var(--font-display)",
@@ -49,6 +48,13 @@ export default function CompetitionPage() {
               $10,000 in prizes. Twelve teams of two MBA students, selected by application. Every team is advised by
               someone from a top AI lab.
             </p>
+            <nav aria-label="Competition pages" style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", marginTop: "18px", fontSize: "15px" }}>
+              {AUDIENCES.map(([href, label]) => (
+                <a key={href} href={href}>
+                  {label}
+                </a>
+              ))}
+            </nav>
 
             <h2 style={h2}>The competition</h2>
             <p style={body}>
@@ -64,28 +70,14 @@ export default function CompetitionPage() {
               lunch and supports the AI Foundry.
             </p>
 
-            <h2 style={h2}>Agenda</h2>
-            <p style={{ ...body, fontSize: "14px", color: "var(--text-meta)", marginTop: "4px" }}>
-              All times Mountain. Building is remote; Friday is in person at BYU in Provo, Utah.
-            </p>
-            <table style={{ borderCollapse: "collapse", width: "100%", marginTop: "12px", fontSize: "15px" }}>
-              <tbody>
-                {AGENDA.map(([d, t, what], i) => (
-                  <tr key={i} style={{ borderTop: "1px solid var(--border-hairline)", borderBottom: i === AGENDA.length - 1 ? "1px solid var(--border-hairline)" : undefined }}>
-                    <td style={{ padding: "9px 12px 9px 0", fontWeight: 600, whiteSpace: "nowrap", width: "130px" }}>{d}</td>
-                    <td style={{ padding: "9px 12px 9px 0", whiteSpace: "nowrap", width: "80px" }}>{t}</td>
-                    <td style={{ padding: "9px 0" }}>{what}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <DateTable title="Agenda" />
 
             <h2 style={h2}>Prizes</h2>
             <p style={body}>First place $7,000. Second place $2,000. Third place $1,000.</p>
 
             <p style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
               Hosted by the AI Foundry, an experiential learning experience for MBA and undergraduate students within the
-              BYU Marriott Strategy Program. Questions: <a href="mailto:scott.murff@byu.edu">scott.murff@byu.edu</a>
+              BYU Marriott Strategy Program. Questions: <a href="mailto:aifoundry@byu.edu">aifoundry@byu.edu</a>
             </p>
           </div>
         </section>

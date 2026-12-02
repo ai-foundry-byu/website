@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js"
 
 /**
  * POST /api/competition. One application to the MBA Full-Stack Product
- * Builder Case Competition (January 27 to 29, 2027).
+ * Builder Case Competition (March 3 to 6, 2027).
  *
  * Writes to the Strategy app's Supabase project (the merged app that now
  * serves aifoundry.byu.edu/app), table competition_applications
