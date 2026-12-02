@@ -10,8 +10,9 @@ import "@/app/hero.css"
  * HeroPair: the home hero's headline and the two profiles under it (Scott Murff, 2026-11-26).
  * BUILDER-CONSULTANTS. is set on one line, centred, with the two shapes as a centred pair beneath it:
  * the Builder's hexagon left, under BUILDER, and the Consultant's diamond right, under CONSULTANTS.
- * They sit over the centres of the left and right doors below (Scott, 2026-11-27), so the shapes and
- * the doors share one set of verticals and the hero is one centred composition.
+ * They sit on the doors' grid, drawn in toward the middle (Scott, 2026-12-02): the hexagon's right
+ * point on the left door's right edge, the diamond's left point on the right door's left edge, so the
+ * shapes and the doors share verticals and the pair reads as one centred composition (hero.css).
  *
  * On a wide screen, as the bar's AI FOUNDRY finishes its build (AFBuild in SiteHeader, home only),
  * an outline of the hexagon lifts out of the bar's O and lands as the Builder, and the diamond

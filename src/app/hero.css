@@ -52,8 +52,9 @@
   display: inline-block;
 }
 
-/* the pair sits on the doors' grid: the hexagon over the left door's centre, the diamond over the
-   right's. Each cell centres its shape and lets it overflow evenly (the shapes are wider than a door). */
+/* the pair sits on the doors' grid, drawn in toward the middle (Scott, 2026-12-02): the hexagon's right
+   point on the left door's right edge, the diamond's left point on the right door's left edge. Each
+   shape overflows its cell (the shapes are wider than a door); the wide-screen rules below set where. */
 .af-pair-shapes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,6 +73,23 @@
 }
 .af-prof-c {
   grid-column: 3;
+}
+/* wide: pin each frame's inner point to its cell's inner edge. The SVG is 360 wide with the frame
+   centred (HeroPair), so the hexagon's right point (R 70) is 110 in from the SVG's right edge and the
+   diamond's left point (R 60) is 120 in from its left edge. */
+@media (min-width: 900px) {
+  .af-prof-b {
+    justify-content: flex-end;
+  }
+  .af-prof-b svg {
+    margin-right: -110px;
+  }
+  .af-prof-c {
+    justify-content: flex-start;
+  }
+  .af-prof-c svg {
+    margin-left: -120px;
+  }
 }
 .af-prof svg {
   display: block;
