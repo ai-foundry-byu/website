@@ -39,7 +39,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         className="mx-auto flex items-center justify-between gap-6"
         style={{ maxWidth: "calc(var(--container) + 2 * var(--container-pad))", padding: "0 var(--container-pad)", height: "72px" }}
       >
-        <CurtainNavLink href="/" className="af-lockup no-underline" aria-label={`${PROGRAM}, ${SPONSOR.name}, ${SCHOOL_FULL}`}>
+        <CurtainNavLink href="/" className={`af-lockup no-underline${home ? " af-lockup-home" : ""}`} aria-label={`${PROGRAM}, ${SPONSOR.name}, ${SCHOOL_FULL}`}>
           <Image src={SPONSOR.logo} alt="" width={SPONSOR.width} height={SPONSOR.height} priority className="af-lockup-parent" />
           <span className="af-lockup-rule" aria-hidden="true" />
           <AFBuild theme="light" id="af-bar-wn" build={home} className="af-lockup-mark" />

@@ -1336,17 +1336,36 @@ header.sticky {
     --k: 7.8;
   }
 }
+/* From 1280px the footer and the home bar take the full lockup (519px wide).
+   The bar on every other page keeps a middle size: the header row is capped at
+   1200px, and the full lockup beside the nav and the Start a project button
+   needs about 1240px, so it was squeezed and the wordmark ran under the nav
+   links (seen on /approach, 2026-12-03). */
 @media (min-width: 1280px) {
   .af-lockup {
-    gap: 18px;
+    gap: 14px;
   }
   .af-lockup-parent {
-    height: 40px;
+    height: 30px;
   }
   .af-lockup-rule {
-    height: 36px;
+    height: 28px;
   }
   .af-lockup .af-lockup-mark {
+    height: 14px;
+    --k: 7.26;
+  }
+  .af-lockup-dark,
+  .af-lockup-home {
+    gap: 18px;
+  }
+  :is(.af-lockup-dark, .af-lockup-home) .af-lockup-parent {
+    height: 40px;
+  }
+  :is(.af-lockup-dark, .af-lockup-home) .af-lockup-rule {
+    height: 36px;
+  }
+  :is(.af-lockup-dark, .af-lockup-home) .af-lockup-mark {
     height: 21px;
     --k: 4.84;
   }
