@@ -7,7 +7,7 @@ import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/Moti
 import { QUOTE_FOLLOW, QUOTE_HEADLINE, QUOTE_STEPS, SCHOOL_FULL } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Request a proposal",
+  title: "Start a project",
   description:
     "Tell AI Foundry, an experiential learning program of the " +
     SCHOOL_FULL +
@@ -29,7 +29,7 @@ export default function QuotePage() {
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
             {/* The page eyebrow keeps naming the action; only BUTTONS
                 read "Start a project" (Scott, 2026-10-15). */}
-            <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>Request a proposal</Eyebrow>
+            <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>Start a project</Eyebrow>
             <h1
               className="af-head-dark"
               style={{
