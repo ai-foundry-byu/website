@@ -1579,7 +1579,8 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
  * fall 2027 answer"). Winter 2027 is what the application and AIM say. Fall 2027 is the CourseDog
  * filing (program/curriculum/coursedog-f2027): STRAT 435 replaces MSB 341, STRAT 437 replaces
  * MSB 342, and the Foundry runs as STRAT 477R AI Product Practicum, variable 3 to 6 credits.
- * STRAT 475R was withdrawn 2026-11-09. The MBA numbers for Fall 2027 are not settled.
+ * STRAT 475R was withdrawn 2026-11-09. MBAs take both the foundation course and the Foundry as
+ * MBA 693R for now (Scott, 2026-12-09).
  */
 export const COURSES_HEADING = "Course numbers"
 
@@ -1596,10 +1597,10 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
   },
   {
     term: "Fall 2027",
-    note: "Pending university approval. MBA course numbers to be announced.",
+    note: "STRAT numbers pending university approval.",
     rows: [
-      { label: "Foundation course", value: "STRAT 435 Product Management with AI" },
-      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits" },
+      { label: "Foundation course", value: "STRAT 435 Product Management with AI (MBAs: MBA 693R)" },
+      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R)" },
       { label: "Lecture series", value: "STRAT 437 Product and AI Lecture Series" },
     ],
   },
