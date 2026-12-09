@@ -212,9 +212,8 @@ export const BUILDERS_HEADLINE =
 
    Until 2026-11-19 this was two lists on two halves of the page: SHOWCASE
    (four products with screenshots) and TOOLKIT (eleven open-source repos as
-   text-only boxes). They are one portfolio now, the way a builder's own
-   /projects page is: a numbered "Start with these" row, then one library
-   with search, Kind and Status facets and a sort, every card the same shape.
+   text-only boxes). They are one portfolio now, every card the same shape, shown as two
+   sections (see below).
 
    Honesty rules, carried over from both lists, unchanged:
    - These are products built by Foundry builders, stated as exactly that.
@@ -237,18 +236,17 @@ export const BUILDERS_HEADLINE =
      When a LICENSE lands it joins as a Tool.
 
    status is where the thing is TODAY, not how proud we are of it: Live means
-   people use it now, Onboarding means shipped and not yet in service, Open
+   people use it now, Rolling out means shipped and going into service, Open
    source means a public, licensed repo anyone can install.
 
-   featured is the "Start with these" rank (1 = first). Six, three across, so
-   the row has no empty slot at desktop. The pick alternates products and the
-   strongest tools so a stranger can click every one and land on something
-   real: a live product, the marketplace's public catalog, a repo whose
-   README runs. `line` is the one-line blurb that row shows; it may only
-   shorten the full blurb, never add to it.
+   /work shows two sections, each entry once (Scott, 2026-12-09): Products
+   (kind Product), then Open-source tools (everything else). Until then it
+   had a numbered "Start with these" row of six above a library of all
+   fifteen, so six cards appeared twice. `featured` and `line` now serve
+   only the home page's three (HOME_WORK); `line` may only shorten the
+   full blurb, never add to it.
 
-   Array order is the library's "Featured first" order after the six: the
-   rest interleave kinds (tool, agent, learning) so their plates, which are
+   Array order is the order on /work. The repos interleave kinds (tool, agent, learning) so their plates, which are
    colored by kind, never stack three of one color in a row.
 
    Images are 1200x750 (16:10) crops in public/showcase/. The French 80/20
@@ -271,8 +269,9 @@ export const BUILDERS_HEADLINE =
 export const WORK_KINDS = ["Product", "Marketplace", "Tool", "Agent", "Course", "Spec", "Reference"] as const
 export type WorkKind = (typeof WORK_KINDS)[number]
 
-/** "Public" is a public repo with no licence file yet: readable, not open source. */
-export const WORK_STATUSES = ["Live", "Onboarding", "Open source", "Public"] as const
+/** "Public repo" is a public repo with no licence file yet: readable, not open source.
+ *  "Rolling out" was "Onboarding" until 2026-12-09, which read as if the Foundry were onboarding. */
+export const WORK_STATUSES = ["Live", "Rolling out", "Open source", "Public repo"] as const
 export type WorkStatus = (typeof WORK_STATUSES)[number]
 
 export type WorkLink = { href: string; label: string }
@@ -282,9 +281,9 @@ export type WorkItem = {
   kind: WorkKind
   status: WorkStatus
   blurb: string
-  /** Featured-row copy. Only for featured entries; shortens `blurb`, adds nothing. */
+  /** Home-page card copy. Shortens `blurb`, adds nothing. */
   line?: string
-  /** "Start with these" rank, 1 first. Omit to stay library-only. */
+  /** Home-page rank, 1 first (HOME_WORK only). */
   featured?: number
   /** Stack and topic tags. Kind and status are fields, so never repeat them here. */
   tags: string[]
@@ -307,18 +306,23 @@ const GH = "https://github.com/ai-foundry-byu/"
 export const WORK_HEADING = "What we've built."
 
 /**
- * Not "Everything we have shipped": client builds that have not agreed to be
- * named are not here, and neither is Agent Team Kit, so "everything" would
- * overstate. The lead says what IS here and why the rest is not.
+ * Written for a visitor, not for the people who built the page (Scott, 2026-12-09: the
+ * old lines read like instructions to a model). Not "everything we have shipped": client
+ * builds that have not agreed to be named are not here.
  */
 export const WORK_LEAD =
-  "Products and the open-source tools behind them, built by Foundry builders. Every card links to the real thing. Client work joins when the client agrees to be named."
+  "Software and open-source tools built by AI Foundry students at the BYU Marriott School of Business."
 
-export const WORK_FEATURED_HEADING = "Start with these"
+/** /work in two sections, each entry once (Scott, 2026-12-09). Products are the kind
+ *  "Product"; everything else is a public repo. */
+export const WORK_PRODUCTS_HEADING = "Products"
 
-export const WORK_FEATURED_LEAD = "Six picked so a stranger can click every one."
+export const WORK_PRODUCTS_LEAD = "Applications our teams have built and launched."
 
-export const WORK_LIBRARY_HEADING = "The library"
+export const WORK_TOOLS_HEADING = "Open-source tools"
+
+export const WORK_TOOLS_LEAD =
+  "Tools we use to build software with AI agents, free on GitHub for anyone to use."
 
 export const WORK_CTA = { label: "See all our work", href: "/work" }
 
@@ -327,10 +331,8 @@ export const WORK: WorkItem[] = [
     name: "LawGrader / WriteGrader",
     kind: "Product",
     status: "Live",
-    featured: 1,
     blurb:
       "Agentic grading for legal and academic writing. It drafts the scores and the margin comments; the instructor decides every final grade.",
-    line: "Agentic grading for legal and academic writing. The instructor decides every final grade.",
     tags: ["Web", "AI grading"],
     links: [
       { href: "https://lawgrader.ai", label: "Visit lawgrader.ai" },
@@ -342,10 +344,8 @@ export const WORK: WorkItem[] = [
     name: "AI Foundry Marketplace",
     kind: "Marketplace",
     status: "Open source",
-    featured: 2,
     blurb:
-      "Installable Claude Code plugins for the way we build: an eight-stage SDLC from requirements to ship, plus QA, guardrails, design, evals and device-testing plugins. Every skill is labelled by how well it has been tested.",
-    line: "Installable Claude Code plugins for the way we build, each skill labelled by how well it has been tested.",
+      "Installable Claude Code plugins for the way we build: an eight-stage SDLC from requirements to ship, plus QA, guardrails, design, evals and device-testing plugins. Every skill is labeled by how well it has been tested.",
     tags: ["Claude Code", "Plugins", "SDLC"],
     links: [
       { href: "https://ai-foundry-byu.github.io/foundry-marketplace/", label: "Open the catalog" },
@@ -357,11 +357,9 @@ export const WORK: WorkItem[] = [
   {
     name: "CareBridge Connect",
     kind: "Product",
-    status: "Onboarding",
-    featured: 3,
+    status: "Rolling out",
     blurb:
-      "An AI-native administration system for skilled nursing and acute care. It turns the notes staff already write in the EHR into plain-language updates for approved family members: changes of condition, appointments, events. HIPAA-compliant architecture throughout, with role-based access, encryption, and audit logging on every PHI access. Onboarding its first five facilities, each over 100 residents.",
-    line: "Turns the notes staff already write in the EHR into plain-language updates for approved family members.",
+      "An AI-native administration system for skilled nursing and acute care. It turns the notes staff already write in the EHR into plain-language updates for approved family members. HIPAA-compliant architecture, with audit logging on every access to patient data. Onboarding its first five facilities.",
     tags: ["Web", "Healthcare"],
     links: [{ href: "https://carebridgeconnect.ai", label: "Visit carebridgeconnect.ai" }],
     image: "/showcase/carebridge-connect.jpg",
@@ -370,10 +368,8 @@ export const WORK: WorkItem[] = [
     name: "App Feedback Loop",
     kind: "Spec",
     status: "Open source",
-    featured: 4,
     blurb:
       "Open-source build spec for an AI-native feedback widget: one click captures a screenshot and the machine context around it, Claude Code fixes with that context loaded, and the fix commit is reported back to the person who filed it. Built into every app we ship.",
-    line: "One click captures a screenshot and its context, Claude Code fixes it, and the fix is reported back.",
     tags: ["AI-native dev", "Claude Code"],
     links: [{ href: GH + "app-feedback-loop", label: "View repo" }],
     image: "/showcase/app-feedback-loop.jpg",
@@ -383,7 +379,6 @@ export const WORK: WorkItem[] = [
     name: "French 80/20",
     kind: "Product",
     status: "Live",
-    featured: 5,
     blurb:
       "An AI-native French learning app for web and iPhone, built around the words you actually use and measured progress toward 80% of everyday French.",
     line: "An AI-native French learning app for web and iPhone, built around the words you actually use.",
@@ -395,10 +390,8 @@ export const WORK: WorkItem[] = [
     name: "Claude Bug Squash",
     kind: "Tool",
     status: "Open source",
-    featured: 6,
     blurb:
       "Report a bug and an agent triages it, fixes it in an isolated worktree, proves the test goes from red to green, and passes a three-reviewer check before anything can merge. Merging stays off until a person turns it on.",
-    line: "An agent fixes a reported bug, proves the test goes red to green, and cannot merge until a person allows it.",
     tags: ["Claude Code", "Autonomous fixes"],
     links: [{ href: GH + "claude-bug-squash", label: "View repo" }],
     image: "/showcase/claude-bug-squash.jpg",
@@ -454,7 +447,7 @@ export const WORK: WorkItem[] = [
     kind: "Reference",
     status: "Open source",
     blurb:
-      "A link-checked index of the genuinely free primary sources on software design and architecture, for builders who want the originals rather than summaries.",
+      "A link-checked index of free primary sources on software design and architecture, for builders who want the originals rather than summaries.",
     tags: ["Research", "Learning"],
     links: [{ href: GH + "software-design-canon", label: "View repo" }],
     repo: "software-design-canon",
@@ -504,7 +497,6 @@ export const WORK: WorkItem[] = [
   },
 ]
 
-/** The featured row, in rank order. */
 /**
  * The three on the home page (Scott, 2026-11-27): one product a client can picture buying, one the
  * studio runs every day, one a builder can install. WriteGrader is the academic half of the
@@ -527,20 +519,16 @@ export const HOME_WORK: WorkItem[] = [
   {
     name: "Agent Team Kit",
     kind: "Tool",
-    status: "Public",
+    status: "Public repo",
     featured: 2,
     blurb: "A working setup for building real software with Claude Code agents: one person or a small team directing many agents, from the first mockup to a release.",
     tags: ["Claude Code", "Agents"],
-    links: [{ href: GH + "agent-team-kit", label: "github.com/ai-foundry-byu/agent-team-kit" }],
+    links: [{ href: GH + "agent-team-kit", label: "View repo" }],
     repo: "agent-team-kit",
   },
   // French 80/20 as the library has it, third on the home page
   ...WORK.filter((w) => w.name === "French 80/20").map((w) => ({ ...w, featured: 3 })),
 ]
-
-export const WORK_FEATURED: WorkItem[] = WORK.filter((w) => w.featured).sort(
-  (a, b) => (a.featured ?? 0) - (b.featured ?? 0),
-)
 
 /** How a project runs, on the home page (Scott, 2026-11-27): three phases with the milestones a
  *  client does or receives. No timelines and no fee (Scott): both are set in the written scope. */
@@ -551,7 +539,7 @@ export const HOME_PHASES: { phase: string; milestones: { title: string; detail?:
   {
     phase: "Reach out",
     milestones: [
-      { title: "Send the short form", detail: "Eight fields about what you want built." },
+      { title: "Send the short form", detail: "Who you are and what you want built." },
       { title: "A conversation", detail: "We follow up to talk through what you want built." },
     ],
   },
@@ -605,7 +593,7 @@ export const PRODUCTS: WorkItem[] = WORK.filter((w) => w.kind === "Product")
  * normalise it everywhere at once.
  */
 export const BUILDERS_DETAIL =
-  "30 students from a range of disciplines and backgrounds, working in teams of one or two matched to the expertise your project needs."
+  "Students from a range of disciplines and backgrounds, working in teams of two matched to the expertise your project needs."
 
 /**
  * The section heading on the landing page.
@@ -654,7 +642,7 @@ export type Offering = { name: string; blurb: string; points: string[] }
 export const OFFERINGS: Offering[] = [
   {
     name: "Full-stack applications",
-    blurb: "Net-new web and mobile applications.",
+    blurb: "New web and mobile applications, built from scratch.",
     points: [
       "Customer-facing products",
       "Products you sell to other businesses",
@@ -742,7 +730,7 @@ export const QUOTE_FIELDS: QuoteField[] = [
     label: "What do you want built",
     type: "textarea",
     required: true,
-    help: "A few sentences is plenty. If you are not sure yet, say so, that is a normal place to start.",
+    help: "A few sentences is plenty. If you are not sure yet, say so. That is a normal place to start.",
   },
   {
     label: "When do you need it",
@@ -750,7 +738,7 @@ export const QUOTE_FIELDS: QuoteField[] = [
     required: false,
     options: [
       "As soon as possible",
-      "Within a semester",
+      "Within three months",
       "Within the year",
       "Exploring, no date yet",
     ],
@@ -760,7 +748,7 @@ export const QUOTE_FIELDS: QuoteField[] = [
 /** What happens after the form. Three steps, so nobody wonders. Step 2 promised a longer intake
  *  survey until 2026-11-27; there is none (Scott), so it promises only the conversation. */
 export const QUOTE_STEPS: { n: number; title: string; detail: string }[] = [
-  { n: 1, title: "You send the short form", detail: "Eight fields. Two minutes." },
+  { n: 1, title: "You send the short form", detail: "Who you are and what you want built." },
   { n: 2, title: "We follow up", detail: "A conversation about what you want built." },
   { n: 3, title: "You get a written scope", detail: "Deliverables, cost, and schedule, in writing." },
 ]
@@ -844,11 +832,11 @@ export const TEAM: Member[] = [
   { name: "Calvin Nickerson", role: "Undergraduate", bio: "Calvin is a Finance student at BYU Marriott and an aspiring management consultant, currently working with Solar Grazing Solutions.", linkedin: "https://www.linkedin.com/in/calvin-nickerson/", photo: "/team/calvin-nickerson.jpg" },
   { name: "Alex Sisk", role: "External Deals", bio: "Alex is an MBA candidate concentrating in Finance with a background spanning commercial real estate, SaaS sales engineering, and entrepreneurship. He is launching a mortgage company with an AI-native operations strategy.", linkedin: "https://www.linkedin.com/in/alex-sisk/", photo: "/team/alex-sisk.jpg" },
   { name: "Jordan Faust", role: "Undergraduate", bio: "Jordan is a BYU Strategic Management student working in AI product management at Leland.", linkedin: "https://www.linkedin.com/in/jordan-faust-5a1028207/", photo: "/team/jordan-faust.jpg" },
-  { name: "Abe Bedard", role: "SMBs", bio: "Abraham is a strategy-obsessed entrepreneur, BYU MBA ('27), and CEO at Yatta Golf. After scaling the brand from scratch to $7M+ in annual revenue, his mission remains unchanged: build wicked-good product, develop world-class talent, and help humans enjoy the heck out of life.", linkedin: "https://www.linkedin.com/in/abraham-bedard/", photo: "/team/abe-bedard.jpg" },
+  { name: "Abe Bedard", role: "Small-business clients", bio: "Abraham is a strategy-obsessed entrepreneur, BYU MBA ('27), and CEO at Yatta Golf. After scaling the brand from scratch to $7M+ in annual revenue, his mission remains unchanged: build wicked-good product, develop world-class talent, and help humans enjoy the heck out of life.", linkedin: "https://www.linkedin.com/in/abraham-bedard/", photo: "/team/abe-bedard.jpg" },
   { name: "Carter King", role: "Undergraduate", bio: "Carter is a Strategy student at BYU and a builder in Sandbox.", linkedin: "https://www.linkedin.com/in/carter-king1/", photo: "/team/carter-king.jpg" },
   { name: "Felix Vivanco Salazar", role: "Alumni Relations", bio: "Felix is a BYU MBA candidate ('27) and a senior mortgage broker at Direct Rate Home Loans, where he leads a team of loan officers. He began his career as an investment banking analyst at Goldman Sachs, later ran multimillion-dollar neurology research at University of Utah Health, and spent a year facilitating microloans for women entrepreneurs across Southeast Asia, the Middle East, and Latin America.", linkedin: "https://www.linkedin.com/in/felix-vivanco/", photo: "/team/felix-vivanco-salazar.jpg" },
   { name: "Tate Stevens", role: "Undergraduate", bio: "Tate is a BYU student, VP of the Management Consulting Association, and an AI solutions architect at Cicero, part of MGT.", linkedin: "https://www.linkedin.com/in/tate-stevens-604299222/", photo: "/team/tate-stevens.jpg" },
-  { name: "Dawson Broadbent", role: "MISM", bio: "Dawson is a Master of Information Systems Management student at BYU Marriott on the AI track. He builds Workday reports, integrations, and orchestrations for BYU's finance and HR systems, and is building BidForge, a tool that uses Claude Code and vision models to automate estimating for electricians. He coauthored published research on AI for social good (AMCIS 2025).", linkedin: "https://www.linkedin.com/in/dawsonfbroadbent/", photo: "/team/dawson-broadbent.jpg" },
+  { name: "Dawson Broadbent", role: "Graduate student", bio: "Dawson is a Master of Information Systems Management student at BYU Marriott on the AI track. He builds Workday reports, integrations, and orchestrations for BYU's finance and HR systems, and is building BidForge, a tool that uses Claude Code and vision models to automate estimating for electricians. He coauthored published research on AI for social good (AMCIS 2025).", linkedin: "https://www.linkedin.com/in/dawsonfbroadbent/", photo: "/team/dawson-broadbent.jpg" },
   { name: "Kainoa Shintaku", role: "Undergraduate", bio: "Kainoa is a BYU Marriott student focused on AI architecture and implementation, currently with TechForce Advisors.", linkedin: "https://www.linkedin.com/in/kainoa-shintaku-6b23472a7/", photo: "/team/kainoa-shintaku.jpg" },
   { name: "Jake Healey", role: "AI Tooling", bio: "Jake is a BYU MBA candidate ('27) with an engineering background spanning explosives, precision metrology, and medical devices. He was an explosives engineer at WESCO running drilling and blasting on mine sites, and before that did high-precision measurement work for defense, aerospace, and heavy industry, and quality engineering on medical devices at Innovasis.", linkedin: "https://www.linkedin.com/in/jacobjhealey/", photo: "/team/jake-healey.jpg" },
   { name: "Andrew Bedell", role: "Undergraduate", bio: "Andrew is a BYU Strategy student and a strategy and operations intern at SensorHubb.", linkedin: "https://www.linkedin.com/in/andrewbedell9/", photo: "/team/andrew-bedell.jpg" },
@@ -857,8 +845,8 @@ export const TEAM: Member[] = [
   { name: "Chase Clement", role: "Finance", bio: "Chase is an MBA candidate concentrating in Finance with a background in enterprise systems implementation and financial operations. A former Division 1 javelin thrower, he is now launching a mortgage company built on AI-driven automation.", linkedin: "https://www.linkedin.com/in/chase-clement9", photo: "/team/chase-clement.jpg" },
   { name: "John Passey", role: "UX and UI Design", bio: "John is an MBA candidate at BYU Marriott with five years of experience making health insurance easier to understand, navigate, and use.", linkedin: "https://www.linkedin.com/in/johnpassey/", photo: "/team/john-passey.jpg" },
   { name: "Tyler Doman", role: "Education and Training", bio: "Tyler is a BYU MBA ('27) on the entrepreneurship track with a background in strategy and growth. He is pursuing Entrepreneurship Through Acquisition, where he plans to acquire a small business and use AI implementation to professionalize and scale its operations.", linkedin: "https://www.linkedin.com/in/tyler-doman/", photo: "/team/tyler-doman.jpg" },
-  { name: "Enoch Councill", role: "Ambassador, Cougar Capital", bio: "Enoch is a BYU MBA candidate and the Director of AI at Cougar Capital, the student-run investment fund, where he builds tools to speed up and sharpen the VC process. Before his MBA he worked in technology implementations, pre-sales, and customer success within B2B SaaS.", linkedin: "https://www.linkedin.com/in/enochcouncill/", photo: "/team/enoch-councill.jpg" },
-  { name: "Jorge Beltran", role: "Ambassador, Savage", bio: "Jorge is an MBA candidate at BYU Marriott and a Finance Intern at Ford Motor Company. Previously he led organizations through ERP transformations as a Senior Supply Chain Consultant.", linkedin: "https://www.linkedin.com/in/jorge-u-beltran/", photo: "/team/jorge-beltran.jpg" },
+  { name: "Enoch Councill", role: "Ambassador to Cougar Capital", bio: "Enoch is a BYU MBA candidate and the Director of AI at Cougar Capital, the student-run investment fund, where he builds tools to speed up and sharpen the VC process. Before his MBA he worked in technology implementations, pre-sales, and customer success within B2B SaaS.", linkedin: "https://www.linkedin.com/in/enochcouncill/", photo: "/team/enoch-councill.jpg" },
+  { name: "Jorge Beltran", role: "Ambassador to Savage", bio: "Jorge is an MBA candidate at BYU Marriott and a Finance Intern at Ford Motor Company. Previously he led organizations through ERP transformations as a Senior Supply Chain Consultant.", linkedin: "https://www.linkedin.com/in/jorge-u-beltran/", photo: "/team/jorge-beltran.jpg" },
 ]
 
 /**
@@ -868,7 +856,7 @@ export const TEAM: Member[] = [
  */
 export const FACULTY = {
   name: "Scott Murff",
-  role: "Faculty Advisor",
+  role: "Faculty Director",
   detail:
     "Associate Teaching Professor of Strategy at the " +
     SCHOOL_FULL +
@@ -939,7 +927,7 @@ export const CULTURE_PRINCIPLES: Principle[] = [
   {
     title: "Ownership",
     blurb:
-      "We act on behalf of the whole program, never say that is not my job, and keep a bias for action.",
+      "We act on behalf of the whole program, never say \u201Cthat is not my job,\u201D and keep a bias for action.",
     credit: "After Amazon",
   },
   {
@@ -973,13 +961,13 @@ export const CULTURE_PRACTICES: Principle[] = [
     title: "Ask for feedback",
     blurb:
       "Everyone here is empowered to give feedback, and the stronger habit is asking for it. The norm at the Foundry is to ask first.",
-    credit: "Ours",
+    credit: "Our own",
   },
   {
     title: "The red face test",
     blurb:
       "When the right course is ambiguous, ask: could I explain this decision to a leader I respect without going red in the face? If not, do not do it.",
-    credit: "Ours",
+    credit: "Our own",
   },
 ]
 
@@ -1198,7 +1186,7 @@ export const ROADMAP: RoadmapPhase[] = [
       {
         name: "Client project pipeline",
         detail:
-          "Scoping inbound work from this site and matching each project to a velocity pod. First engagements are being scoped now.",
+          "Scoping inbound work from this site and staffing each project with a team of two builders.",
         status: "active",
       },
       {
@@ -1261,7 +1249,6 @@ export const ROADMAP_LINK: NavLink = { label: "Roadmap", href: "/roadmap" }
  * precedent: it exists so an advisor email can link to it, not to compete
  * with the top bar for a first-time visitor.
  */
-export const UPDATE_LINK: NavLink = { label: "Latest update", href: "/update" }
 
 /**
  * The Foundry's LinkedIn company page. Footer only, as a text link (the
@@ -1311,6 +1298,9 @@ export const UPDATE = {
   ],
   board: "Our advisors range from Anthropic and Pelion Venture Partners to BCG X, and AI Foundry is a member of Anthropic's Claude Partner Network.",
 } as const
+
+/** Footer label names the month, so an old update never reads as "latest" (2026-12-09). */
+export const UPDATE_LINK: NavLink = { label: UPDATE.month + " update", href: "/update" }
 
 /* ────────────────────────────────────────────────────────────
    Donors, at /donors
@@ -1405,7 +1395,7 @@ export const GIVE_ONLINE = {
 export const GIVE_CONTACT = {
   heading: "Talk with someone",
   detail: "To discuss what a gift could support, please reach out.",
-  name: "Scott Murff, Director, AI Foundry",
+  name: "Scott Murff, Faculty Director, AI Foundry",
   email: "scott.murff@byu.edu",
 }
 
@@ -1432,7 +1422,7 @@ export const APPROACH_EYEBROW = "Our approach"
 export const APPROACH_HEADING = "We train full-stack product builder-consultants."
 
 export const APPROACH_LEAD =
-  "A builder makes software products for themselves. A builder-consultant makes them " +
+  "A builder makes software products. A builder-consultant makes them " +
   "for a client, which also takes judgment, ownership of the outcome, communication, " +
   "and collaboration. We teach and measure both sets of skills."
 
@@ -1496,21 +1486,22 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
     blurb:
       "Students build their own product with AI coding agents, two weeks on each of the six " +
       "Builder skills. Each week we teach one technique, and students apply it to their product.",
-    points: ["MSB 341 · IS 693R · CS 498R", "Mondays, fall and winter"],
+    points: ["MSB 341 · MBA 693R", "Fall and winter"],
   },
   {
     title: "2. The Foundry Lab",
     blurb:
       "Students spend class time on client projects, working with their team and the faculty " +
       "advisor. Here they learn the Consultant skills and use the Builder skills for a client.",
-    points: ["MBA 693R · STRAT 490R", "Fridays, 8:00 to 11:50 AM"],
+    points: ["MBA 693R · STRAT 490R", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
   },
   {
     title: "3. Client engagements",
     blurb:
-      "Organizations hire the Foundry for five-week engagements staffed by one or two " +
-      "builders. The client runs the software, and it ships under the students' names.",
-    points: ["Five weeks, extendable", "Faculty oversight on every engagement"],
+      "Organizations hire the Foundry by the month. A team of two builders works about " +
+      "40 hours a week on each engagement. The client runs the software, and it ships " +
+      "under the students' names.",
+    points: ["Monthly, three months recommended", "A faculty Engagement Advisor on every engagement"],
   },
 ]
 
@@ -1518,11 +1509,11 @@ export const PEDAGOGY_PRINCIPLES: { title: string; body: string }[] = [
   {
     title: "Teams cover the toolkit together",
     body:
-      "Nobody arrives strong on all ten axes. Teams are staffed so the team covers every " +
-      "Builder axis, even when no single member does.",
+      "Nobody arrives strong on all six Builder skills. We staff teams so the team covers " +
+      "all six, even when no single member does.",
   },
   {
-    title: "Responsibility follows what you have shipped",
+    title: "Responsibility follows what a student has shipped",
     body:
       "A student's record decides what they own on a team: shadowing a project, " +
       "contributing a piece under supervision, or owning a workstream the client sees their " +
@@ -1547,8 +1538,8 @@ export const APPROACH_CULTURE_LINK: NavLink = { label: "How we operate", href: "
 export const APPROACH_CLIENT_HEADING = "What this means for your project."
 
 export const APPROACH_CLIENT_LEAD =
-  "Your team is rated on judgment, ownership, communication, and collaboration, and part " +
-  "of that rating comes from you."
+  "The students on your project are rated on judgment, ownership, communication, and " +
+  "collaboration, and part of that rating comes from you."
 
 /* For students ─────────────────────────────────────────────── */
 
@@ -1584,7 +1575,7 @@ export const PATH_FOUNDATION: PathStep = {
   step: "1. Foundation",
   number: "STRAT 435",
   title: "Product Management with AI",
-  today: "Today: MSB 341 (also IS 693R, CS 498R)",
+  today: "Today: MSB 341 (MBAs: MBA 693R)",
   detail: "Build, test, and launch a real digital product using AI coding agents. Prerequisite: IS 201 or equivalent.",
   when: "Fall or winter, sophomore or junior year",
 }
@@ -1628,41 +1619,64 @@ export const PATH_NOTE =
   "entrance exam at the end of winter, then join the studio and the practicum that fall. " +
   "Course numbers change in Fall 2027; the number to register for today is under each course."
 
-export const PATHWAYS_NOTE =
-  "2026-2027 is the Foundry's first year, so nobody has taken the prerequisite or the entrance exam yet. For " +
-  "this year only, there are three ways in. Whichever you choose, you are a full member " +
-  "of the Foundry."
+/** Winter 2027 tracks (Scott, 2026-11-30 to 2026-12-03), as the application at /app/apply states them.
+ *  Replaced the "three ways in, 2026-2027" pathways on 2026-12-09. No grant amounts here: the
+ *  application states them. */
+export const APPLY_URL = "/app/apply"
 
-export const PATHWAYS: { title: string; fall: string; winter: string; bestFor: string }[] = [
-  { title: "Option 1", fall: "Build only", winter: "Foundry Lab", bestFor: "You want the Builder toolkit first, with no client work in fall." },
-  { title: "Option 2", fall: "Build and Foundry Lab", winter: "Foundry Lab", bestFor: "You want to build the toolkit while staffed on a project. Plan for the extra time." },
-  { title: "Option 3", fall: "Foundry Lab only", winter: "Foundry Lab", bestFor: "You already have strong Builder skills." },
+export const TRACKS_HEADING = "Winter 2027: four tracks"
+
+export const TRACKS_NOTE =
+  "Every track applies through the same application in the app. Class for all four is " +
+  "Tuesdays and Thursdays, 9:30 to 10:45 AM."
+
+export const TRACKS: { title: string; blurb: string; points: string[] }[] = [
+  {
+    title: "Foundry Consulting",
+    blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
+    points: ["6 credits: STRAT 490R and MBA 693R", "About 20 hours a week"],
+  },
+  {
+    title: "Foundry Products",
+    blurb: "A team of three building one of the Foundry's own products, with a weekly review.",
+    points: ["3 credits", "About 10 hours a week"],
+  },
+  {
+    title: "Foundry Ventures",
+    blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
+    points: ["3 credits in STRAT 477R", "About 10 hours a week"],
+  },
+  {
+    title: "Foundry Internships",
+    blurb: "Product work at a company: MBAs bring their own internship, undergraduates are matched with a partner.",
+    points: ["3 credits in STRAT 477R", "About 10 hours a week"],
+  },
 ]
 
 export const EXPECT_HEADING = "What we expect"
 
 export const EXPECT: string[] = [
-  "About 10 hours a week, including the Friday studio block.",
-  "Typically another 10 hours in weeks when client demand calls for it.",
+  "Class on Tuesdays and Thursdays, 9:30 to 10:45 AM.",
+  "About 10 hours a week, or 20 on a client team.",
   "A written update every week.",
 ]
 
 export const RECEIVE_HEADING = "What you receive"
 
 export const RECEIVE: string[] = [
-  "Three credit hours per semester, six across the year.",
-  "A Claude plan for Foundry work, provided or reimbursed. The plan is set each term.",
-  "Production software in use at an organization, shipped under your name.",
-  "A client contact who can speak to your work.",
-  "Your Builder profile, at the start of the year and again in December.",
+  "Credit: 3 credit hours, or 6 on a client team.",
+  "A grant each semester. The amount depends on your track.",
+  "Software in use at an organization, shipped under your name.",
+  "A faculty advisor, and a client or mentor who can speak to your work.",
+  "Your Builder profile, updated after every sprint.",
 ]
 
 export const STANDING_EYEBROW = "Where you stand"
 
 export const STANDING_LEAD =
-  "Two profiles track your growth. The self-assessment takes about seven minutes, does " +
-  "not affect your grade, and helps us staff teams so every team covers every skill. A " +
-  "2 is more useful to us than an inflated 4."
+  "Two profiles track your growth. The self-assessment rates you 1 to 5 on each Builder " +
+  "skill, takes about seven minutes, does not affect your grade, and helps us staff teams " +
+  "so every team covers every skill. An honest 2 is more useful to us than an inflated 4."
 
 export const HANDBOOK_EYEBROW = "The handbook"
 

@@ -118,7 +118,7 @@ export default function NetworkPage() {
               <StayInTouchForm />
             </div>
             <p className="mt-6 text-center text-base text-text-primary">
-              Want an account in the app?{" "}
+              Want a member account?{" "}
               <a href={APP_JOIN} className="underline">
                 Join with a password
               </a>

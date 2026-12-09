@@ -7,10 +7,10 @@ import type { WorkItem } from "@/lib/content"
 /* The /work portfolio cards. One item shape (content.ts WorkItem), two
    presentations:
 
-   - ShowcaseCard: the library card. Thumbnail, kind line with the status
+   - ShowcaseCard: the /work card. Thumbnail, kind line with the status
      pill, name, blurb, tags, then the primary link and any secondary ones.
-     Every card in the library is this shape, products and repos alike.
-   - FeaturedCard: the "Start with these" row. Thumbnail, rank, name, the
+     Products and repos alike.
+   - FeaturedCard: the home page's three. Thumbnail, rank, name, the
      one-line blurb. The whole card is the link.
 
    The thumbnail is a 16:10 crop of the live thing, or a WorkPlate when there
@@ -77,7 +77,18 @@ function Ticks() {
   )
 }
 
-export function ShowcaseCard({ item }: { item: WorkItem }) {
+/** hideKind / hideStatus: for a section whose heading already says it (Products; Open-source tools). */
+export function ShowcaseCard({
+  item,
+  hideKind = false,
+  hideStatus = false,
+  eager = false,
+}: {
+  item: WorkItem
+  hideKind?: boolean
+  hideStatus?: boolean
+  eager?: boolean
+}) {
   const [primary, ...secondary] = item.links
   return (
     <article className="reg-card work-card">
@@ -93,15 +104,15 @@ export function ShowcaseCard({ item }: { item: WorkItem }) {
           tabIndex={-1}
           aria-hidden={item.imageAlt ? undefined : true}
         >
-          <Thumb item={item} />
+          <Thumb item={item} eager={eager} />
         </a>
       ) : (
-        <Thumb item={item} />
+        <Thumb item={item} eager={eager} />
       )}
       <div className="work-card__body">
         <div className="work-card__meta">
-          <Eyebrow>{item.kind}</Eyebrow>
-          <Badge tone={item.status === "Live" ? "accent" : "default"}>{item.status}</Badge>
+          {hideKind ? <span /> : <Eyebrow>{item.kind}</Eyebrow>}
+          {hideStatus ? null : <Badge tone={item.status === "Live" ? "accent" : "default"}>{item.status}</Badge>}
         </div>
         <h3 className="work-card__name">{item.name}</h3>
         <p className="work-card__blurb">{item.blurb}</p>

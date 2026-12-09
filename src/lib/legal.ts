@@ -106,7 +106,7 @@ export const PRIVACY = {
   /** Exactly what the two main-site handlers persist. Read from the code. */
   collects: [
     {
-      form: "Request a proposal",
+      form: "Start a project",
       path: "/quote",
       fields:
         "First and last name, email address, phone number, company, an optional website, a description of what you want built, and an optional timeline.",
@@ -195,7 +195,7 @@ export const CONTACT = {
     {
       title: "The program, or working with us",
       body: "Use the proposal form. It reaches the people who run the program.",
-      action: "Request a proposal",
+      action: "Start a project",
       href: "/quote",
     },
   ],

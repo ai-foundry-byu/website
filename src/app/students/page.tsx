@@ -21,8 +21,10 @@ import {
   JOIN_EYEBROW,
   JOIN_HEADING,
   NAV_ABOUT,
-  PATHWAYS,
-  PATHWAYS_NOTE,
+  APPLY_URL,
+  TRACKS,
+  TRACKS_HEADING,
+  TRACKS_NOTE,
   RECEIVE,
   RECEIVE_HEADING,
   SCHOOL_FULL,
@@ -37,7 +39,7 @@ import {
 export const metadata: Metadata = {
   title: "For students",
   description:
-    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the classes, the 2026-2027 pathways, the commitment, and the handbook.",
+    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the classes, the Winter 2027 tracks, the commitment, and the handbook.",
   alternates: { canonical: "/students" },
 }
 
@@ -109,8 +111,8 @@ export default function StudentsPage() {
               {STUDENTS_LEAD}
             </p>
             <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "28px" }}>
-              <Button variant="primary" size="lg" href={SELF_ASSESSMENT_URL}>
-                Take the self-assessment
+              <Button variant="primary" size="lg" href={APPLY_URL}>
+                Apply
               </Button>
               <Button variant="outline" size="lg" href={HANDBOOK_URL}>
                 Read the handbook
@@ -130,16 +132,21 @@ export default function StudentsPage() {
               <p className="caption" style={{ color: "var(--text-meta)", margin: "16px 0 0", maxWidth: "80ch" }}>{PATH_NOTE}</p>
             </Reveal>
             <Reveal>
-              <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 8px", color: "var(--navy)" }}>This year only: three ways in, 2026-2027</h3>
-              <p style={{ ...BODY, maxWidth: "66ch" }}>{PATHWAYS_NOTE}</p>
+              <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 8px", color: "var(--navy)" }}>{TRACKS_HEADING}</h3>
+              <p style={{ ...BODY, maxWidth: "66ch" }}>{TRACKS_NOTE}</p>
             </Reveal>
             <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px", alignItems: "stretch" }}>
-              {PATHWAYS.map((p) => (
-                <StaggerItem key={p.title}>
-                  <Card title={p.title} blurb={p.bestFor} points={[`Fall: ${p.fall}`, `Winter: ${p.winter}`]} />
+              {TRACKS.map((t) => (
+                <StaggerItem key={t.title}>
+                  <Card title={t.title} blurb={t.blurb} points={t.points} />
                 </StaggerItem>
               ))}
             </Stagger>
+            <Reveal>
+              <Button variant="primary" href={APPLY_URL}>
+                Apply
+              </Button>
+            </Reveal>
           </div>
         </section>
 

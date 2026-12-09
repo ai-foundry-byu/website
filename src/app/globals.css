@@ -574,8 +574,8 @@ html {
 /* ── /work portfolio (content.ts WORK) ─────────────────────
    One grid ladder for both the featured row and the library: 3 across at
    desktop, 2 at tablet, 1 on a phone. Fixed columns, not auto-fit, so a
-   card keeps one width whatever a filter leaves. Six featured and fifteen
-   library entries both divide by three, so the unfiltered desktop grids
+   card keeps one width whatever a filter leaves. Three products and twelve
+   tools both divide by three, so the unfiltered desktop grids
    end on a full row. */
 .work-grid {
   display: grid;
@@ -795,39 +795,20 @@ html {
   overflow-wrap: anywhere;
 }
 
-/* Library controls. */
-.work-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-.work-controls__search { flex: 1 1 320px; max-width: 560px; display: flex; flex-direction: column; gap: 8px; }
-.work-controls__sort { flex: 0 0 200px; margin-left: auto; display: flex; flex-direction: column; gap: 8px; }
-.work-label {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: var(--size-ui);
-  line-height: 1.2;
-  color: var(--navy);
-}
-@media (max-width: 639px) {
-  .work-controls__sort { flex: 1 1 100%; margin-left: 0; }
-}
+/* The two /work sections. A hairline rule and generous space separate them,
+   so Products and Open-source tools read as two shelves, not one list. */
+.work-section { padding: 56px 24px 0; scroll-margin-top: 96px; }
+.work-section + .work-section .work-section__head { border-top: 1px solid var(--border-hairline); padding-top: 48px; }
+.work-section--last { padding-bottom: 96px; }
+.work-section__head { margin-bottom: 24px; }
+.work-count a { color: inherit; text-decoration: none; }
+
 .work-facet {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
   margin-bottom: 12px;
-}
-.work-facet__label {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: var(--size-ui);
-  color: var(--navy);
-  min-width: 52px;
 }
 .work-facet__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .work-chip {
@@ -849,33 +830,7 @@ html {
 .work-chip:hover { border-color: var(--navy); }
 .work-chip[aria-pressed="true"] { background: var(--royal); border-color: var(--royal); color: var(--white); }
 .work-chip[aria-pressed="true"] .work-chip__count { color: var(--white); }
-.work-chip:disabled { cursor: default; color: var(--slate); border-color: var(--border-hairline); }
-.work-chip:disabled .work-chip__count { color: var(--slate); }
 .work-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
-.work-showing {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  margin: 8px 0 20px;
-  font-size: var(--size-caption);
-  color: var(--text-meta);
-}
-.work-clear {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  font-weight: 500;
-  color: var(--royal);
-  cursor: pointer;
-}
-.work-empty {
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius);
-  padding: 48px 32px;
-  text-align: center;
-  color: var(--text-meta);
-}
 
 ::selection {
   background: var(--royal);
