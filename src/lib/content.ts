@@ -305,13 +305,7 @@ const GH = "https://github.com/ai-foundry-byu/"
 
 export const WORK_HEADING = "What we've built."
 
-/**
- * Written for a visitor, not for the people who built the page (Scott, 2026-12-09: the
- * old lines read like instructions to a model). Not "everything we have shipped": client
- * builds that have not agreed to be named are not here.
- */
-export const WORK_LEAD =
-  "Software and open-source tools built by AI Foundry students at the BYU Marriott School of Business."
+/* /work has no lead under the heading (Scott, 2026-12-09: "Kill this copy"). */
 
 /** /work in two sections, each entry once (Scott, 2026-12-09). Products are the kind
  *  "Product"; everything else is a public repo. */

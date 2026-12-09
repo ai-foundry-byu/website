@@ -8,7 +8,6 @@ import {
   SCHOOL_FULL,
   WORK,
   WORK_HEADING,
-  WORK_LEAD,
   WORK_PRODUCTS_HEADING,
   WORK_PRODUCTS_LEAD,
   WORK_TOOLS_HEADING,
@@ -38,7 +37,6 @@ export default function WorkPage() {
         <section style={{ padding: "64px 24px 0" }}>
           <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
             <h1 className="work-h1">{WORK_HEADING}</h1>
-            <p className="work-lead">{WORK_LEAD}</p>
             <p className="work-count">
               <a href="#products" className="link-draw">{products.length} products</a> ·{" "}
               <a href="#tools" className="link-draw">{tools.length} open-source tools</a>

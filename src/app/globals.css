@@ -597,13 +597,6 @@ html {
   margin: 0;
 }
 .work-h2 { color: var(--navy); margin: 0; }
-.work-lead {
-  font-size: var(--size-body);
-  line-height: 1.55;
-  color: var(--text-meta);
-  max-width: 60ch;
-  margin: 18px 0 0;
-}
 .work-sublead {
   font-size: var(--size-ui);
   line-height: 1.5;
