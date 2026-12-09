@@ -1580,7 +1580,8 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
  * filing (program/curriculum/coursedog-f2027): STRAT 435 replaces MSB 341, STRAT 437 replaces
  * MSB 342, and the Foundry runs as STRAT 477R AI Product Practicum, variable 3 to 6 credits.
  * STRAT 475R was withdrawn 2026-11-09. MBAs take both the foundation course and the Foundry as
- * MBA 693R for now (Scott, 2026-12-09).
+ * MBA 693R for now (Scott, 2026-12-09); all four tracks are the one class, and the MBA version
+ * is also variable 3 to 6 credits.
  */
 export const COURSES_HEADING = "Course numbers"
 
@@ -1600,7 +1601,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     note: "STRAT numbers pending university approval.",
     rows: [
       { label: "Foundation course", value: "STRAT 435 Product Management with AI (MBAs: MBA 693R)" },
-      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R)" },
+      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R, also 3 to 6 credits)" },
       { label: "Lecture series", value: "STRAT 437 Product and AI Lecture Series" },
     ],
   },
