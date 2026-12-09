@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ds/Eyebrow"
 export const metadata: Metadata = {
   title: "Advise a team: MBA Full-Stack Product Builder Case Competition",
   description:
-    "Advise one of twelve MBA teams building a working AI product, January 27 to 29, 2027, and judge the finals at BYU. Hosted by the AI Foundry at BYU Marriott.",
+    "Advise one of twelve MBA teams building a working AI product, March 3 to 6, 2027, and judge the finals at BYU. Hosted by the AI Foundry at BYU Marriott.",
   alternates: { canonical: "/competition/advise" },
 }
 
@@ -21,7 +21,7 @@ export default function AdvisePage() {
       <main>
         <section style={{ padding: "64px 24px 48px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <Eyebrow>January 27 to 29, 2027</Eyebrow>
+            <Eyebrow>March 3 to 6, 2027</Eyebrow>
             <h1
               style={{
                 fontFamily: "var(--font-display)",
@@ -43,8 +43,8 @@ export default function AdvisePage() {
 
             <h2 style={h2}>What advisors do</h2>
             <p style={body}>
-              Each advisor is matched with one team. You help them during the build on Wednesday and Thursday, January 27
-              and 28, remotely and on your own schedule. On Friday, January 29, you are at BYU in Provo, Utah, and serve
+              Each advisor is matched with one team. You help them during the build on Wednesday and Thursday, March 3
+              and 4, remotely and on your own schedule. On Friday, March 5, you are at BYU in Provo, Utah, and serve
               on the panel of judges. You do not score your own team.
             </p>
 
@@ -57,7 +57,7 @@ export default function AdvisePage() {
             <p style={{ ...body, marginTop: "36px", fontSize: "15px", color: "var(--text-meta)" }}>
               Hosted by the AI Foundry, an experiential learning experience for MBA and undergraduate students within the
               BYU Marriott Strategy Program. Details for students: <a href="/competition">aifoundry.byu.edu/competition</a>.
-              Questions: <a href="mailto:scott.murff@byu.edu">scott.murff@byu.edu</a>
+              Questions: <a href="mailto:aifoundry@byu.edu">aifoundry@byu.edu</a>
             </p>
           </div>
         </section>

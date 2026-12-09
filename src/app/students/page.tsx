@@ -188,6 +188,12 @@ export default function StudentsPage() {
         <section style={{ padding: "28px 24px 40px", position: "relative" }}>
           <DrawRule bleed />
           <p style={{ maxWidth: "var(--container)", margin: "0 auto", fontSize: "15px", color: "var(--text-meta)" }}>
+            MBA student? Build a working AI product in 36 hours at the{" "}
+            <Link href="/competition" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
+              MBA Full-Stack Product Builder Case Competition, March 3 to 6, 2027 →
+            </Link>
+          </p>
+          <p style={{ maxWidth: "var(--container)", margin: "12px auto 0", fontSize: "15px", color: "var(--text-meta)" }}>
             {ALUMNI_LINE}{" "}
             <Link href={NETWORK.href} className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
               {NETWORK.label} →
