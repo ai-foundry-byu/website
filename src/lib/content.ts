@@ -1602,6 +1602,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     rows: [
       { label: "Foundation course", value: "STRAT 435 Product Management with AI (MBAs: MBA 693R)" },
       { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R, also 3 to 6 credits)" },
+      { label: "Foundry Internships", value: "6 credits, required" },
       { label: "Lecture series", value: "STRAT 437 Product and AI Lecture Series" },
     ],
   },
