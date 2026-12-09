@@ -1593,7 +1593,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
       { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits" },
       { label: "Foundry Products", value: "STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs), 3 credits" },
       { label: "Ventures and Internships", value: "STRAT 477R, 3 credits" },
-      { label: "Lecture series", value: "MSB 342" },
+      { label: "Lecture series (optional)", value: "MSB 342" },
     ],
   },
   {
@@ -1603,7 +1603,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
       { label: "Foundation course", value: "STRAT 435 Product Management with AI (MBAs: MBA 693R)" },
       { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R, also 3 to 6 credits)" },
       { label: "Foundry Internships", value: "6 credits, required" },
-      { label: "Lecture series", value: "STRAT 437 Product and AI Lecture Series" },
+      { label: "Lecture series (optional)", value: "STRAT 437 Product and AI Lecture Series" },
     ],
   },
 ]
