@@ -7,7 +7,6 @@ import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { PathwayMap } from "@/components/PathwayMap"
 import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
 import {
   ALUMNI_LINE,
@@ -17,14 +16,19 @@ import {
   HANDBOOK_LEAD,
   HANDBOOK_LINKS,
   HANDBOOK_URL,
-  PATH_NOTE,
   JOIN_EYEBROW,
   JOIN_HEADING,
   NAV_ABOUT,
   APPLY_URL,
+  COURSES_HEADING,
+  COURSES_TERMS,
+  LANES,
   TRACKS,
+  TRACKS_EYEBROW,
   TRACKS_HEADING,
+  TRACKS_LEAD,
   TRACKS_NOTE,
+  WAYS_IN,
   RECEIVE,
   RECEIVE_HEADING,
   SCHOOL_FULL,
@@ -39,7 +43,7 @@ import {
 export const metadata: Metadata = {
   title: "For students",
   description:
-    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the classes, the Winter 2027 tracks, the commitment, and the handbook.",
+    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the Winter 2027 tracks for MBAs and undergraduates, how to get in, course numbers, and the handbook.",
   alternates: { canonical: "/students" },
 }
 
@@ -121,31 +125,79 @@ export default function StudentsPage() {
           </Reveal>
         </section>
 
-        <section style={{ padding: "56px 24px 64px", position: "relative" }}>
+        <section aria-labelledby="tracks-heading" style={{ padding: "56px 24px 64px", position: "relative" }}>
           <DrawRule bleed />
-          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "32px" }}>
+          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "28px" }}>
             <Reveal>
-              <SectionHeader eyebrow={JOIN_EYEBROW} title={JOIN_HEADING} align="left" />
+              <SectionHeader eyebrow={TRACKS_EYEBROW} title={TRACKS_HEADING} align="left" id="tracks-heading" />
+              <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
             <Reveal>
-              <PathwayMap />
-              <p className="caption" style={{ color: "var(--text-meta)", margin: "16px 0 0", maxWidth: "80ch" }}>{PATH_NOTE}</p>
+              <div className="lanes" role="table" aria-label="Winter 2027 tracks and roles by program">
+                <div className="lanes__row lanes__row--head" role="row">
+                  <span role="columnheader">Track</span>
+                  <span role="columnheader">{LANES.mba}</span>
+                  <span role="columnheader">{LANES.ug}</span>
+                </div>
+                {TRACKS.map((t) => (
+                  <div className="lanes__row" role="row" key={t.name}>
+                    <div className="lanes__track" role="rowheader">
+                      <h3 className="lanes__name">{t.name}</h3>
+                      <p className="lanes__load">{t.load}</p>
+                      <p className="lanes__blurb">{t.blurb}</p>
+                    </div>
+                    {([["mba", t.mba], ["ug", t.ug]] as const).map(([k, l]) => (
+                      <div className="lanes__cell" role="cell" key={k}>
+                        <span className="lanes__lane">{LANES[k]}</span>
+                        <span className="lanes__role">{l.role}</span>
+                        <span className="lanes__detail">{l.detail}</span>
+                        <span className="lanes__spots">{l.spots}</span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <p className="caption" style={{ color: "var(--text-meta)", margin: "16px 0 0", maxWidth: "80ch" }}>{TRACKS_NOTE}</p>
             </Reveal>
             <Reveal>
-              <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 8px", color: "var(--navy)" }}>{TRACKS_HEADING}</h3>
-              <p style={{ ...BODY, maxWidth: "66ch" }}>{TRACKS_NOTE}</p>
+              <Button variant="primary" href={APPLY_URL}>
+                Apply for Winter 2027
+              </Button>
             </Reveal>
-            <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))", gap: "16px", alignItems: "stretch" }}>
-              {TRACKS.map((t) => (
-                <StaggerItem key={t.title}>
-                  <Card title={t.title} blurb={t.blurb} points={t.points} />
+          </div>
+        </section>
+
+        <section aria-labelledby="ways-heading" style={{ padding: "56px 24px 64px", position: "relative" }}>
+          <DrawRule bleed />
+          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "28px" }}>
+            <Reveal>
+              <SectionHeader eyebrow={JOIN_EYEBROW} title={JOIN_HEADING} align="left" id="ways-heading" />
+            </Reveal>
+            <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "16px", alignItems: "stretch" }}>
+              {WAYS_IN.map((w) => (
+                <StaggerItem key={w.title}>
+                  <Card title={w.title} blurb={w.blurb} />
                 </StaggerItem>
               ))}
             </Stagger>
             <Reveal>
-              <Button variant="primary" href={APPLY_URL}>
-                Apply
-              </Button>
+              <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 14px", color: "var(--navy)" }}>{COURSES_HEADING}</h3>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: "32px" }}>
+                {COURSES_TERMS.map((t) => (
+                  <div key={t.term}>
+                    <p className="lanes__term">{t.term}</p>
+                    <dl className="courses">
+                      {t.rows.map((r) => (
+                        <div key={r.label} className="courses__row">
+                          <dt>{r.label}</dt>
+                          <dd>{r.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {t.note ? <p className="caption" style={{ color: "var(--text-meta)", margin: "10px 0 0" }}>{t.note}</p> : null}
+                  </div>
+                ))}
+              </div>
             </Reveal>
           </div>
         </section>

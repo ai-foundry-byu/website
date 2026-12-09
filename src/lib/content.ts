@@ -1553,115 +1553,129 @@ export const STUDENTS_LEAD =
   "The AI Foundry is a BYU Marriott studio where students build AI software for real " +
   "organizations. Here is how to join, what it asks of you, and what you get."
 
-export const JOIN_EYEBROW = "How to join"
+export const JOIN_EYEBROW = "How to get in"
 
-export const JOIN_HEADING = "Take the foundation, pass the entrance exam, then join the studio."
+export const JOIN_HEADING = "Two ways in, one application."
 
-/**
- * The product pathway as Scott sent it to prospective students (2026-10-14),
- * plus the entrance exam between the foundation and the studio. The final
- * exam of the foundation course is the entrance exam. Numbers change in
- * Fall 2027; `today` is the number a student registers for now.
- */
-export type PathStep = { step: string; number: string; title: string; today: string; detail: string; when: string }
-
-export const PATH_FOUNDATION: PathStep = {
-  step: "1. Foundation",
-  number: "STRAT 435",
-  title: "Product Management with AI",
-  today: "Today: MSB 341 (MBAs: MBA 693R)",
-  detail: "Build, test, and launch a real digital product using AI coding agents. Prerequisite: IS 201 or equivalent.",
-  when: "Fall or winter, sophomore or junior year",
-}
-
-export const PATH_GATE = {
-  label: "Entrance exam",
-  detail: "The foundation course's final is the Foundry entrance exam. Pass it to enroll in the studio and the practicum.",
-}
-
-export const PATH_LECTURES: PathStep = {
-  step: "Alongside",
-  number: "STRAT 437",
-  title: "Product and AI Lecture Series",
-  today: "Today: MSB 342",
-  detail: "Product and AI leaders on the work and the careers. No prerequisite.",
-  when: "Winter",
-}
-
-export const PATH_STUDIO: PathStep = {
-  step: "2. Studio",
-  number: "STRAT 475R",
-  title: "AI Product Studio",
-  today: "Today: AI Foundry Lab, STRAT 490R / MBA 693R",
-  detail: "AI-native product methods, learned by building from customer discovery through launch.",
-  when: "Fall and winter, alongside the practicum",
-}
-
-export const PATH_PRACTICUM: PathStep = {
-  step: "3. Practicum",
-  number: "STRAT 477R",
-  title: "AI Product Practicum",
-  today: "Today: STRAT 477R APM Lab",
-  detail: "Real product work for a client, an employer, or your own venture.",
-  when: "Fall and winter, alongside the studio",
-}
-
-export const PATH_SEMESTERS = ["Fall, year 1", "Winter, year 1", "Fall, year 2", "Winter, year 2"]
-
-export const PATH_NOTE =
-  "The foundation course runs every fall and winter. Start it in winter and you take the " +
-  "entrance exam at the end of winter, then join the studio and the practicum that fall. " +
-  "Course numbers change in Fall 2027; the number to register for today is under each course."
-
-/** Winter 2027 tracks (Scott, 2026-11-30 to 2026-12-03), as the application at /app/apply states them.
- *  Replaced the "three ways in, 2026-2027" pathways on 2026-12-09. No grant amounts here: the
- *  application states them. */
-export const APPLY_URL = "/app/apply"
-
-export const TRACKS_HEADING = "Winter 2027: four tracks"
-
-export const TRACKS_NOTE =
-  "Every track applies through the same application in the app. Class for all four is " +
-  "Tuesdays and Thursdays, 9:30 to 10:45 AM."
-
-export const TRACKS: { title: string; blurb: string; points: string[] }[] = [
+/** Scott, 2026-12-09: anyone can test in by completing the full application. The foundation
+ *  course's final is the entrance exam, and its score carries over into the application. */
+export const WAYS_IN: { title: string; blurb: string }[] = [
   {
-    title: "Foundry Consulting",
-    blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
-    points: ["6 credits: STRAT 490R and MBA 693R", "About 20 hours a week"],
+    title: "Take the foundation course",
+    blurb:
+      "Product Management with AI. Its final is the Foundry entrance exam, and your score " +
+      "carries over when you apply.",
   },
   {
-    title: "Foundry Products",
-    blurb: "A team of three building one of the Foundry's own products, with a weekly review.",
-    points: ["3 credits", "About 10 hours a week"],
-  },
-  {
-    title: "Foundry Ventures",
-    blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
-    points: ["3 credits in STRAT 477R", "About 10 hours a week"],
-  },
-  {
-    title: "Foundry Internships",
-    blurb: "Product work at a company: MBAs bring their own internship, undergraduates are matched with a partner.",
-    points: ["3 credits in STRAT 477R", "About 10 hours a week"],
+    title: "Test in",
+    blurb:
+      "No course needed. Complete the full application, including the take-home build case " +
+      "and the entrance exam.",
   },
 ]
+
+/**
+ * Course numbers change in Fall 2027 (Scott, 2026-12-09: "there is a winter 2027 answer and a
+ * fall 2027 answer"). Winter 2027 is what the application and AIM say. Fall 2027 is the CourseDog
+ * filing (program/curriculum/coursedog-f2027): STRAT 435 replaces MSB 341, STRAT 437 replaces
+ * MSB 342, and the Foundry runs as STRAT 477R AI Product Practicum, variable 3 to 6 credits.
+ * STRAT 475R was withdrawn 2026-11-09. The MBA numbers for Fall 2027 are not settled.
+ */
+export const COURSES_HEADING = "Course numbers"
+
+export const COURSES_TERMS: { term: string; note?: string; rows: { label: string; value: string }[] }[] = [
+  {
+    term: "Winter 2027",
+    rows: [
+      { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
+      { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits" },
+      { label: "Foundry Products", value: "STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs), 3 credits" },
+      { label: "Ventures and Internships", value: "STRAT 477R, 3 credits" },
+      { label: "Lecture series", value: "MSB 342" },
+    ],
+  },
+  {
+    term: "Fall 2027",
+    note: "Pending university approval. MBA course numbers to be announced.",
+    rows: [
+      { label: "Foundation course", value: "STRAT 435 Product Management with AI" },
+      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits" },
+      { label: "Lecture series", value: "STRAT 437 Product and AI Lecture Series" },
+    ],
+  },
+]
+
+/**
+ * Winter 2027 tracks and lanes, as the application at /app/apply states them (Strategy repo,
+ * src/lib/practice/application.ts: TRACK_GROUPS and PARTICIPATION, checked 2026-12-09). Each
+ * track has an MBA lane and an undergraduate lane; the role titles are the application's.
+ * Change them there first, then here. No grant amounts: the application states them.
+ */
+export const APPLY_URL = "/app/apply"
+
+export const TRACKS_EYEBROW = "Winter 2027"
+
+export const TRACKS_HEADING = "Four tracks, two lanes in each."
+
+export const TRACKS_LEAD =
+  "Second-year MBAs and undergraduate juniors and seniors apply through one application. " +
+  "Pick a track; your program decides your role in it. Applications close December 31."
+
+export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and seniors" } as const
+
+export type Lane = { role: string; spots: string; detail: string }
+
+export const TRACKS: { name: string; load: string; blurb: string; mba: Lane; ug: Lane }[] = [
+  {
+    name: "Foundry Consulting",
+    load: "6 credits · 20 hours a week",
+    blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
+    mba: { role: "Senior Product Manager (External)", spots: "6 spots", detail: "Build and consult, and run the engagement day to day." },
+    ug: { role: "Forward Deployed Engineer", spots: "6 spots", detail: "Build and consult on the client engagement." },
+  },
+  {
+    name: "Foundry Products",
+    load: "3 credits · 10 hours a week",
+    blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
+    mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", detail: "Lead the product team." },
+    ug: { role: "Product Manager", spots: "6 spots", detail: "Build the product with your team." },
+  },
+  {
+    name: "Foundry Ventures",
+    load: "3 credits · 10 hours a week",
+    blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
+    mba: { role: "MBA Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
+    ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
+  },
+  {
+    name: "Foundry Internships",
+    load: "3 credits · 10 hours a week",
+    blurb: "Product work at a company, mentored by Craig Clawson.",
+    mba: { role: "Senior Product Manager", spots: "5 spots", detail: "Bring an internship you have already found." },
+    ug: { role: "Product Manager", spots: "10 spots", detail: "We match you with a Foundry partner company." },
+  },
+]
+
+export const TRACKS_NOTE =
+  "Every applicant takes the entrance exam and asks one person for a reference. Ventures and " +
+  "Internships applicants describe their company or internship instead of the take-home build " +
+  "case. First-year MBAs take the foundation course and apply in their second year."
 
 export const EXPECT_HEADING = "What we expect"
 
 export const EXPECT: string[] = [
   "Class on Tuesdays and Thursdays, 9:30 to 10:45 AM.",
-  "About 10 hours a week, or 20 on a client team.",
+  "About 10 hours a week, or 20 in Foundry Consulting.",
   "A written update every week.",
 ]
 
 export const RECEIVE_HEADING = "What you receive"
 
 export const RECEIVE: string[] = [
-  "Credit: 3 credit hours, or 6 on a client team.",
-  "A grant each semester. The amount depends on your track.",
-  "Software in use at an organization, shipped under your name.",
-  "A faculty advisor, and a client or mentor who can speak to your work.",
+  "Credit: 3 credit hours, or 6 in Foundry Consulting.",
+  "In Consulting and Products, a grant each semester. The amount depends on your track.",
+  "Work in use at a real organization, with your name on it.",
+  "A faculty advisor or mentor, and a client or employer who can speak to your work.",
   "Your Builder profile, updated after every sprint.",
 ]
 
@@ -1677,16 +1691,18 @@ export const HANDBOOK_EYEBROW = "The handbook"
 export const HANDBOOK_LEAD =
   "Everything a Foundry student needs to know is in the course book."
 
-/** Only chapters that are published; each path was checked live 2026-10-15. */
+/** Only chapters that are published; each path was checked live 2026-12-09 (How teams are staffed was removed from the book). */
 export const HANDBOOK_LINKS: NavLink[] = [
   { label: "The Constitution", href: HANDBOOK_URL + "students/00-constitution.html" },
   { label: "Syllabus", href: HANDBOOK_URL + "students/01-syllabus.html" },
   { label: "Getting started", href: HANDBOOK_URL + "students/02-getting-started.html" },
   { label: "Weekly updates", href: HANDBOOK_URL + "students/03-weekly-updates.html" },
   { label: "Build standards", href: HANDBOOK_URL + "students/04-build-standards.html" },
-  { label: "How teams are staffed", href: HANDBOOK_URL + "students/05-how-teams-are-staffed.html" },
   { label: "The Builder and the Consultant", href: HANDBOOK_URL + "students/06-builder-and-consultant.html" },
   { label: "Resources by skill", href: HANDBOOK_URL + "students/07-resources.html" },
+  { label: "Sprints", href: HANDBOOK_URL + "students/11-sprints.html" },
+  { label: "Engagement Success Guide", href: HANDBOOK_URL + "students/13-engagement-success-guide.html" },
+  { label: "Leadership roles", href: HANDBOOK_URL + "students/15-leadership-roles.html" },
 ]
 
 export const ALUMNI_LINE = "Graduated, or mentoring builders?"
