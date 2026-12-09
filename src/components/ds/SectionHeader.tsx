@@ -8,12 +8,15 @@ export function SectionHeader({
   lead,
   align = "center",
   onDark,
+  id,
 }: {
   eyebrow?: string
   title: string
   lead?: string
   align?: "center" | "left"
   onDark?: boolean
+  /** On the h2, for a section's aria-labelledby. */
+  id?: string
 }) {
   const center = align === "center"
   return (
@@ -28,6 +31,7 @@ export function SectionHeader({
     >
       {eyebrow ? <Eyebrow tone={onDark ? "on-dark" : "accent"}>{eyebrow}</Eyebrow> : null}
       <h2
+        id={id}
         style={{
           fontFamily: "var(--font-display)",
           fontWeight: 700,
