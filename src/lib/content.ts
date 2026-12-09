@@ -212,9 +212,8 @@ export const BUILDERS_HEADLINE =
 
    Until 2026-11-19 this was two lists on two halves of the page: SHOWCASE
    (four products with screenshots) and TOOLKIT (eleven open-source repos as
-   text-only boxes). They are one portfolio now, the way a builder's own
-   /projects page is: a numbered "Start with these" row, then one library
-   with search, Kind and Status facets and a sort, every card the same shape.
+   text-only boxes). They are one portfolio now, every card the same shape, shown as two
+   sections (see below).
 
    Honesty rules, carried over from both lists, unchanged:
    - These are products built by Foundry builders, stated as exactly that.
@@ -240,15 +239,14 @@ export const BUILDERS_HEADLINE =
    people use it now, Onboarding means shipped and not yet in service, Open
    source means a public, licensed repo anyone can install.
 
-   featured is the "Start with these" rank (1 = first). Six, three across, so
-   the row has no empty slot at desktop. The pick alternates products and the
-   strongest tools so a stranger can click every one and land on something
-   real: a live product, the marketplace's public catalog, a repo whose
-   README runs. `line` is the one-line blurb that row shows; it may only
-   shorten the full blurb, never add to it.
+   /work shows two sections, each entry once (Scott, 2026-12-09): Products
+   (kind Product), then Open-source tools (everything else). Until then it
+   had a numbered "Start with these" row of six above a library of all
+   fifteen, so six cards appeared twice. `featured` and `line` now serve
+   only the home page's three (HOME_WORK); `line` may only shorten the
+   full blurb, never add to it.
 
-   Array order is the library's "Featured first" order after the six: the
-   rest interleave kinds (tool, agent, learning) so their plates, which are
+   Array order is the order on /work. The repos interleave kinds (tool, agent, learning) so their plates, which are
    colored by kind, never stack three of one color in a row.
 
    Images are 1200x750 (16:10) crops in public/showcase/. The French 80/20
@@ -282,9 +280,9 @@ export type WorkItem = {
   kind: WorkKind
   status: WorkStatus
   blurb: string
-  /** Featured-row copy. Only for featured entries; shortens `blurb`, adds nothing. */
+  /** Home-page card copy. Shortens `blurb`, adds nothing. */
   line?: string
-  /** "Start with these" rank, 1 first. Omit to stay library-only. */
+  /** Home-page rank, 1 first (HOME_WORK only). */
   featured?: number
   /** Stack and topic tags. Kind and status are fields, so never repeat them here. */
   tags: string[]
@@ -307,18 +305,23 @@ const GH = "https://github.com/ai-foundry-byu/"
 export const WORK_HEADING = "What we've built."
 
 /**
- * Not "Everything we have shipped": client builds that have not agreed to be
- * named are not here, and neither is Agent Team Kit, so "everything" would
- * overstate. The lead says what IS here and why the rest is not.
+ * Written for a visitor, not for the people who built the page (Scott, 2026-12-09: the
+ * old lines read like instructions to a model). Not "everything we have shipped": client
+ * builds that have not agreed to be named are not here.
  */
 export const WORK_LEAD =
-  "Products and the open-source tools behind them, built by Foundry builders. Every card links to the real thing. Client work joins when the client agrees to be named."
+  "Software and open-source tools built by AI Foundry students at the BYU Marriott School of Business."
 
-export const WORK_FEATURED_HEADING = "Start with these"
+/** /work in two sections, each entry once (Scott, 2026-12-09). Products are the kind
+ *  "Product"; everything else is a public repo. */
+export const WORK_PRODUCTS_HEADING = "Products"
 
-export const WORK_FEATURED_LEAD = "Six picked so a stranger can click every one."
+export const WORK_PRODUCTS_LEAD = "Applications our teams have built and launched."
 
-export const WORK_LIBRARY_HEADING = "The library"
+export const WORK_TOOLS_HEADING = "Open-source tools"
+
+export const WORK_TOOLS_LEAD =
+  "Tools we use to build software with AI agents, free on GitHub for anyone to use."
 
 export const WORK_CTA = { label: "See all our work", href: "/work" }
 
@@ -327,10 +330,8 @@ export const WORK: WorkItem[] = [
     name: "LawGrader / WriteGrader",
     kind: "Product",
     status: "Live",
-    featured: 1,
     blurb:
       "Agentic grading for legal and academic writing. It drafts the scores and the margin comments; the instructor decides every final grade.",
-    line: "Agentic grading for legal and academic writing. The instructor decides every final grade.",
     tags: ["Web", "AI grading"],
     links: [
       { href: "https://lawgrader.ai", label: "Visit lawgrader.ai" },
@@ -342,10 +343,8 @@ export const WORK: WorkItem[] = [
     name: "AI Foundry Marketplace",
     kind: "Marketplace",
     status: "Open source",
-    featured: 2,
     blurb:
-      "Installable Claude Code plugins for the way we build: an eight-stage SDLC from requirements to ship, plus QA, guardrails, design, evals and device-testing plugins. Every skill is labelled by how well it has been tested.",
-    line: "Installable Claude Code plugins for the way we build, each skill labelled by how well it has been tested.",
+      "Installable Claude Code plugins for the way we build: an eight-stage SDLC from requirements to ship, plus QA, guardrails, design, evals and device-testing plugins. Every skill is labeled by how well it has been tested.",
     tags: ["Claude Code", "Plugins", "SDLC"],
     links: [
       { href: "https://ai-foundry-byu.github.io/foundry-marketplace/", label: "Open the catalog" },
@@ -358,10 +357,8 @@ export const WORK: WorkItem[] = [
     name: "CareBridge Connect",
     kind: "Product",
     status: "Onboarding",
-    featured: 3,
     blurb:
-      "An AI-native administration system for skilled nursing and acute care. It turns the notes staff already write in the EHR into plain-language updates for approved family members: changes of condition, appointments, events. HIPAA-compliant architecture throughout, with role-based access, encryption, and audit logging on every PHI access. Onboarding its first five facilities, each over 100 residents.",
-    line: "Turns the notes staff already write in the EHR into plain-language updates for approved family members.",
+      "An AI-native administration system for skilled nursing and acute care. It turns the notes staff already write in the EHR into plain-language updates for approved family members. HIPAA-compliant architecture, with audit logging on every access to patient data. Onboarding its first five facilities.",
     tags: ["Web", "Healthcare"],
     links: [{ href: "https://carebridgeconnect.ai", label: "Visit carebridgeconnect.ai" }],
     image: "/showcase/carebridge-connect.jpg",
@@ -370,10 +367,8 @@ export const WORK: WorkItem[] = [
     name: "App Feedback Loop",
     kind: "Spec",
     status: "Open source",
-    featured: 4,
     blurb:
       "Open-source build spec for an AI-native feedback widget: one click captures a screenshot and the machine context around it, Claude Code fixes with that context loaded, and the fix commit is reported back to the person who filed it. Built into every app we ship.",
-    line: "One click captures a screenshot and its context, Claude Code fixes it, and the fix is reported back.",
     tags: ["AI-native dev", "Claude Code"],
     links: [{ href: GH + "app-feedback-loop", label: "View repo" }],
     image: "/showcase/app-feedback-loop.jpg",
@@ -383,7 +378,6 @@ export const WORK: WorkItem[] = [
     name: "French 80/20",
     kind: "Product",
     status: "Live",
-    featured: 5,
     blurb:
       "An AI-native French learning app for web and iPhone, built around the words you actually use and measured progress toward 80% of everyday French.",
     line: "An AI-native French learning app for web and iPhone, built around the words you actually use.",
@@ -395,10 +389,8 @@ export const WORK: WorkItem[] = [
     name: "Claude Bug Squash",
     kind: "Tool",
     status: "Open source",
-    featured: 6,
     blurb:
       "Report a bug and an agent triages it, fixes it in an isolated worktree, proves the test goes from red to green, and passes a three-reviewer check before anything can merge. Merging stays off until a person turns it on.",
-    line: "An agent fixes a reported bug, proves the test goes red to green, and cannot merge until a person allows it.",
     tags: ["Claude Code", "Autonomous fixes"],
     links: [{ href: GH + "claude-bug-squash", label: "View repo" }],
     image: "/showcase/claude-bug-squash.jpg",
@@ -454,7 +446,7 @@ export const WORK: WorkItem[] = [
     kind: "Reference",
     status: "Open source",
     blurb:
-      "A link-checked index of the genuinely free primary sources on software design and architecture, for builders who want the originals rather than summaries.",
+      "A link-checked index of free primary sources on software design and architecture, for builders who want the originals rather than summaries.",
     tags: ["Research", "Learning"],
     links: [{ href: GH + "software-design-canon", label: "View repo" }],
     repo: "software-design-canon",
@@ -504,7 +496,6 @@ export const WORK: WorkItem[] = [
   },
 ]
 
-/** The featured row, in rank order. */
 /**
  * The three on the home page (Scott, 2026-11-27): one product a client can picture buying, one the
  * studio runs every day, one a builder can install. WriteGrader is the academic half of the
@@ -537,10 +528,6 @@ export const HOME_WORK: WorkItem[] = [
   // French 80/20 as the library has it, third on the home page
   ...WORK.filter((w) => w.name === "French 80/20").map((w) => ({ ...w, featured: 3 })),
 ]
-
-export const WORK_FEATURED: WorkItem[] = WORK.filter((w) => w.featured).sort(
-  (a, b) => (a.featured ?? 0) - (b.featured ?? 0),
-)
 
 /** How a project runs, on the home page (Scott, 2026-11-27): three phases with the milestones a
  *  client does or receives. No timelines and no fee (Scott): both are set in the written scope. */
