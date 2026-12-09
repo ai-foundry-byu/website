@@ -3,11 +3,12 @@ import Link from "next/link"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { Button } from "@/components/ds/Button"
-import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
+import { ClassPeriodBar, Pips, SeatLegend, TeamGlyph, WaysInFlow } from "@/components/StudentVisuals"
+import { ToolkitDiagram } from "@/components/ToolkitDiagram"
+import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
   ALUMNI_LINE,
   EXPECT,
@@ -29,6 +30,14 @@ import {
   TRACKS_LEAD,
   TRACKS_NOTE,
   WAYS_IN,
+  APPLICATION_STEP,
+  TRACK_STEP,
+  CLASS_PERIOD,
+  CLASS_PERIOD_HEADING,
+  BUILDER_RING,
+  BUILDER_TITLE,
+  CONSULTANT_RING,
+  CONSULTANT_TITLE,
   RECEIVE,
   RECEIVE_HEADING,
   SCHOOL_FULL,
@@ -94,7 +103,8 @@ export default function StudentsPage() {
       <SiteHeader />
       <main>
         <section className="af-page-hero" data-ground="navy">
-          <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
+          <div className="students-hero">
+          <Reveal>
             <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>{STUDENTS_EYEBROW}</Eyebrow>
             <h1
               className="af-head-dark"
@@ -123,6 +133,18 @@ export default function StudentsPage() {
               </Button>
             </div>
           </Reveal>
+          {/* The two profiles every student is measured on, the halves of the logo's O. */}
+          <div className="students-hero__shapes">
+            <figure style={{ margin: 0 }}>
+              <ToolkitDiagram axes={BUILDER_RING} start={0} title={BUILDER_TITLE} onDark labels={false} maxWidth={220} />
+              <figcaption className="students-hero__cap">{BUILDER_TITLE}</figcaption>
+            </figure>
+            <figure style={{ margin: 0 }}>
+              <ToolkitDiagram axes={CONSULTANT_RING} start={-90} title={CONSULTANT_TITLE} onDark labels={false} maxWidth={220} />
+              <figcaption className="students-hero__cap">{CONSULTANT_TITLE}</figcaption>
+            </figure>
+          </div>
+          </div>
         </section>
 
         <section aria-labelledby="tracks-heading" style={{ padding: "56px 24px 64px", position: "relative" }}>
@@ -133,6 +155,7 @@ export default function StudentsPage() {
               <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
             <Reveal>
+              <SeatLegend />
               <div className="lanes" role="table" aria-label="Winter 2027 tracks and roles by program">
                 <div className="lanes__row lanes__row--head" role="row">
                   <span role="columnheader">Track</span>
@@ -143,6 +166,7 @@ export default function StudentsPage() {
                   <div className="lanes__row" role="row" key={t.name}>
                     <div className="lanes__track" role="rowheader">
                       <h3 className="lanes__name">{t.name}</h3>
+                      <TeamGlyph team={t.team} partner={t.partner} />
                       <p className="lanes__load">{t.load}</p>
                       <p className="lanes__blurb">{t.blurb}</p>
                     </div>
@@ -151,7 +175,10 @@ export default function StudentsPage() {
                         <span className="lanes__lane">{LANES[k]}</span>
                         <span className="lanes__role">{l.role}</span>
                         <span className="lanes__detail">{l.detail}</span>
-                        <span className="lanes__spots">{l.spots}</span>
+                        <span className="lanes__spots">
+                          {l.n ? <Pips n={l.n} seat={k} /> : null}
+                          {l.spots}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -173,13 +200,9 @@ export default function StudentsPage() {
             <Reveal>
               <SectionHeader eyebrow={JOIN_EYEBROW} title={JOIN_HEADING} align="left" id="ways-heading" />
             </Reveal>
-            <Stagger style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))", gap: "16px", alignItems: "stretch" }}>
-              {WAYS_IN.map((w) => (
-                <StaggerItem key={w.title}>
-                  <Card title={w.title} blurb={w.blurb} />
-                </StaggerItem>
-              ))}
-            </Stagger>
+            <Reveal>
+              <WaysInFlow ways={WAYS_IN} application={APPLICATION_STEP} track={TRACK_STEP} />
+            </Reveal>
             <Reveal>
               <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 14px", color: "var(--navy)" }}>{COURSES_HEADING}</h3>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: "32px" }}>
@@ -203,6 +226,9 @@ export default function StudentsPage() {
         </section>
 
         <section style={{ padding: "56px 24px 64px", background: "var(--surface-recessed)" }}>
+          <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto 40px" }}>
+            <ClassPeriodBar parts={CLASS_PERIOD} heading={CLASS_PERIOD_HEADING} when="Tuesdays and Thursdays, 9:30 to 10:45 AM" />
+          </Reveal>
           <Reveal
             style={{ maxWidth: "var(--container)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: "48px" }}
           >

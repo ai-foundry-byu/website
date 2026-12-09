@@ -1574,6 +1574,24 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
   },
 ]
 
+/** The two ways in meet at one application (drawn on /students). */
+export const APPLICATION_STEP = {
+  title: "One application",
+  points: ["Profiles: GitHub, LinkedIn, resume", "Entrance exam", "One reference"],
+}
+
+export const TRACK_STEP = { title: "Your track", points: ["Consulting", "Products", "Ventures", "Internships"] }
+
+/** One class period, Tuesday and Thursday, 9:30 to 10:45 AM, the same plan both days (Scott,
+ *  2026-12-03; the application's wording). Minutes add to 75. */
+export const CLASS_PERIOD_HEADING = "A class period"
+
+export const CLASS_PERIOD: { minutes: number; label: string }[] = [
+  { minutes: 10, label: "AI news and announcements" },
+  { minutes: 30, label: "Faculty or guest lecture" },
+  { minutes: 35, label: "Student reports, demos, and deep dives with teams" },
+]
+
 /**
  * Course numbers change in Fall 2027 (Scott, 2026-12-09: "there is a winter 2027 answer and a
  * fall 2027 answer"). Winter 2027 is what the application and AIM say. Fall 2027 is the CourseDog
@@ -1590,7 +1608,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     term: "Winter 2027",
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
-      { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits" },
+      { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits: MBAs and undergraduates take both sections" },
       { label: "Foundry Products", value: "STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs), 3 credits" },
       { label: "Ventures and Internships", value: "STRAT 477R, 3 credits" },
       { label: "Lecture series (optional)", value: "MSB 342" },
@@ -1626,27 +1644,36 @@ export const TRACKS_LEAD =
 
 export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and seniors" } as const
 
-export type Lane = { role: string; spots: string; detail: string }
+export type Lane = { role: string; spots: string; detail: string; /** Pips drawn; omit when spots are shared. */ n?: number }
 
-export const TRACKS: { name: string; load: string; blurb: string; mba: Lane; ug: Lane }[] = [
+/** Who is on a team, drawn as dots: navy = second-year MBA, royal = undergraduate, split = either. */
+export type Seat = "mba" | "ug" | "any"
+
+export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; partner: string; mba: Lane; ug: Lane }[] = [
   {
     name: "Foundry Consulting",
     load: "6 credits · 20 hours a week",
     blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
-    mba: { role: "Senior Product Manager (External)", spots: "6 spots", detail: "Build and consult, and run the engagement day to day." },
-    ug: { role: "Forward Deployed Engineer", spots: "6 spots", detail: "Build and consult on the client engagement." },
+    team: ["mba", "ug"],
+    partner: "Client",
+    mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
+    ug: { role: "Forward Deployed Engineer", spots: "6 spots", n: 6, detail: "Build and consult on the client engagement." },
   },
   {
     name: "Foundry Products",
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
-    mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", detail: "Lead the product team." },
-    ug: { role: "Product Manager", spots: "6 spots", detail: "Build the product with your team." },
+    team: ["mba", "ug", "ug"],
+    partner: "Foundry product",
+    mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", n: 3, detail: "Lead the product team." },
+    ug: { role: "Product Manager", spots: "6 spots", n: 6, detail: "Build the product with your team." },
   },
   {
     name: "Foundry Ventures",
     load: "3 credits · 10 hours a week",
     blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
+    team: ["any"],
+    partner: "Your company",
     mba: { role: "MBA Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
     ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
   },
@@ -1654,8 +1681,10 @@ export const TRACKS: { name: string; load: string; blurb: string; mba: Lane; ug:
     name: "Foundry Internships",
     load: "3 credits · 10 hours a week",
     blurb: "Product work at a company, mentored by Craig Clawson.",
-    mba: { role: "Senior Product Manager", spots: "5 spots", detail: "Bring an internship you have already found." },
-    ug: { role: "Product Manager", spots: "10 spots", detail: "We match you with a Foundry partner company." },
+    team: ["any"],
+    partner: "Host company",
+    mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
+    ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "We match you with a Foundry partner company." },
   },
 ]
 
