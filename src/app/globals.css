@@ -1513,7 +1513,7 @@ html[data-af-vt] header.sticky::before {
 .lanes { border-top: 1px solid var(--border-hairline); }
 .lanes__row {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 0 32px;
   padding: 22px 0;
   border-bottom: 1px solid var(--border-hairline);
@@ -1595,17 +1595,45 @@ html[data-af-vt] header.sticky::before {
   color: var(--af-mist);
   margin-top: 14px;
 }
+.students-hero__note {
+  display: block;
+  margin-top: 6px;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-on-dark-body);
+}
 @media (max-width: 899px) {
   .students-hero { grid-template-columns: minmax(0, 1fr); }
   .students-hero__shapes { max-width: 520px; }
 }
 
-.seat-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; font-size: var(--size-caption); color: var(--text-meta); }
-.seat-legend span { display: inline-flex; align-items: center; gap: 8px; }
-
-.team-glyph { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
-.team-glyph svg { flex: none; }
-.team-glyph__partner { font-family: var(--font-mono); font-size: var(--size-caption); color: var(--navy); }
+.team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.team__seats { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.team__seat, .team__partner {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.team__seat--mba { background: var(--navy); color: #fff; }
+.team__seat--ug { background: var(--fill-selected); color: var(--royal); box-shadow: inset 0 0 0 1px rgba(0, 61, 165, 0.35); }
+.team__seat--any { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1px var(--border-input); }
+.team__verb {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-meta);
+}
+.team__partner { border-radius: var(--radius); background: var(--surface-recessed); color: var(--navy); box-shadow: inset 0 0 0 1px var(--border-hairline); }
 
 .pips { display: inline-flex; gap: 3px; }
 .pips__pip { width: 9px; height: 9px; border-radius: 1px; }
@@ -1657,3 +1685,26 @@ html[data-af-vt] header.sticky::before {
   .period__seg { flex-basis: auto !important; }
   .period__scale { display: none; }
 }
+
+/* /students leadership: the lab every leader takes, the Student Managing Director, then the
+   eight Directors as a flat grid (leadership is flat; all nine report to Professor Murff). */
+.lead { display: flex; flex-direction: column; gap: 14px; }
+.lead__lab {
+  display: flex; flex-direction: column; gap: 4px;
+  background: var(--navy); color: #fff; border-radius: var(--radius); padding: 18px 22px;
+}
+.lead__lab-title { font-weight: 600; font-size: var(--size-h3); }
+.lead__lab-detail { font-family: var(--font-mono); font-size: var(--size-caption); color: var(--af-mist); }
+.lead__lab-blurb { font-size: 15px; line-height: 1.5; color: var(--text-on-dark-body); }
+.lead__top, .lead__cell {
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid var(--border-hairline); border-radius: var(--radius); background: #fff; padding: 14px 16px;
+}
+.lead__top { border-color: var(--royal); box-shadow: inset 0 3px 0 var(--royal); max-width: 520px; }
+.lead__label { margin: 6px 0 0; font-weight: 600; font-size: var(--size-caption); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-meta); }
+.lead__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.lead__role { font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--navy); }
+.lead__prefix { display: block; font-weight: 400; font-size: 12px; color: var(--text-meta); }
+.lead__detail { font-size: 14px; line-height: 1.45; color: var(--text-meta); }
+@media (max-width: 1023px) { .lead__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) { .lead__grid { grid-template-columns: minmax(0, 1fr); } }

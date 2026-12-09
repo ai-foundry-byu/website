@@ -1,45 +1,41 @@
+import { Application, ArrowRight, Building, Enterprise, Rocket, User } from "@carbon/icons-react"
 import { Icon } from "@/components/ds/Icon"
-import type { Seat } from "@/lib/content"
+import type { Partner, Seat } from "@/lib/content"
 
 /* The /students figures (Scott, 2026-12-09: "it's not very visual"). Each one draws a fact the
    page already states: who is on a team, how many spots, how the two ways in meet, and how a
-   class period divides. Colors: navy = second-year MBA, royal = undergraduate, a split dot =
-   either. No new palette. */
+   class period divides. Colors: navy = second-year MBA, light royal = undergraduate, outline =
+   either. No new palette. Icons are Carbon, the site's set. */
 
-const SEAT_LABEL: Record<Seat, string> = { mba: "second-year MBA", ug: "undergraduate", any: "MBA or undergraduate" }
+const SEAT_TEXT: Record<Seat, string> = { mba: "MBA", ug: "Undergrad", any: "MBA or undergrad" }
 
-function Dot({ seat, cx, cy, r }: { seat: Seat; cx: number; cy: number; r: number }) {
-  if (seat === "any")
-    return (
-      <g>
-        <path d={`M ${cx} ${cy - r} A ${r} ${r} 0 0 0 ${cx} ${cy + r} Z`} fill="var(--navy)" />
-        <path d={`M ${cx} ${cy - r} A ${r} ${r} 0 0 1 ${cx} ${cy + r} Z`} fill="var(--royal)" opacity="0.55" />
-      </g>
-    )
-  return <circle cx={cx} cy={cy} r={r} fill={seat === "mba" ? "var(--navy)" : "var(--royal)"} opacity={seat === "ug" ? 0.55 : 1} />
-}
+const PARTNER_ICON = { client: Enterprise, product: Application, venture: Rocket, company: Building }
 
-/** A team: its seats as dots, joined by a line to what the team works on. */
-export function TeamGlyph({ team, partner }: { team: Seat[]; partner: string }) {
-  const r = 12
-  const gap = 30
-  const w = team.length * gap
+/**
+ * A team in words and shapes (Scott, 2026-12-09: the first version's bare dots were "not totally
+ * obvious"): one labeled seat per person, an arrow carrying the verb, and what the team works on.
+ * Consulting reads "MBA + Undergrad, serves, An outside client".
+ */
+export function TeamDiagram({ team, partner }: { team: Seat[]; partner: Partner }) {
+  const P = PARTNER_ICON[partner.icon]
   return (
-    <div className="team-glyph">
-      <svg
-        viewBox={`0 0 ${w + 48} 30`}
-        width={w + 48}
-        height={30}
-        role="img"
-        aria-label={`Team: ${team.map((t) => SEAT_LABEL[t]).join(", ")}, working with ${partner}`}
-      >
+    <div className="team" aria-label={`A team of ${team.map((t) => SEAT_TEXT[t]).join(", ")} ${partner.verb} ${partner.label.toLowerCase()}`} role="img">
+      <span className="team__seats">
         {team.map((t, i) => (
-          <Dot key={i} seat={t} cx={r + 2 + i * gap} cy={15} r={r} />
+          <span key={i} className={"team__seat team__seat--" + t}>
+            <User size={14} aria-hidden="true" />
+            {SEAT_TEXT[t]}
+          </span>
         ))}
-        <line x1={w - gap + r + 6} y1="15" x2={w + 32} y2="15" stroke="var(--border-input)" strokeWidth="1.5" strokeDasharray="3 3" />
-        <rect x={w + 32} y="6" width="14" height="18" fill="none" stroke="var(--navy)" strokeWidth="1.5" />
-      </svg>
-      <span className="team-glyph__partner">{partner}</span>
+      </span>
+      <span className="team__verb">
+        {partner.verb}
+        <ArrowRight size={14} aria-hidden="true" />
+      </span>
+      <span className="team__partner">
+        <P size={16} aria-hidden="true" />
+        {partner.label}
+      </span>
     </div>
   )
 }
@@ -52,31 +48,6 @@ export function Pips({ n, seat }: { n: number; seat: Seat }) {
         <span key={i} className={"pips__pip pips__pip--" + seat} />
       ))}
     </span>
-  )
-}
-
-export function SeatLegend() {
-  return (
-    <p className="seat-legend">
-      <span>
-        <svg width="12" height="12" aria-hidden="true">
-          <circle cx="6" cy="6" r="6" fill="var(--navy)" />
-        </svg>
-        Second-year MBA
-      </span>
-      <span>
-        <svg width="12" height="12" aria-hidden="true">
-          <circle cx="6" cy="6" r="6" fill="var(--royal)" opacity="0.55" />
-        </svg>
-        Undergraduate
-      </span>
-      <span>
-        <svg width="12" height="12" aria-hidden="true">
-          <rect x="1" y="1" width="9" height="10" fill="none" stroke="var(--navy)" strokeWidth="1.5" />
-        </svg>
-        What the team works on
-      </span>
-    </p>
   )
 }
 
