@@ -6,7 +6,7 @@ import { Button } from "@/components/ds/Button"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { ClassPeriodBar, Pips, SeatLegend, TeamGlyph, WaysInFlow } from "@/components/StudentVisuals"
+import { ClassPeriodBar, Pips, TeamDiagram, WaysInFlow } from "@/components/StudentVisuals"
 import { ToolkitDiagram } from "@/components/ToolkitDiagram"
 import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
@@ -35,6 +35,14 @@ import {
   CLASS_PERIOD,
   CLASS_PERIOD_HEADING,
   BUILDER_RING,
+  BUILDER_SHAPE_NOTE,
+  CONSULTANT_SHAPE_NOTE,
+  LEADERSHIP_EYEBROW,
+  LEADERSHIP_HEADING,
+  LEADERSHIP_LEAD,
+  LEADERSHIP_LAB,
+  LEADERSHIP_LEAD_ROLE,
+  LEADERSHIP_ROLES,
   BUILDER_TITLE,
   CONSULTANT_RING,
   CONSULTANT_TITLE,
@@ -137,11 +145,17 @@ export default function StudentsPage() {
           <div className="students-hero__shapes">
             <figure style={{ margin: 0 }}>
               <ToolkitDiagram axes={BUILDER_RING} start={0} title={BUILDER_TITLE} onDark labels={false} maxWidth={220} />
-              <figcaption className="students-hero__cap">{BUILDER_TITLE}</figcaption>
+              <figcaption className="students-hero__cap">
+                {BUILDER_TITLE}
+                <span className="students-hero__note">{BUILDER_SHAPE_NOTE}</span>
+              </figcaption>
             </figure>
             <figure style={{ margin: 0 }}>
               <ToolkitDiagram axes={CONSULTANT_RING} start={-90} title={CONSULTANT_TITLE} onDark labels={false} maxWidth={220} />
-              <figcaption className="students-hero__cap">{CONSULTANT_TITLE}</figcaption>
+              <figcaption className="students-hero__cap">
+                {CONSULTANT_TITLE}
+                <span className="students-hero__note">{CONSULTANT_SHAPE_NOTE}</span>
+              </figcaption>
             </figure>
           </div>
           </div>
@@ -155,7 +169,6 @@ export default function StudentsPage() {
               <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
             <Reveal>
-              <SeatLegend />
               <div className="lanes" role="table" aria-label="Winter 2027 tracks and roles by program">
                 <div className="lanes__row lanes__row--head" role="row">
                   <span role="columnheader">Track</span>
@@ -166,7 +179,7 @@ export default function StudentsPage() {
                   <div className="lanes__row" role="row" key={t.name}>
                     <div className="lanes__track" role="rowheader">
                       <h3 className="lanes__name">{t.name}</h3>
-                      <TeamGlyph team={t.team} partner={t.partner} />
+                      <TeamDiagram team={t.team} partner={t.partner} />
                       <p className="lanes__load">{t.load}</p>
                       <p className="lanes__blurb">{t.blurb}</p>
                     </div>
@@ -190,6 +203,40 @@ export default function StudentsPage() {
               <Button variant="primary" href={APPLY_URL}>
                 Apply for Winter 2027
               </Button>
+            </Reveal>
+          </div>
+        </section>
+
+        <section aria-labelledby="lead-heading" style={{ padding: "56px 24px 64px", position: "relative" }}>
+          <DrawRule bleed />
+          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "28px" }}>
+            <Reveal>
+              <SectionHeader eyebrow={LEADERSHIP_EYEBROW} title={LEADERSHIP_HEADING} align="left" id="lead-heading" />
+              <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{LEADERSHIP_LEAD}</p>
+            </Reveal>
+            <Reveal>
+              <div className="lead">
+                <div className="lead__lab">
+                  <span className="lead__lab-title">{LEADERSHIP_LAB.title}</span>
+                  <span className="lead__lab-detail">{LEADERSHIP_LAB.detail}</span>
+                  <span className="lead__lab-blurb">{LEADERSHIP_LAB.blurb}</span>
+                </div>
+                <div className="lead__top">
+                  <span className="lead__role">{LEADERSHIP_LEAD_ROLE.role}</span>
+                  <span className="lead__detail">{LEADERSHIP_LEAD_ROLE.detail}</span>
+                </div>
+                <p className="lead__label">Eight Directors</p>
+                <ul className="lead__grid">
+                  {LEADERSHIP_ROLES.map((r) => (
+                    <li key={r.role} className="lead__cell">
+                      <span className="lead__role">
+                        <span className="lead__prefix">Director of</span> {r.role}
+                      </span>
+                      <span className="lead__detail">{r.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Reveal>
           </div>
         </section>

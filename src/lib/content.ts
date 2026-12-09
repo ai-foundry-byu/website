@@ -1466,6 +1466,11 @@ export const CONSULTANT_MEASURE =
 /* The O in the logo is the two toolkits: the hexagon is the Builder profile, the diamond cut out of
    it the Consultant profile. The home hero lifts them out of the mark after the blueprint build
    (HeroProfiles); /approach draws each above its toolkit (ToolkitDiagram). */
+/** One line under each shape in the /students hero, so the shapes say what they are. */
+export const BUILDER_SHAPE_NOTE = "Six builder skills. You rate yourself."
+
+export const CONSULTANT_SHAPE_NOTE = "Four consultant skills. Others rate you."
+
 export const BUILDER_TITLE = "The Builder"
 
 export const CONSULTANT_TITLE = "The Consultant"
@@ -1574,6 +1579,42 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
   },
 ]
 
+/**
+ * Foundry leadership (Scott, 2026-12-02; the application's LEADERSHIP, checked 2026-12-09):
+ * nine unpaid roles for second-year MBAs of any track, in addition to their Builder role, all
+ * reporting to Professor Murff. Leaders enroll in Strategy Leadership Lab, STRAT 490R-003; an
+ * MBA section is being created (Scott, 2026-12-09), so the page says so without a number.
+ */
+export const LEADERSHIP_EYEBROW = "For second-year MBAs"
+
+export const LEADERSHIP_HEADING = "Nine leadership roles."
+
+export const LEADERSHIP_LEAD =
+  "Second-year MBAs in any track can also apply to lead the Foundry itself. A leadership role " +
+  "is in addition to your track, takes up to 5 hours a week, and reports to Professor Murff."
+
+export const LEADERSHIP_LAB = {
+  title: "Strategy Leadership Lab",
+  detail: "STRAT 490R-003 · 1.5 credits · Thursdays, 11:00 AM to 12:15 PM. An MBA section is being added.",
+  blurb: "Every leader enrolls. The Student Managing Director runs the weekly leadership meeting in it.",
+}
+
+export const LEADERSHIP_LEAD_ROLE = {
+  role: "Student Managing Director",
+  detail: "Leads the Thursday Leadership Lab and sets the leadership team's weekly priorities.",
+}
+
+export const LEADERSHIP_ROLES: { role: string; detail: string }[] = [
+  { role: "Partnerships", detail: "Finds organizations that could become clients or internship hosts." },
+  { role: "Operations and Finance", detail: "Engagement letters through paid invoice; the budget and grant payouts." },
+  { role: "Delivery Quality", detail: "Checks in with each client and runs the client feedback survey." },
+  { role: "Member Experience", detail: "Member interviews and surveys, peer feedback, culture and gear." },
+  { role: "Alumni Relations", detail: "Alumni, the advisory board, donors, grants and sponsors." },
+  { role: "Recruiting and Onboarding", detail: "Who applies, who gets in, and getting them productive." },
+  { role: "Brand and Marketing", detail: "The brand, the website, the newsletter, LinkedIn and case studies." },
+  { role: "Events", detail: "The hackathon, speakers, information sessions and the case competition." },
+]
+
 /** The two ways in meet at one application (drawn on /students). */
 export const APPLICATION_STEP = {
   title: "One application",
@@ -1611,6 +1652,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
       { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits: MBAs and undergraduates take both sections" },
       { label: "Foundry Products", value: "STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs), 3 credits" },
       { label: "Ventures and Internships", value: "STRAT 477R, 3 credits" },
+      { label: "Leadership roles (MBAs)", value: "STRAT 490R-003 Strategy Leadership Lab, 1.5 credits; MBA section being added" },
       { label: "Lecture series (optional)", value: "MSB 342" },
     ],
   },
@@ -1646,16 +1688,19 @@ export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and s
 
 export type Lane = { role: string; spots: string; detail: string; /** Pips drawn; omit when spots are shared. */ n?: number }
 
-/** Who is on a team, drawn as dots: navy = second-year MBA, royal = undergraduate, split = either. */
+/** Who is on a team: navy = second-year MBA, light = undergraduate, outline = either. */
 export type Seat = "mba" | "ug" | "any"
 
-export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; partner: string; mba: Lane; ug: Lane }[] = [
+/** What a team works on, drawn as the right-hand end of the team diagram. */
+export type Partner = { label: string; icon: "client" | "product" | "venture" | "company"; verb: string }
+
+export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; partner: Partner; mba: Lane; ug: Lane }[] = [
   {
     name: "Foundry Consulting",
     load: "6 credits · 20 hours a week",
     blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
     team: ["mba", "ug"],
-    partner: "Client",
+    partner: { label: "An outside client", icon: "client", verb: "serves" },
     mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
     ug: { role: "Forward Deployed Engineer", spots: "6 spots", n: 6, detail: "Build and consult on the client engagement." },
   },
@@ -1664,7 +1709,7 @@ export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; 
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
     team: ["mba", "ug", "ug"],
-    partner: "Foundry product",
+    partner: { label: "A Foundry product", icon: "product", verb: "builds" },
     mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", n: 3, detail: "Lead the product team." },
     ug: { role: "Product Manager", spots: "6 spots", n: 6, detail: "Build the product with your team." },
   },
@@ -1673,7 +1718,7 @@ export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; 
     load: "3 credits · 10 hours a week",
     blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
     team: ["any"],
-    partner: "Your company",
+    partner: { label: "Your own company", icon: "venture", verb: "builds" },
     mba: { role: "MBA Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
     ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
   },
@@ -1682,7 +1727,7 @@ export const TRACKS: { name: string; load: string; blurb: string; team: Seat[]; 
     load: "3 credits · 10 hours a week",
     blurb: "Product work at a company, mentored by Craig Clawson.",
     team: ["any"],
-    partner: "Host company",
+    partner: { label: "A host company", icon: "company", verb: "works at" },
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
     ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "We match you with a Foundry partner company." },
   },
