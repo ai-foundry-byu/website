@@ -6,13 +6,11 @@ import { Button } from "@/components/ds/Button"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { ClassPeriodBar, Pips, TeamDiagram, WaysInFlow } from "@/components/StudentVisuals"
+import { ClassPeriodBar, TeamDiagram, WaysInFlow } from "@/components/StudentVisuals"
 import { ToolkitDiagram } from "@/components/ToolkitDiagram"
 import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
   ALUMNI_LINE,
-  EXPECT,
-  EXPECT_HEADING,
   HANDBOOK_EYEBROW,
   HANDBOOK_LEAD,
   HANDBOOK_LINKS,
@@ -23,8 +21,9 @@ import {
   APPLY_URL,
   COURSES_HEADING,
   COURSES_TERMS,
-  LANES,
   TRACKS,
+  LANE_PAGES,
+  laneHref,
   TRACKS_EYEBROW,
   TRACKS_HEADING,
   TRACKS_LEAD,
@@ -46,8 +45,6 @@ import {
   BUILDER_TITLE,
   CONSULTANT_RING,
   CONSULTANT_TITLE,
-  RECEIVE,
-  RECEIVE_HEADING,
   SCHOOL_FULL,
   SELF_ASSESSMENT_URL,
   STANDING_EYEBROW,
@@ -60,7 +57,7 @@ import {
 export const metadata: Metadata = {
   title: "For students",
   description:
-    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the Winter 2027 tracks for MBAs and undergraduates, how to get in, course numbers, and the handbook.",
+    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the four Winter 2027 tracks for MBAs and undergraduates, how to get in, course numbers, and the handbook.",
   alternates: { canonical: "/students" },
 }
 
@@ -87,21 +84,6 @@ function OutLink({ href, children }: { href: string; children: React.ReactNode }
         <Icon name="launch" size={14} />
       </span>
     </a>
-  )
-}
-
-function List({ heading, items }: { heading: string; items: string[] }) {
-  return (
-    <div>
-      <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "0 0 10px", color: "var(--navy)" }}>{heading}</h3>
-      <ul style={{ listStyle: "none", margin: 0, padding: 0, borderBottom: "1px solid var(--border-hairline)" }}>
-        {items.map((t) => (
-          <li key={t} style={{ borderTop: "1px solid var(--border-hairline)", padding: "11px 0", fontSize: "15px", lineHeight: 1.5 }}>
-            {t}
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
@@ -169,40 +151,43 @@ export default function StudentsPage() {
               <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
             <Reveal>
-              <div className="lanes" role="table" aria-label="Winter 2027 tracks and roles by program">
-                <div className="lanes__row lanes__row--head" role="row">
-                  <span role="columnheader">Track</span>
-                  <span role="columnheader">{LANES.mba}</span>
-                  <span role="columnheader">{LANES.ug}</span>
-                </div>
+              <div className="lane-cards">
                 {TRACKS.map((t) => (
-                  <div className="lanes__row" role="row" key={t.name}>
-                    <div className="lanes__track" role="rowheader">
-                      <h3 className="lanes__name">{t.name}</h3>
-                      <TeamDiagram team={t.team} partner={t.partner} />
-                      <p className="lanes__load">{t.load}</p>
-                      <p className="lanes__blurb">{t.blurb}</p>
-                    </div>
-                    {([["mba", t.mba], ["ug", t.ug]] as const).map(([k, l]) => (
-                      <div className="lanes__cell" role="cell" key={k}>
-                        <span className="lanes__lane">{LANES[k]}</span>
-                        <span className="lanes__role">{l.role}</span>
-                        <span className="lanes__detail">{l.detail}</span>
-                        <span className="lanes__spots">
-                          {l.n ? <Pips n={l.n} seat={k} /> : null}
-                          {l.spots}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  <Link key={t.slug} href={laneHref(t.slug)} className="lane-card reg-card">
+                    <span aria-hidden="true" className="reg-tick tl" />
+                    <span aria-hidden="true" className="reg-tick tr" />
+                    <span aria-hidden="true" className="reg-tick bl" />
+                    <span aria-hidden="true" className="reg-tick br" />
+                    <h3 className="lane-card__name">{t.name}</h3>
+                    <p className="lanes__load" style={{ margin: 0 }}>{t.load}</p>
+                    <p className="lane-card__line">{LANE_PAGES[t.slug].line}</p>
+                    <TeamDiagram team={t.team} partner={t.partner} />
+                    <ul className="lane-card__roles">
+                      {([["mba", t.mba], ["ug", t.ug]] as const).map(([k, l]) => (
+                        <li key={k}>
+                          <span className="lane-card__who">{k === "mba" ? "Second-year MBA" : "Undergraduate"}</span>
+                          <span className="lane-card__role">{l.role}</span>
+                          <span className="lane-card__spots">{l.spots}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="lane-card__more">
+                      About {t.name} <Icon name="arrow--right" size={16} />
+                    </span>
+                  </Link>
                 ))}
               </div>
               <p className="caption" style={{ color: "var(--text-meta)", margin: "16px 0 0", maxWidth: "80ch" }}>{TRACKS_NOTE}</p>
             </Reveal>
             <Reveal>
-              <Button variant="primary" href={APPLY_URL}>
-                Apply for Winter 2027
-              </Button>
+              <div style={{ display: "flex", gap: "20px 28px", flexWrap: "wrap", alignItems: "center" }}>
+                <Button variant="primary" href={APPLY_URL}>
+                  Apply for Winter 2027
+                </Button>
+                <Link href="/host" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
+                  Companies: host a Foundry intern →
+                </Link>
+              </div>
             </Reveal>
           </div>
         </section>
@@ -273,14 +258,8 @@ export default function StudentsPage() {
         </section>
 
         <section style={{ padding: "56px 24px 64px", background: "var(--surface-recessed)" }}>
-          <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto 40px" }}>
+          <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
             <ClassPeriodBar parts={CLASS_PERIOD} heading={CLASS_PERIOD_HEADING} when="Tuesdays and Thursdays, 9:30 to 10:45 AM" />
-          </Reveal>
-          <Reveal
-            style={{ maxWidth: "var(--container)", margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(400px, 100%), 1fr))", gap: "48px" }}
-          >
-            <List heading={EXPECT_HEADING} items={EXPECT} />
-            <List heading={RECEIVE_HEADING} items={RECEIVE} />
           </Reveal>
         </section>
 

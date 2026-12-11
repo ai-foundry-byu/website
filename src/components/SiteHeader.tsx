@@ -5,7 +5,7 @@ import { MobileMenu } from "@/components/MobileMenu"
 import { NavMenu } from "@/components/NavMenu"
 import { Button } from "@/components/ds/Button"
 import { AFBuild } from "@/components/AFBuild"
-import { NAV, NAV_ABOUT, NAV_CTA, PROGRAM, SCHOOL_FULL, SPONSORS } from "@/lib/content"
+import { NAV, NAV_ABOUT, NAV_CTA, NAV_STUDENTS, PROGRAM, SCHOOL_FULL, SPONSORS } from "@/lib/content"
 
 const SPONSOR = SPONSORS[0]
 
@@ -58,6 +58,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
               {link.label}
             </CurtainNavLink>
           ))}
+          <NavMenu label={NAV_STUDENTS.label} items={NAV_STUDENTS.items} />
           <NavMenu label={NAV_ABOUT.label} items={NAV_ABOUT.items} />
           {/* The door into the app, set off from the site's own pages by a hairline. */}
           <span aria-hidden="true" style={{ width: 1, height: 20, background: "var(--border-hairline)", margin: "0 -6px" }} />
@@ -98,25 +99,28 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
                   </CurtainNavLink>
                 </li>
               ))}
-              {/* About's pages, under a small label, since the phone menu
+              {/* For students and About, each under a small label, since the phone menu
                   is already a list and needs no second disclosure. */}
-              <li
-                className="px-4 pb-1 pt-3"
-                style={{ borderTop: "1px solid var(--border-hairline)", marginTop: 4, fontFamily: "var(--font-body)", fontSize: "var(--size-caption)", color: "var(--text-meta)" }}
-              >
-                {NAV_ABOUT.label}
-              </li>
-              {NAV_ABOUT.items.map((link) => (
-                <li key={link.href}>
-                  <CurtainNavLink
-                    href={link.href}
-                    className="block px-4 py-3 no-underline"
-                    style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}
-                  >
-                    {link.label}
-                  </CurtainNavLink>
-                </li>
-              ))}
+              {[NAV_STUDENTS, NAV_ABOUT].map((group) => [
+                <li
+                  key={group.label}
+                  className="px-4 pb-1 pt-3"
+                  style={{ borderTop: "1px solid var(--border-hairline)", marginTop: 4, fontFamily: "var(--font-body)", fontSize: "var(--size-caption)", color: "var(--text-meta)" }}
+                >
+                  {group.label}
+                </li>,
+                ...group.items.map((link) => (
+                  <li key={link.href}>
+                    <CurtainNavLink
+                      href={link.href}
+                      className="block px-4 py-3 no-underline"
+                      style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}
+                    >
+                      {link.label}
+                    </CurtainNavLink>
+                  </li>
+                )),
+              ])}
               <li style={{ borderTop: "1px solid var(--border-hairline)", marginTop: 4 }}>
                 <AccountMenu variant="menu" />
               </li>
