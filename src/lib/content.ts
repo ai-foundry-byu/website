@@ -1578,14 +1578,14 @@ export const JOIN_EYEBROW = "How to get in"
 
 export const JOIN_HEADING = "Two ways in, one application."
 
-/** Scott, 2026-12-09: anyone can test in by completing the full application. The foundation
- *  course's final is the entrance exam, and its score carries over into the application. */
+/** Scott, 2026-12-09: anyone can test in by completing the full application. Scott, 2026-12-11:
+ *  students who took the foundation course skip the case and the exam, and still give a reference. */
 export const WAYS_IN: { title: string; blurb: string }[] = [
   {
     title: "Take the foundation course",
     blurb:
-      "Product Management with AI. Its final is the Foundry entrance exam, and your score " +
-      "carries over when you apply.",
+      "Product Management with AI. Students who took it skip the take-home build case and the " +
+      "entrance exam when they apply, and still give one reference.",
   },
   {
     title: "Test in",
@@ -1634,7 +1634,7 @@ export const LEADERSHIP_ROLES: { role: string; detail: string }[] = [
 /** The two ways in meet at one application (drawn on /students). */
 export const APPLICATION_STEP = {
   title: "One application",
-  points: ["Profiles: GitHub, LinkedIn, resume", "Entrance exam and one reference (Internships: neither)"],
+  points: ["Profiles: GitHub, LinkedIn, resume", "Take-home case, entrance exam and one reference"],
 }
 
 export const TRACK_STEP = { title: "Your track", points: ["Consulting", "Products", "Ventures", "Internships"] }
@@ -1755,11 +1755,11 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
 ]
 
 export const TRACKS_NOTE =
-  "Consulting and Products applicants complete the take-home build case, take the entrance exam " +
-  "and give one reference. Ventures applicants describe their company in place of the case, and " +
-  "still take the exam and give a reference. Internships applicants take no case, no exam and " +
-  "give no reference; they list their relevant coursework. First-year MBAs take the foundation " +
-  "course and apply in their second year."
+  "Every applicant completes the take-home build case, takes the entrance exam and gives one " +
+  "reference. Ventures applicants describe their company in place of the case. Students who took " +
+  "a prerequisite course with Professor Murff skip the case and the exam, and still give a " +
+  "reference. Internships applicants also list their relevant coursework. First-year MBAs take " +
+  "the foundation course and apply in their second year."
 
 /* ────────────────────────────────────────────────────────────
    Track pages: /students/consulting, /products, /ventures, /internships
@@ -1956,7 +1956,9 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "Profiles: GitHub, LinkedIn and resume",
       "Your relevant coursework (required)",
       "A short introduction video: optional and highly encouraged, because partner companies watch it",
-      "No take-home case, no entrance exam and no reference",
+      "The take-home build case",
+      "The entrance exam",
+      "One reference",
     ],
   },
 }
