@@ -29,6 +29,14 @@ import {
  * name, roles and spots come from TRACKS, which /students also draws; the longer wording is
  * LANE_PAGES. Foundry Internships adds How it works: the matching timeline.
  */
+/** Consulting and Products put an MBA and undergraduates on one team; Ventures and Internships are not teams. */
+const ROLES_TITLE: Record<string, string> = {
+  consulting: "Each team: one MBA and one undergraduate.",
+  products: "Each team: one MBA and two undergraduates.",
+  ventures: "Open to MBAs and undergraduates.",
+  internships: "Open to MBAs and undergraduates.",
+}
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -158,7 +166,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
           <DrawRule bleed />
           <div style={INNER}>
             <Reveal>
-              <SectionHeader eyebrow="Roles" title="Two roles, one for each program." align="left" id="roles-heading" />
+              <SectionHeader eyebrow="Roles" title={ROLES_TITLE[t.slug]} align="left" id="roles-heading" />
             </Reveal>
             <Reveal>
               <div className="roles">
