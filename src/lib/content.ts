@@ -1758,7 +1758,8 @@ export const TRACKS_NOTE =
   "Every applicant completes the take-home build case, takes the entrance exam and gives one " +
   "reference. Ventures applicants describe their company in place of the case. Students who took " +
   "a prerequisite course with Professor Murff skip the case and the exam, and still give a " +
-  "reference. Internships applicants also list their relevant coursework. First-year MBAs take " +
+  "reference. Internships applicants also list their relevant coursework; those bringing their own " +
+  "internship offer fill in a shorter application, confirmed with their supervisor. First-year MBAs take " +
   "the foundation course and apply in their second year."
 
 /* ────────────────────────────────────────────────────────────
@@ -1953,12 +1954,9 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "AI Foundry gear.",
     ],
     apply: [
-      "Profiles: GitHub, LinkedIn and resume",
-      "Your relevant coursework (required)",
-      "A short introduction video: optional and highly encouraged, because partner companies watch it",
-      "The take-home build case",
-      "The entrance exam",
-      "One reference",
+      "To be matched: GitHub, LinkedIn and resume, your relevant coursework, the take-home build case, the entrance exam and one reference",
+      "To be matched, a short introduction video: optional and highly encouraged, because partner companies watch it",
+      "Bringing your own internship offer: a shorter application. Your LinkedIn, resume and the internship's details, which we confirm with your supervisor",
     ],
   },
 }
