@@ -1597,9 +1597,11 @@ html[data-af-vt] header.sticky::before {
   color: var(--af-mist);
   margin-top: 14px;
 }
-.students-hero__note {
-  display: block;
-  margin-top: 6px;
+.students-hero__skills {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  line-height: 1.6;
   font-weight: 400;
   font-size: 14px;
   letter-spacing: 0;

@@ -34,8 +34,8 @@ import {
   CLASS_PERIOD,
   CLASS_PERIOD_HEADING,
   BUILDER_RING,
-  BUILDER_SHAPE_NOTE,
-  CONSULTANT_SHAPE_NOTE,
+  BUILDER_AXES,
+  CONSULTANT_AXES,
   LEADERSHIP_EYEBROW,
   LEADERSHIP_HEADING,
   LEADERSHIP_LEAD,
@@ -129,14 +129,22 @@ export default function StudentsPage() {
               <ToolkitDiagram axes={BUILDER_RING} start={0} title={BUILDER_TITLE} onDark labels={false} maxWidth={220} />
               <figcaption className="students-hero__cap">
                 {BUILDER_TITLE}
-                <span className="students-hero__note">{BUILDER_SHAPE_NOTE}</span>
+                <ul className="students-hero__skills">
+                  {BUILDER_AXES.map((a) => (
+                    <li key={a.name}>{a.name}</li>
+                  ))}
+                </ul>
               </figcaption>
             </figure>
             <figure style={{ margin: 0 }}>
               <ToolkitDiagram axes={CONSULTANT_RING} start={-90} title={CONSULTANT_TITLE} onDark labels={false} maxWidth={220} />
               <figcaption className="students-hero__cap">
                 {CONSULTANT_TITLE}
-                <span className="students-hero__note">{CONSULTANT_SHAPE_NOTE}</span>
+                <ul className="students-hero__skills">
+                  {CONSULTANT_AXES.map((a) => (
+                    <li key={a.name}>{a.name}</li>
+                  ))}
+                </ul>
               </figcaption>
             </figure>
           </div>

@@ -1482,11 +1482,6 @@ export const CONSULTANT_MEASURE =
 /* The O in the logo is the two toolkits: the hexagon is the Builder profile, the diamond cut out of
    it the Consultant profile. The home hero lifts them out of the mark after the blueprint build
    (HeroProfiles); /approach draws each above its toolkit (ToolkitDiagram). */
-/** One line under each shape in the /students hero, so the shapes say what they are. */
-export const BUILDER_SHAPE_NOTE = "Six builder skills. You rate yourself."
-
-export const CONSULTANT_SHAPE_NOTE = "Four consultant skills. Others rate you."
-
 export const BUILDER_TITLE = "The Builder"
 
 export const CONSULTANT_TITLE = "The Consultant"
