@@ -44,7 +44,7 @@ export default function CanvasGuidePage() {
         <section className="cg-top">
           <div className="cg-wrap">
             <h1>Canvas with ChatGPT</h1>
-            <p className="cg-lead">Build your Canvas course by asking for it. Start with this two-minute setup video.</p>
+            <p className="cg-lead">Turn a syllabus into a Canvas course, or get an old course ready for a new semester. Start with this two-minute setup video.</p>
             <div className="cg-start">
               <Video n={1} title="Connect ChatGPT to Canvas" />
               <div className="cg-copy">
