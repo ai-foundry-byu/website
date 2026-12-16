@@ -91,9 +91,6 @@ export default function CanvasGuidePage() {
                 </section>
               ))}
             </div>
-            <p className="cg-safe">
-              <strong>Keep it safe.</strong> Treat your Canvas key like a password, leave out student names and grades, and check every date before you publish. ChatGPT changes Canvas only after you say yes.
-            </p>
           </div>
         </section>
       </main>
