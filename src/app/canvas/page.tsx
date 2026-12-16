@@ -61,7 +61,7 @@ export default function CanvasGuidePage() {
                   </li>
                 </ol>
                 <p className="cg-sheet">
-                  Prefer to read? <a href={CHEAT_SHEET_URL} download="Canvas with ChatGPT - Quick Start.pdf">Get the cheat sheet (PDF)</a>
+                  Prefer to read? <a href={CHEAT_SHEET_URL} target="_blank" rel="noopener noreferrer">Get the cheat sheet (PDF)</a>
                 </p>
               </div>
             </div>
