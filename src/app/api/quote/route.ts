@@ -92,11 +92,50 @@ export async function POST(req: NextRequest) {
       )
     }
 
+    // Tell Scott (Scott Murff, 2026-12-18). Best effort: the row is already saved, so a failed
+    // email never fails the submission; it is logged instead.
+    await notify(row).catch((err) => console.error("quote notify error:", err))
+
     return NextResponse.json({ success: true, id: data.id })
   } catch (err) {
     console.error("quote submission error:", err)
     return NextResponse.json({ error: "Something went wrong." }, { status: 500 })
   }
+}
+
+/**
+ * Emails each new Get in touch submission through Resend. Needs RESEND_API_KEY and
+ * QUOTE_NOTIFY_FROM (a sender on a domain verified in Resend) in the Vercel environment;
+ * QUOTE_NOTIFY_TO defaults to scott.murff@byu.edu. Without the key it does nothing.
+ */
+async function notify(row: Record<string, string | null>) {
+  const key = process.env.RESEND_API_KEY
+  const from = process.env.QUOTE_NOTIFY_FROM
+  if (!key || !from) {
+    console.warn("quote notify skipped: RESEND_API_KEY or QUOTE_NOTIFY_FROM is not set")
+    return
+  }
+  const to = process.env.QUOTE_NOTIFY_TO || "scott.murff@byu.edu"
+  const esc = (s: string | null) =>
+    (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  const line = (k: string, v: string | null) =>
+    v ? `<tr><td style="padding:4px 12px 4px 0;color:#4A5563;vertical-align:top">${k}</td><td style="padding:4px 0">${esc(v)}</td></tr>` : ""
+  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1A1A1A;line-height:1.5">
+<p>New Get in touch submission on aifoundry.byu.edu.</p>
+<table style="border-collapse:collapse">${line("Name", row.contact_name)}${line("Email", row.email)}${line("Phone", row.phone)}${line("Organization", row.organization)}${line("Website", row.website)}${line("Timeline", row.desired_timeline)}</table>
+<p style="white-space:pre-wrap;margin-top:12px">${esc(row.project_description)}</p></div>`
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: row.email ?? undefined,
+      subject: `Get in touch: ${row.organization ?? row.contact_name}`,
+      html,
+    }),
+  })
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`)
 }
 
 function str(v: unknown): string | null {

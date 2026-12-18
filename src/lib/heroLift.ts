@@ -10,11 +10,11 @@
  *
  * `heroLift` must stay self-contained (no imports, no outside names): it is serialized with
  * toString() into the inline script. It times everything on the frame's own CSS animation clock, so
- * each outline lands exactly as the CSS shows the frame under it (1400 and 1700 ms, hero.css).
+ * each outline lands exactly as the CSS shows the frame under it (1220 and 1520 ms, hero.css).
  */
 /** ms on the hero's CSS clock when the hexagon leaves the bar's O; it lands 460 ms later. The diamond
  *  follows STAGGER ms behind it, so each shape is seen going to its own word (Scott, 2026-11-27). */
-export const LIFT = 950
+export const LIFT = 760 // 950 until the build was sped up 20% (Scott, 2026-12-18)
 export const STAGGER = 300
 
 export function heroLift(hex: string, cut: string, lift: number, stagger: number) {

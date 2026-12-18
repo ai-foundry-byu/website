@@ -542,40 +542,6 @@ export const HOME_WORK: WorkItem[] = [
   ...WORK.filter((w) => w.name === "French 80/20").map((w) => ({ ...w, featured: 3 })),
 ]
 
-/** How a project runs, on the home page (Scott, 2026-11-27): three phases with the milestones a
- *  client does or receives. No timelines and no fee (Scott): both are set in the written scope. */
-export const HOME_HOW_HEADING = "How a project works"
-
-/** A milestone with nothing true and specific to add has no detail line (Scott, 2026-11-27). */
-export const HOME_PHASES: { phase: string; milestones: { title: string; detail?: string }[] }[] = [
-  {
-    phase: "Reach out",
-    milestones: [
-      { title: "Send the short form", detail: "Who you are and what you want built." },
-      { title: "A conversation", detail: "We follow up to talk through what you want built." },
-    ],
-  },
-  {
-    phase: "Scope",
-    milestones: [
-      { title: "A written scope", detail: "Deliverables, cost, and schedule." },
-    ],
-  },
-  {
-    phase: "Build",
-    milestones: [
-      { title: "Onboarding", detail: "Access, data, and your team." },
-      { title: "Your team", detail: "A faculty advisor, one MBA and one undergraduate." },
-    ],
-  },
-  {
-    phase: "Hand off",
-    milestones: [
-      { title: "Train your team" },
-      { title: "Transfer or maintain", detail: "Your team takes it over, or we keep maintaining it." },
-    ],
-  },
-]
 
 /**
  * Shipped products only, for any landing-page band. A tool is not proof we
@@ -670,9 +636,18 @@ export const OFFERINGS: Offering[] = [
       "Document processing, extraction, routing, and summarization",
     ],
   },
+  /* Removed 2026-12-17, restored 2026-12-18 (Scott Murff): not a primary focus, but the Foundry
+     still does it for clients who ask. */
+  {
+    name: "AI enablement and training",
+    blurb: "We train your own team to build this way, with the same tools we use.",
+    points: [
+      "Claude Code, Codex, and frontier agent tooling",
+      "Agentic workflow and automation setup",
+      "Co-working alongside your staff, then handoff",
+    ],
+  },
 ]
-/* "AI enablement and training" was removed 2026-12-17: clients have exactly two offers,
-   Foundry Consulting and Foundry Internships (/clients). */
 
 /** Under the button. Sets the effort expectation without itemising the form. */
 export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
@@ -2260,7 +2235,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
 
 export const LEADERSHIP_LABEL = "Foundry Leadership"
 
-export const LEADERSHIP_LINE = "Scott Murff, Scott Toborg and Craig Clawson are part of every engagement team."
+export const LEADERSHIP_LINE = "Every engagement team includes Scott Murff, Scott Toborg or Craig Clawson."
 
 /* ────────────────────────────────────────────────────────────
    For clients: /clients, /clients/consulting, /clients/internships, /data
@@ -2330,6 +2305,30 @@ export const CLIENT_OFFERS: ClientOffer[] = [
     ],
   },
 ]
+
+/** AI enablement as a third way to work, shown on the home page only (Scott Murff, 2026-12-18:
+ *  not a primary focus, but the Foundry still runs it for clients who ask). No page of its own yet,
+ *  so the card goes to the contact form. */
+export const ENABLEMENT_TEAM: { label: string; seats: TeamSeat[] } = {
+  label: "Taught by Foundry faculty.",
+  seats: [{ kind: "fac", label: "Foundry faculty" }],
+}
+
+export const ENABLEMENT_OFFER: ClientOffer = {
+  name: "AI enablement",
+  line: "Boot camps and workshops that train your team to build with AI.",
+  href: "/quote",
+  team: ENABLEMENT_TEAM,
+  rows: [
+    { k: "Who attends", v: "Your team" },
+    { k: "Format", v: "Boot camps and workshops" },
+    { k: "Tools", v: "Claude Code, Codex, and frontier agent tooling" },
+    { k: "Length", v: "Set with you" },
+  ],
+}
+
+/** The home page's ways-to-work band: the two offers plus AI enablement, then the engagement timeline. */
+export const HOME_WAYS_HEADING = "Ways to work with us"
 
 /**
  * The engagement timeline (Timeline component). Columns: 1 is the pre-term column, 2 to 14 are

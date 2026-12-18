@@ -249,25 +249,25 @@
     animation: af-h-seat 520ms var(--af-ease-seat) calc(300ms + var(--i) * 90ms) both;
   }
   .af-hero.is-playing .af-door {
-    animation: af-h-seat 420ms var(--af-ease-seat) calc(1500ms + var(--i) * 60ms) both;
+    animation: af-h-seat 420ms var(--af-ease-seat) calc(1320ms + var(--i) * 60ms) both;
   }
   /* wide: the frames appear as the lifted outlines land on them */
   @media (min-width: 900px) {
     .af-hero.is-playing .af-prof-frame {
-      animation: af-h-pop 1ms linear 1400ms both;
+      animation: af-h-pop 1ms linear 1220ms both;
     }
     .af-hero.is-playing .af-prof-lab {
-      animation: af-h-lab 300ms var(--af-ease-seat) calc(1420ms + var(--i) * 36ms) both;
+      animation: af-h-lab 300ms var(--af-ease-seat) calc(1240ms + var(--i) * 36ms) both;
     }
     /* the diamond lands 300 ms after the hexagon (STAGGER, src/lib/heroLift.ts) */
     .af-hero.is-playing .af-prof-c .af-prof-frame {
-      animation-delay: 1700ms;
+      animation-delay: 1520ms;
     }
     .af-hero.is-playing .af-prof-c .af-prof-lab {
-      animation-delay: calc(1720ms + var(--i) * 36ms);
+      animation-delay: calc(1540ms + var(--i) * 36ms);
     }
     .af-hero.is-playing .af-door {
-      animation-delay: calc(1800ms + var(--i) * 60ms);
+      animation-delay: calc(1620ms + var(--i) * 60ms);
     }
   }
   /* narrow: no lift, each frame is traced in place */

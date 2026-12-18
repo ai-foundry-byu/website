@@ -10,6 +10,8 @@ import { LIFT, STAGGER, heroLift } from "@/lib/heroLift"
 import { Button } from "@/components/ds/Button"
 import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
+import { Icon } from "@/components/ds/Icon"
+import { TeamVisual, Timeline } from "@/components/ClientVisuals"
 import { NameCarousel } from "@/components/ds/NameCarousel"
 import { SectionHeader } from "@/components/ds/SectionHeader"
 import { FeaturedCard } from "@/components/ds/ShowcaseCard"
@@ -23,8 +25,11 @@ import {
   HERO_DOORS,
   LEADERSHIP_LABEL,
   HERO_STATEMENT,
-  HOME_PHASES,
-  HOME_HOW_HEADING,
+  HOME_WAYS_HEADING,
+  ENABLEMENT_OFFER,
+  CLIENT_OFFERS,
+  CLIENTS_PAGE,
+  CONSULTING_TIMELINE,
   HOME_WORK,
   HOME_WORK_HEADING,
   OFFERINGS,
@@ -147,33 +152,54 @@ function Build() {
   )
 }
 
-/** How a project works: three phases on one drawn rule, each with the milestones a client does or
- *  receives, then the form. No timelines or fees (Scott, 2026-11-27). */
-function How() {
+/** Ways to work with us (Scott Murff, 2026-12-18): Foundry Consulting, Foundry Internships and AI
+ *  enablement side by side, then the same 13-week engagement timeline as /clients, so the two pages
+ *  never drift. Replaces the older four-phase "How a project works". */
+function Ways() {
+  const offers = [...CLIENT_OFFERS, ENABLEMENT_OFFER]
   return (
     <section style={{ padding: "64px 24px 80px", position: "relative" }}>
       <DrawRule bleed />
       <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
         <Reveal>
-          <SectionHeader title={HOME_HOW_HEADING} />
+          <SectionHeader title={HOME_WAYS_HEADING} />
         </Reveal>
-        <ol className="af-phases">
-          {HOME_PHASES.map((p, i) => (
-            <li key={p.phase} className="af-phase">
-              <span className="af-phase-mark" aria-hidden="true" />
-              <span className="af-phase-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="af-phase-name">{p.phase}</h3>
-              <ul className="af-ms">
-                {p.milestones.map((m) => (
-                  <li key={m.title}>
-                    <span className="af-ms-title">{m.title}</span>
-                    {m.detail && <span className="af-ms-detail">{m.detail}</span>}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <Reveal>
+          <div className="lane-cards af-cols3">
+            {offers.map((o) => (
+              <Link key={o.name} href={o.href} className="lane-card reg-card">
+                <span aria-hidden="true" className="reg-tick tl" />
+                <span aria-hidden="true" className="reg-tick tr" />
+                <span aria-hidden="true" className="reg-tick bl" />
+                <span aria-hidden="true" className="reg-tick br" />
+                <h3 className="lane-card__name">{o.name}</h3>
+                <p className="lane-card__line">{o.line}</p>
+                <TeamVisual team={o.team} />
+                <ul className="lane-card__roles">
+                  {o.rows.map((r) => (
+                    <li key={r.k}>
+                      <span className="lane-card__who">{r.k}</span>
+                      <span className="lane-card__role">{r.v}</span>
+                      <span className="lane-card__spots" />
+                    </li>
+                  ))}
+                </ul>
+                <span className="lane-card__more">
+                  {o.href === "/quote" ? "Get in touch" : o.name} <Icon name="arrow--right" size={16} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal>
+          <h3 className="af-ways-sub">{CLIENTS_PAGE.howHeading}</h3>
+          <Timeline spec={CONSULTING_TIMELINE} />
+          <p style={{ margin: "16px 0 0" }}>
+            <Link href="/clients/internships" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
+              How an internship works →
+            </Link>
+          </p>
+        </Reveal>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <Button variant="primary" size="lg" href={QUOTE_CTA.href}>
             {QUOTE_CTA.label}
@@ -210,7 +236,7 @@ export default function Home() {
         <Work />
         <Leadership />
         <Build />
-        <How />
+        <Ways />
         <Close />
       </main>
       <SiteFooter />
