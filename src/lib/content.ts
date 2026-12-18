@@ -542,40 +542,6 @@ export const HOME_WORK: WorkItem[] = [
   ...WORK.filter((w) => w.name === "French 80/20").map((w) => ({ ...w, featured: 3 })),
 ]
 
-/** How a project runs, on the home page (Scott, 2026-11-27): three phases with the milestones a
- *  client does or receives. No timelines and no fee (Scott): both are set in the written scope. */
-export const HOME_HOW_HEADING = "How a project works"
-
-/** A milestone with nothing true and specific to add has no detail line (Scott, 2026-11-27). */
-export const HOME_PHASES: { phase: string; milestones: { title: string; detail?: string }[] }[] = [
-  {
-    phase: "Reach out",
-    milestones: [
-      { title: "Send the short form", detail: "Who you are and what you want built." },
-      { title: "A conversation", detail: "We follow up to talk through what you want built." },
-    ],
-  },
-  {
-    phase: "Scope",
-    milestones: [
-      { title: "A written scope", detail: "Deliverables, cost, and schedule." },
-    ],
-  },
-  {
-    phase: "Build",
-    milestones: [
-      { title: "Onboarding", detail: "Access, data, and your team." },
-      { title: "Your team", detail: "A faculty advisor, one MBA and one undergraduate." },
-    ],
-  },
-  {
-    phase: "Hand off",
-    milestones: [
-      { title: "Train your team" },
-      { title: "Transfer or maintain", detail: "Your team takes it over, or we keep maintaining it." },
-    ],
-  },
-]
 
 /**
  * Shipped products only, for any landing-page band. A tool is not proof we
@@ -670,9 +636,18 @@ export const OFFERINGS: Offering[] = [
       "Document processing, extraction, routing, and summarization",
     ],
   },
+  /* Removed 2026-12-17, restored 2026-12-18 (Scott Murff): not a primary focus, but the Foundry
+     still does it for clients who ask. */
+  {
+    name: "AI enablement and training",
+    blurb: "We train your own team to build this way, with the same tools we use.",
+    points: [
+      "Claude Code, Codex, and frontier agent tooling",
+      "Agentic workflow and automation setup",
+      "Co-working alongside your staff, then handoff",
+    ],
+  },
 ]
-/* "AI enablement and training" was removed 2026-12-17: clients have exactly two offers,
-   Foundry Consulting and Foundry Internships (/clients). */
 
 /** Under the button. Sets the effort expectation without itemising the form. */
 export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
@@ -2109,7 +2084,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     rows: [
       { k: "Second-year MBA", v: "Senior Product Manager (External)" },
       { k: "Undergraduate", v: "Forward Deployed Engineer" },
-      { k: "Direction", v: "Foundry faculty" },
+      { k: "Mentorship", v: "Foundry faculty" },
     ],
     more: "About Foundry Consulting",
     href: "/students/consulting",
@@ -2120,8 +2095,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     load: "6 credits · 20 hours a week",
     line: "Work on a client\u2019s priorities.",
     rows: [
-      { k: "Direction", v: "A mentor the client names" },
-      { k: "Supervision", v: "Foundry faculty" },
+      { k: "Mentorship", v: "A mentor the client names, with Foundry faculty" },
     ],
     more: "About Foundry Internships",
     href: "/students/internships",
@@ -2131,7 +2105,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     icon: "portfolio",
     load: "3 credits · 10 hours a week",
     line: "Credit for an internship you already have.",
-    rows: [{ k: "Direction", v: "Your employer\u2019s supervisor" }],
+    rows: [{ k: "Mentorship", v: "Your employer\u2019s supervisor" }],
     more: "About bringing your own",
     href: "/students/bring-your-own",
   },
@@ -2140,7 +2114,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     icon: "rocket",
     load: "3 credits · 10 hours a week",
     line: "Work on your own company.",
-    rows: [{ k: "Mentor", v: "A faculty mentor reviews each sprint" }],
+    rows: [{ k: "Mentorship", v: "A faculty mentor reviews each sprint" }],
     more: "About Foundry Ventures",
     href: "/students/ventures",
   },
@@ -2149,7 +2123,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     icon: "cube",
     load: "3 credits · 10 hours a week",
     line: "Work on a Foundry product on a team of three.",
-    rows: [{ k: "Direction", v: "Foundry faculty" }],
+    rows: [{ k: "Mentorship", v: "Foundry faculty" }],
     more: "About Foundry Products",
     href: "/students/products",
   },
@@ -2260,7 +2234,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
 
 export const LEADERSHIP_LABEL = "Foundry Leadership"
 
-export const LEADERSHIP_LINE = "Scott Murff, Scott Toborg and Craig Clawson are part of every engagement team."
+export const LEADERSHIP_LINE = "Every engagement team includes Scott Murff, Scott Toborg or Craig Clawson."
 
 /* ────────────────────────────────────────────────────────────
    For clients: /clients, /clients/consulting, /clients/internships, /data
@@ -2310,7 +2284,7 @@ export const CLIENT_OFFERS: ClientOffer[] = [
     rows: [
       { k: "Team", v: "Typically one MBA and one undergraduate, with a faculty advisor" },
       { k: "Deliverables", v: "A defined outcome, scoped with you" },
-      { k: "Direction", v: "Foundry faculty" },
+      { k: "Mentorship", v: "Foundry faculty" },
       { k: "Hours", v: "20 a week per student" },
       { k: "Term", v: TERM },
     ],
@@ -2323,13 +2297,40 @@ export const CLIENT_OFFERS: ClientOffer[] = [
     rows: [
       { k: "Team", v: "One or more students" },
       { k: "Deliverables", v: "Set by you as the work comes" },
-      { k: "Direction", v: "Your named mentor" },
-      { k: "Supervision", v: "Foundry faculty" },
+      { k: "Mentorship", v: "Your named mentor, with Foundry faculty" },
       { k: "Hours", v: "20 a week per student" },
       { k: "Term", v: TERM },
     ],
   },
 ]
+
+/** AI enablement as a third way to work, shown on the home page only (Scott Murff, 2026-12-18:
+ *  not a primary focus, but the Foundry still runs it for clients who ask). No page of its own yet,
+ *  so the card goes to the contact form. */
+export const ENABLEMENT_TEAM: { label: string; seats: TeamSeat[] } = {
+  label: "Taught by Foundry faculty with MBA and undergraduate builders.",
+  seats: [
+    { kind: "fac", label: "Foundry faculty" },
+    { kind: "mba", label: "MBA" },
+    { kind: "ug", label: "Undergraduate" },
+  ],
+}
+
+export const ENABLEMENT_OFFER: ClientOffer = {
+  name: "AI enablement",
+  line: "Boot camps and workshops that train your team to build with AI.",
+  href: "/quote",
+  team: ENABLEMENT_TEAM,
+  rows: [
+    { k: "Who attends", v: "Your team" },
+    { k: "Format", v: "Boot camps and workshops" },
+    { k: "Tools", v: "Claude Code, Codex, and frontier agent tooling" },
+    { k: "Length", v: "Set with you" },
+  ],
+}
+
+/** The home page's ways-to-work band: the two offers plus AI enablement, then the engagement timeline. */
+export const HOME_WAYS_HEADING = "Ways to work with us"
 
 /**
  * The engagement timeline (Timeline component). Columns: 1 is the pre-term column, 2 to 14 are
@@ -2446,8 +2447,7 @@ export const INTERNSHIPS_PAGE = {
     { k: "Hours", v: "20 a week" },
     { k: "Term", v: TERM },
     { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
-    { k: "Direction", v: "Your named mentor" },
-    { k: "Supervision", v: "Scott Murff, Scott Toborg or Craig Clawson" },
+    { k: "Mentorship", v: "Your named mentor, with Scott Murff, Scott Toborg or Craig Clawson" },
   ],
   respHeading: "Responsibilities",
   youProvide: [

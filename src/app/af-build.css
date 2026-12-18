@@ -1,5 +1,5 @@
 /* AI Foundry logo (Scott Murff, shipped 2026-11-17: Archivo Expanded, the O a flat-top hexagon with a 70% diamond cut): the blueprint build.
-   Drawn on one 1.2 s clock (below); the base styles and markup come from the design team's blueprint kit.
+   Drawn on one 0.96 s clock (below; 1.2 s until Scott sped it up 2026-12-18); the base styles and markup come from the design team's blueprint kit.
    Base styles are the FINAL mark: every construction line (.c) rests at opacity 0 and the blueprint group
    rests fully masked, so no class, no CSS, print and prefers-reduced-motion all show the locked mark only.
    The animations bind only under .af-build.is-building. Line and ground colours follow the mark ink:
@@ -29,7 +29,7 @@
 .af-build .hx-arm{stroke-width:.9px;transform-box:view-box;transform-origin:391.39px 50.0px}
 /* phone: drop the 12.5 grid and the dimension row; keep the hex circle, axes and step-offs */
 @media (max-width:759px){.af-build .grid-minor,.af-build .dim,.af-build .dim-ticks,.af-build .drops{display:none}}
-/* The build, one 1.2 s clock (Scott Murff, 2026-11-26; it was the kit's 3.85 s blueprint): a faint
+/* The build, one 0.96 s clock (1.2 s until 2026-12-18) (Scott Murff, 2026-11-26; it was the kit's 3.85 s blueprint): a faint
    drafting sheet (grid, cap line, centre line, baseline, the O's axes) comes up; each letter is traced
    in outline and the ink rises into it from the baseline; the hexagon is traced and its ink drops in;
    the diamond is scored and the cut opens; the sheet dissolves in toward the O. The compass, step-offs,
@@ -46,38 +46,38 @@
 @keyframes af-q-drop{from{clip-path:inset(-6% -6% 106% -6%)}to{clip-path:inset(-6% -6% -6% -6%)}}
 @keyframes af-q-cut{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes af-q-dz{0%{transform:scale(1.15)}71%{transform:scale(1.15)}100%{transform:scale(0)}}
-.af-build.is-building .grid-minor{animation:af-q-in-065 1150ms linear 0ms backwards}
-.af-build.is-building .grid-mid{animation:af-q-in-085 1150ms linear 0ms backwards}
-.af-build.is-building .grid-major{animation:af-q-in-1 1150ms linear 0ms backwards}
-.af-build.is-building .g-cap{animation:af-q-rule 1150ms cubic-bezier(.45,0,.25,1) 0ms backwards}
-.af-build.is-building .g-mid{animation:af-q-rule 1110ms cubic-bezier(.45,0,.25,1) 40ms backwards}
-.af-build.is-building .g-base{animation:af-q-rule 1070ms cubic-bezier(.45,0,.25,1) 80ms backwards}
-.af-build.is-building .hx-axv,.af-build.is-building .hx-axh{animation:af-q-in-42 1050ms linear 100ms backwards}
-.af-build.is-building .tr-A{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 40ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-A{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 380ms backwards}
-.af-build.is-building .tr-I{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 72ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-I{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 412ms backwards}
-.af-build.is-building .tr-F{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 104ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-F{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 444ms backwards}
-.af-build.is-building .tr-U{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 136ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-U{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 476ms backwards}
-.af-build.is-building .tr-N{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 168ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-N{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 508ms backwards}
-.af-build.is-building .tr-D{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 200ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-D{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 540ms backwards}
-.af-build.is-building .tr-R{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 232ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-R{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 572ms backwards}
-.af-build.is-building .tr-Y{animation:af-q-draw 420ms cubic-bezier(.55,.05,.3,1) 264ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-letter-Y{animation:af-q-rise 360ms cubic-bezier(.45,0,.2,1) 604ms backwards}
-.af-build.is-building .tr-hex{animation:af-q-draw 440ms cubic-bezier(.55,.05,.3,1) 160ms both,af-q-out 200ms ease 880ms forwards}
-.af-build.is-building .af-hex{animation:af-q-drop 340ms cubic-bezier(.45,0,.2,1) 560ms backwards}
-.af-build.is-building .dm-tr{animation:af-q-draw95 260ms cubic-bezier(.45,0,.25,1) 760ms both,af-q-out 150ms ease 1060ms forwards}
-.af-build.is-building .af-cut{animation:af-q-cut 300ms cubic-bezier(.3,1.2,.4,1) 860ms backwards}
-.af-build.is-building .dz{animation:af-q-dz 1150ms cubic-bezier(.4,0,.6,1) 0ms backwards}
+.af-build.is-building .grid-minor{animation:af-q-in-065 920ms linear 0ms backwards}
+.af-build.is-building .grid-mid{animation:af-q-in-085 920ms linear 0ms backwards}
+.af-build.is-building .grid-major{animation:af-q-in-1 920ms linear 0ms backwards}
+.af-build.is-building .g-cap{animation:af-q-rule 920ms cubic-bezier(.45,0,.25,1) 0ms backwards}
+.af-build.is-building .g-mid{animation:af-q-rule 888ms cubic-bezier(.45,0,.25,1) 32ms backwards}
+.af-build.is-building .g-base{animation:af-q-rule 856ms cubic-bezier(.45,0,.25,1) 64ms backwards}
+.af-build.is-building .hx-axv,.af-build.is-building .hx-axh{animation:af-q-in-42 840ms linear 80ms backwards}
+.af-build.is-building .tr-A{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 32ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-A{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 304ms backwards}
+.af-build.is-building .tr-I{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 58ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-I{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 330ms backwards}
+.af-build.is-building .tr-F{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 83ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-F{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 355ms backwards}
+.af-build.is-building .tr-U{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 109ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-U{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 381ms backwards}
+.af-build.is-building .tr-N{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 134ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-N{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 406ms backwards}
+.af-build.is-building .tr-D{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 160ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-D{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 432ms backwards}
+.af-build.is-building .tr-R{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 186ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-R{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 458ms backwards}
+.af-build.is-building .tr-Y{animation:af-q-draw 336ms cubic-bezier(.55,.05,.3,1) 211ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-letter-Y{animation:af-q-rise 288ms cubic-bezier(.45,0,.2,1) 483ms backwards}
+.af-build.is-building .tr-hex{animation:af-q-draw 352ms cubic-bezier(.55,.05,.3,1) 128ms both,af-q-out 160ms ease 704ms forwards}
+.af-build.is-building .af-hex{animation:af-q-drop 272ms cubic-bezier(.45,0,.2,1) 448ms backwards}
+.af-build.is-building .dm-tr{animation:af-q-draw95 208ms cubic-bezier(.45,0,.25,1) 608ms both,af-q-out 120ms ease 848ms forwards}
+.af-build.is-building .af-cut{animation:af-q-cut 240ms cubic-bezier(.3,1.2,.4,1) 688ms backwards}
+.af-build.is-building .dz{animation:af-q-dz 920ms cubic-bezier(.4,0,.6,1) 0ms backwards}
 /* symbol variant (hexagon alone, .af-symbol): it carries no construction; the hexagon drops in, then the cut opens */
 @keyframes af-hex-sym{0%{opacity:0;transform:translateY(-24.96px) scale(1.1)}30%{opacity:1}100%{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes af-cut-sym{0%{transform:scale(0)}100%{transform:scale(1)}}
-.af-build.af-symbol.is-building .af-hex{animation:af-hex-sym 660ms cubic-bezier(.2,.75,.25,1) 0ms backwards}
-.af-build.af-symbol.is-building .af-cut{animation:af-cut-sym 640ms cubic-bezier(.45,0,.2,1) 640ms backwards}
+.af-build.af-symbol.is-building .af-hex{animation:af-hex-sym 528ms cubic-bezier(.2,.75,.25,1) 0ms backwards}
+.af-build.af-symbol.is-building .af-cut{animation:af-cut-sym 512ms cubic-bezier(.45,0,.2,1) 512ms backwards}
 @media (prefers-reduced-motion:reduce){.af-build *{animation:none!important}.af-build .c{display:none}}
 @media print{.af-build *{animation:none!important}.af-build .c{display:none}}

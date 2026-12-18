@@ -150,3 +150,12 @@
   width: 100%;
   margin-top: 44px;
 }
+
+/* Ways to work with us: the timeline's subheading (2026-12-18) */
+.af-ways-sub {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--size-h3);
+  color: var(--navy);
+  margin: 8px 0 20px;
+}
