@@ -3,13 +3,12 @@ import { createClient } from "@supabase/supabase-js"
 
 /**
  * POST /api/competition. One application to the MBA Full-Stack Product
- * Builder Case Competition (March 2027, dates to be announced).
+ * Builder Case Competition (March 3 to 6, 2027).
  *
  * Writes to the Strategy app's Supabase project (the merged app that now
  * serves aifoundry.byu.edu/app), table competition_applications
  * (strategy repo supabase/migrations/080_competition_applications.sql).
- * That project is APP_SUPABASE_URL / APP_SUPABASE_SERVICE_KEY, kept apart
- * from SUPABASE_URL, which is the older project the quote form uses.
+ * That project is APP_SUPABASE_URL / APP_SUPABASE_SERVICE_KEY.
  *
  * After the insert it emails Scott through Resend. A failed email never
  * fails the application: the row is the record.

@@ -947,9 +947,10 @@ export const CONSTITUTION_LINK: NavLink = { label: "Read the full Constitution",
    Forms themselves still exist under aifoundry.byu@gmail.com but nothing on
    the site renders them.
 
-   The deploy now needs two env vars, SUPABASE_URL and SUPABASE_SERVICE_KEY.
-   Both API routes create their client lazily at request time, so a build
-   without them still succeeds; only a submission fails.
+   Since 2026-12-18 the site reads and writes no database of its own: the old
+   Supabase project in JD Davenport's account is no longer used, and its
+   SUPABASE_URL / SUPABASE_SERVICE_KEY were removed from Vercel. The
+   competition routes use the Strategy app's project (APP_SUPABASE_*).
    ──────────────────────────────────────────────────────────── */
 
 /* ────────────────────────────────────────────────────────────
