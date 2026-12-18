@@ -19,7 +19,7 @@ import {
   BUILDERS_LOGOS,
   BUILDERS_STRIP_EYEBROW,
   CLOSE_DOORS,
-  FACULTY_LINE,
+  HOME_HERO_LINE,
   HERO_DOORS,
   LEADERSHIP_LABEL,
   HERO_STATEMENT,
@@ -71,7 +71,7 @@ function Hero() {
       <div className="af-hero-inner">
         <p className="af-hero-lead">{HERO_STATEMENT}</p>
         <HeroPair />
-        <p className="af-hero-fac">{FACULTY_LINE}</p>
+        <p className="af-hero-fac">{HOME_HERO_LINE}</p>
         <Doors label="Get involved" doors={HERO_DOORS} wide />
       </div>
       {/* the lift starts as this HTML is parsed, not when the bundle hydrates (src/lib/heroLift.ts) */}
