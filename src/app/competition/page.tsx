@@ -7,14 +7,14 @@ import { Eyebrow } from "@/components/ds/Eyebrow"
 export const metadata: Metadata = {
   title: "MBA Full-Stack Product Builder Case Competition",
   description:
-    "January 27 to 29, 2027. Twelve teams of two MBA students, each advised by someone from a top AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
+    "March 2027, dates to be announced. Twelve teams of two MBA students, each advised by someone from an AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
   alternates: { canonical: "/competition" },
 }
 
 const AGENDA = [
-  ["Wed., Jan. 27", "8 am", "Case released"],
-  ["Thu., Jan. 28", "8 pm", "Entries due"],
-  ["Fri., Jan. 29", "9 am", "First round: every team demos for judges"],
+  ["Day 1", "8 am", "Case released"],
+  ["Day 2", "8 pm", "Entries due"],
+  ["Day 3", "9 am", "First round: every team demos for judges"],
   ["", "Noon", "Lunch and finalists announced"],
   ["", "1:15 pm", "Finalists present to the judges"],
   ["", "3:45 pm", "Winners announced"],
@@ -30,7 +30,7 @@ export default function CompetitionPage() {
       <main>
         <section style={{ padding: "64px 24px 48px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <Eyebrow>January 27 to 29, 2027</Eyebrow>
+            <Eyebrow>March 2027, dates to be announced</Eyebrow>
             <h1
               style={{
                 fontFamily: "var(--font-display)",
@@ -47,7 +47,7 @@ export default function CompetitionPage() {
             </h1>
             <p style={{ ...body, fontSize: "19px", color: "var(--text-meta)" }}>
               $10,000 in prizes. Twelve teams of two MBA students, selected by application. Every team is advised by
-              someone from a top AI lab.
+              someone from an AI lab.
             </p>
 
             <h2 style={h2}>The competition</h2>
@@ -60,13 +60,13 @@ export default function CompetitionPage() {
             <h2 style={h2}>Who can apply</h2>
             <p style={body}>
               Teams of two MBA students from any business school. One application per team. Twelve teams are selected,
-              and each is paired with an advisor from a top AI lab. Selected teams pay $50 per student, which includes
+              and each is paired with an advisor from an AI lab. Selected teams pay $50 per student, which includes
               lunch and supports the AI Foundry.
             </p>
 
             <h2 style={h2}>Agenda</h2>
             <p style={{ ...body, fontSize: "14px", color: "var(--text-meta)", marginTop: "4px" }}>
-              All times Mountain. Building is remote; Friday is in person at BYU in Provo, Utah.
+              All times Mountain. Building is remote; Day 3 is in person at BYU in Provo, Utah.
             </p>
             <table style={{ borderCollapse: "collapse", width: "100%", marginTop: "12px", fontSize: "15px" }}>
               <tbody>
