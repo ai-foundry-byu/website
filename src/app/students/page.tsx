@@ -6,7 +6,7 @@ import { Button } from "@/components/ds/Button"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { ClassPeriodBar, TeamDiagram, WaysInFlow } from "@/components/StudentVisuals"
+import { ClassPeriodBar, WaysInFlow } from "@/components/StudentVisuals"
 import { ToolkitDiagram } from "@/components/ToolkitDiagram"
 import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
@@ -21,13 +21,12 @@ import {
   APPLY_URL,
   COURSES_HEADING,
   COURSES_TERMS,
-  TRACKS,
-  LANE_PAGES,
-  laneHref,
+  APPLY_BLOCK,
+  STUDENT_TRACKS,
   TRACKS_EYEBROW,
   TRACKS_HEADING,
   TRACKS_LEAD,
-  TRACKS_NOTE,
+  UNPAID_INTERNSHIP_LINE,
   WAYS_IN,
   APPLICATION_STEP,
   TRACK_STEP,
@@ -57,7 +56,7 @@ import {
 export const metadata: Metadata = {
   title: "For students",
   description:
-    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the four Winter 2027 tracks for MBAs and undergraduates, how to get in, course numbers, and the handbook.",
+    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the Winter 2027 tracks for MBAs and undergraduates, how to apply, course numbers, and the handbook.",
   alternates: { canonical: "/students" },
 }
 
@@ -159,42 +158,43 @@ export default function StudentsPage() {
               <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
             <Reveal>
-              <div className="lane-cards">
-                {TRACKS.map((t) => (
-                  <Link key={t.slug} href={laneHref(t.slug)} className="lane-card reg-card">
+              <div className="lane-cards af-cols3">
+                {STUDENT_TRACKS.map((t) => (
+                  <Link key={t.href} href={t.href} className="lane-card reg-card">
                     <span aria-hidden="true" className="reg-tick tl" />
                     <span aria-hidden="true" className="reg-tick tr" />
                     <span aria-hidden="true" className="reg-tick bl" />
                     <span aria-hidden="true" className="reg-tick br" />
+                    <span className="af-trk-ic" aria-hidden="true">
+                      <Icon name={t.icon} size={32} />
+                    </span>
                     <h3 className="lane-card__name">{t.name}</h3>
                     <p className="lanes__load" style={{ margin: 0 }}>{t.load}</p>
-                    <p className="lane-card__line">{LANE_PAGES[t.slug].line}</p>
-                    <TeamDiagram team={t.team} partner={t.partner} />
+                    <p className="lane-card__line">{t.line}</p>
                     <ul className="lane-card__roles">
-                      {([["mba", t.mba], ["ug", t.ug]] as const).map(([k, l]) => (
-                        <li key={k}>
-                          <span className="lane-card__who">{k === "mba" ? "Second-year MBA" : "Undergraduate"}</span>
-                          <span className="lane-card__role">{l.role}</span>
-                          <span className="lane-card__spots">{l.spots}</span>
+                      {t.rows.map((r) => (
+                        <li key={r.k}>
+                          <span className="lane-card__who">{r.k}</span>
+                          <span className="lane-card__role">{r.v}</span>
+                          <span className="lane-card__spots" />
                         </li>
                       ))}
                     </ul>
                     <span className="lane-card__more">
-                      About {t.name} <Icon name="arrow--right" size={16} />
+                      {t.more} <Icon name="arrow--right" size={16} />
                     </span>
                   </Link>
                 ))}
               </div>
-              <p className="caption" style={{ color: "var(--text-meta)", margin: "16px 0 0", maxWidth: "80ch" }}>{TRACKS_NOTE}</p>
             </Reveal>
+            <p className="caption" style={{ margin: "-18px 0 0" }}>{UNPAID_INTERNSHIP_LINE}</p>
             <Reveal>
-              <div style={{ display: "flex", gap: "20px 28px", flexWrap: "wrap", alignItems: "center" }}>
+              <div id="apply">
+                <p style={{ margin: "0 0 6px" }}>{APPLY_BLOCK.line}</p>
+                <p className="caption" style={{ margin: "0 0 18px", maxWidth: "80ch" }}>{APPLY_BLOCK.caption}</p>
                 <Button variant="primary" href={APPLY_URL}>
-                  Apply for Winter 2027
+                  Apply
                 </Button>
-                <Link href="/host" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
-                  Companies: host a Foundry intern →
-                </Link>
               </div>
             </Reveal>
           </div>
