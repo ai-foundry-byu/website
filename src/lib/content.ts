@@ -1001,8 +1001,8 @@ export const NAV_CLIENTS: NavGroup = {
   ],
 }
 
-/** The unpaid-internship track has no page and no menu item. Bring your own internship has no page
- *  of its own yet: /students/bring-your-own redirects to the internships track page (next.config.ts). */
+/** The unpaid-internship track has no page and no menu item. Bring your own internship has its own
+ *  track page, /students/bring-your-own (2026-12-18). */
 export const NAV_STUDENTS: NavGroup = {
   label: "For students",
   overview: { label: "Overview", sub: "Every track, one application", href: "/students" },
@@ -1704,7 +1704,8 @@ export type Seat = "mba" | "ug" | "any"
 /** What a team works on, drawn as the right-hand end of the team diagram. */
 export type Partner = { label: string; icon: "client" | "product" | "venture" | "company"; verb: string }
 
-export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: Seat[]; partner: Partner; mba: Lane; ug: Lane }[] = [
+/** mba and ug are omitted for a track with no roles or spots of its own (Bring your own internship). */
+export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: Seat[]; partner: Partner; mba?: Lane; ug?: Lane }[] = [
   {
     slug: "consulting",
     name: "Foundry Consulting",
@@ -1745,6 +1746,14 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
     ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "Matched with a Foundry partner company, or bring an internship of your own." },
   },
+  {
+    slug: "bring-your-own",
+    name: "Bring your own internship",
+    load: "3 credits · 10 hours a week",
+    blurb: "Credit for an internship you already have.",
+    team: ["any"],
+    partner: { label: "Your employer", icon: "company", verb: "works at" },
+  },
 ]
 
 export const TRACKS_NOTE =
@@ -1764,9 +1773,9 @@ export const TRACKS_NOTE =
    states them. Craig Clawson is named only where the site already named him (Internships).
    ──────────────────────────────────────────────────────────── */
 
-export type LaneSlug = "consulting" | "products" | "ventures" | "internships"
+export type LaneSlug = "consulting" | "products" | "ventures" | "internships" | "bring-your-own"
 
-export const LANE_SLUGS: LaneSlug[] = ["consulting", "products", "ventures", "internships"]
+export const LANE_SLUGS: LaneSlug[] = ["consulting", "products", "ventures", "internships", "bring-your-own"]
 
 export const laneHref = (slug: LaneSlug) => `/students/${slug}`
 
@@ -1781,9 +1790,9 @@ export type LanePage = {
   /** Who the track is for. */
   who: string
   fit: string[]
-  /** Longer role descriptions than the /students card carries. */
-  mbaMore: string
-  ugMore: string
+  /** Longer role descriptions than the /students card carries. Omitted when the track has no roles. */
+  mbaMore?: string
+  ugMore?: string
   give: string[]
   get: string[]
   /** What this track's application asks for. */
@@ -1945,6 +1954,36 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "To be matched: GitHub, LinkedIn and resume, your relevant coursework, the take-home build case, the entrance exam and one reference",
       "To be matched, a short introduction video: optional and highly encouraged, because partner companies watch it",
       "Bringing your own internship offer: a shorter application. Your LinkedIn, resume and the internship's details, which we confirm with your supervisor",
+    ],
+  },
+  "bring-your-own": {
+    line: "Credit for an internship you already have.",
+    courses: "STRAT 477R.",
+    who:
+      "Students who already have an internship, paid or unpaid, that they found on their own. You " +
+      "earn credit for it through STRAT 477R. Your employer\u2019s supervisor is your mentor, and you " +
+      "also do the Foundry\u2019s two-week sprints and class, like every Foundry student.",
+    fit: [
+      "You already have an internship, paid or unpaid.",
+      "You found it on your own.",
+      "You want credit for it.",
+    ],
+    give: [
+      "10 hours a week at your internship.",
+      "3 credits in STRAT 477R.",
+      CLASS_LINE + ".",
+      "The Foundry\u2019s two-week sprints, like every Foundry student.",
+    ],
+    get: [
+      "Credit toward your degree for your internship.",
+      "Mentorship from your employer\u2019s supervisor.",
+      "Your Builder profile, updated after every sprint.",
+      "A letter grade.",
+    ],
+    apply: [
+      "One application: select Bring your own internship",
+      "Your LinkedIn and resume",
+      "The internship\u2019s details, which we confirm with your employer",
     ],
   },
 }

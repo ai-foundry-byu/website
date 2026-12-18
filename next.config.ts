@@ -63,10 +63,8 @@ const nextConfig: NextConfig = {
       { source: "/privacy", destination: "/legal#privacy", permanent: true },
       { source: "/privacy-policy", destination: "/legal#privacy", permanent: true },
       // Site redesign 2026-12-17: /clients/internships replaces /host (the old company page for
-      // hosting interns); the student menu's Bring your own internship has no page of its own yet,
-      // so it lands on the internships track page, which covers bringing your own internship.
+      // hosting interns). /students/bring-your-own has its own page since 2026-12-18.
       { source: "/host", destination: "/clients/internships", permanent: true },
-      { source: "/students/bring-your-own", destination: "/students/internships", permanent: false },
       // Jobs board retired 2026-10-20 (see the note above). Temporary on purpose.
       { source: "/jobs", destination: "/", permanent: false },
       { source: "/jobs/:path*", destination: "/", permanent: false },
