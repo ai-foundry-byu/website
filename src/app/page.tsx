@@ -18,6 +18,7 @@ import { FeaturedCard } from "@/components/ds/ShowcaseCard"
 import "./home.css"
 import {
   BUILD_HEADING,
+  BUILD_LEAD,
   BUILDERS_LOGOS,
   BUILDERS_STRIP_EYEBROW,
   CLOSE_DOORS,
@@ -26,6 +27,7 @@ import {
   LEADERSHIP_LABEL,
   HERO_STATEMENT,
   HOME_WAYS_HEADING,
+  HOME_WAYS_LEAD,
   ENABLEMENT_OFFER,
   CLIENT_OFFERS,
   CLIENTS_PAGE,
@@ -134,7 +136,7 @@ function Build() {
       <DrawRule bleed />
       <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "36px" }}>
         <Reveal>
-          <SectionHeader title={BUILD_HEADING} />
+          <SectionHeader title={BUILD_HEADING} lead={BUILD_LEAD} />
         </Reveal>
         {/* minmax(min(300px, 100%), …) rather than a bare minmax(300px, …):
             a hard 300px track cannot shrink, so on a 320px viewport the
@@ -162,7 +164,7 @@ function Ways() {
       <DrawRule bleed />
       <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "40px" }}>
         <Reveal>
-          <SectionHeader title={HOME_WAYS_HEADING} />
+          <SectionHeader title={HOME_WAYS_HEADING} lead={HOME_WAYS_LEAD} />
         </Reveal>
         <Reveal>
           <div className="lane-cards af-cols3">

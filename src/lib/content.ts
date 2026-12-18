@@ -602,6 +602,9 @@ export const PARTNER_DETAIL =
 /** Scott, 2026-11-27: it said "What we build", too close to "What we've built" just above it. */
 export const BUILD_HEADING = "How we can help"
 
+/** One plain line under each home section, so the two read as what vs how (2026-12-18). */
+export const BUILD_LEAD = "What Foundry teams build."
+
 /**
  * The three things we sell.
  *
@@ -2364,6 +2367,8 @@ export const ENABLEMENT_OFFER: ClientOffer = {
 
 /** The home page's ways-to-work band: the two offers plus AI enablement, then the engagement timeline. */
 export const HOME_WAYS_HEADING = "Ways to work with us"
+
+export const HOME_WAYS_LEAD = "How to engage a Foundry team."
 
 /**
  * The engagement timeline (Timeline component). Columns: 1 is the pre-term column, 2 to 14 are
