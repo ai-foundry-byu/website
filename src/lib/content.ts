@@ -2310,8 +2310,12 @@ export const CLIENT_OFFERS: ClientOffer[] = [
  *  not a primary focus, but the Foundry still runs it for clients who ask). No page of its own yet,
  *  so the card goes to the contact form. */
 export const ENABLEMENT_TEAM: { label: string; seats: TeamSeat[] } = {
-  label: "Taught by Foundry faculty.",
-  seats: [{ kind: "fac", label: "Foundry faculty" }],
+  label: "Taught by Foundry faculty with MBA and undergraduate builders.",
+  seats: [
+    { kind: "fac", label: "Foundry faculty" },
+    { kind: "mba", label: "MBA" },
+    { kind: "ug", label: "Undergraduate" },
+  ],
 }
 
 export const ENABLEMENT_OFFER: ClientOffer = {
