@@ -321,7 +321,7 @@ export type WorkItem = {
 
 const GH = "https://github.com/ai-foundry-byu/"
 
-export const WORK_HEADING = "What we've built."
+export const WORK_HEADING = "What we've built"
 
 /* /work has no lead under the heading (Scott, 2026-12-09: "Kill this copy"). */
 
@@ -1004,7 +1004,7 @@ export const CULTURE_PRACTICES: Principle[] = [
 
 export type NavLink = { label: string; href: string }
 
-/** A header menu item: a one-line subline under every label, and a Carbon icon on the student tracks. */
+/** A header menu item: a one-line subline under every label, and a Carbon icon on every child item (Overview has none). */
 export type NavItem = NavLink & { sub: string; icon?: string }
 
 /** A header menu: an Overview item first (small group label, then "Overview"), then its children. */
@@ -1020,10 +1020,10 @@ export const NAV_CLIENTS: NavGroup = {
   label: "For clients",
   overview: { label: "Overview", sub: "Consulting and internships compared", href: "/clients" },
   items: [
-    { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting" },
-    { label: "Foundry internships", sub: "Students on your priorities", href: "/clients/internships" },
-    { label: "Data and AI", sub: "Devices and AI accounts", href: "/data" },
-    { label: "Examples of our work", sub: "Products and tools", href: "/work" },
+    { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting", icon: "group" },
+    { label: "Foundry internships", sub: "Students on your priorities", href: "/clients/internships", icon: "enterprise" },
+    { label: "Data and AI", sub: "Devices and AI accounts", href: "/data", icon: "security" },
+    { label: "Examples of our work", sub: "Products and tools", href: "/work", icon: "application--web" },
   ],
 }
 
@@ -1046,11 +1046,11 @@ export const NAV_ABOUT: NavGroup = {
   label: "About",
   overview: { label: "Overview", sub: "Who we are", href: "/about" },
   items: [
-    { label: "Our team", sub: "Faculty and students", href: "/about#team" },
-    { label: "Our approach", sub: "How the Foundry teaches and works", href: "/approach" },
-    { label: "Examples of our work", sub: "Products and tools", href: "/work" },
-    { label: "Join the network", sub: "Stay in touch with the Foundry", href: "/network" },
-    { label: "Donors", sub: "Give to the Foundry", href: "/donors" },
+    { label: "Our team", sub: "Faculty and students", href: "/about#team", icon: "user--multiple" },
+    { label: "Our approach", sub: "How the Foundry teaches and works", href: "/approach", icon: "flow" },
+    { label: "Examples of our work", sub: "Products and tools", href: "/work", icon: "application--web" },
+    { label: "Join the network", sub: "Stay in touch with the Foundry", href: "/network", icon: "network--3" },
+    { label: "Donors", sub: "Give to the Foundry", href: "/donors", icon: "favorite" },
   ],
 }
 
