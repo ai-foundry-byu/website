@@ -817,7 +817,7 @@ export type Member = {
 }
 
 export const TEAM: Member[] = [
-  { name: "JD Davenport", role: "Managing Director", bio: "JD is the Managing Director of AI Foundry and a BYU MBA candidate. Before the MBA he was an AI product consultant at Deloitte, then went from Technical PM to Principal at National Grid in about two years, building a cloud portfolio from zero to 500-plus services and an AI-driven pricing engine. He started AI Foundry to give MBAs real reps building and shipping with AI agents.", linkedin: "https://www.linkedin.com/in/jd-davenport/", photo: "/team/jd-davenport.jpg" },
+  { name: "JD Davenport", role: "Student Managing Director", bio: "JD is the Student Managing Director of AI Foundry and a BYU MBA candidate. Before the MBA he was an AI product consultant at Deloitte, then went from Technical PM to Principal at National Grid in about two years, building a cloud portfolio from zero to 500-plus services and an AI-driven pricing engine. He started AI Foundry to give MBAs real reps building and shipping with AI agents.", linkedin: "https://www.linkedin.com/in/jd-davenport/", photo: "/team/jd-davenport.jpg" },
   { name: "Sophia Strong", role: "Undergraduate", bio: "Sophia is a BYU Strategic Management student and a product management intern at BambooHR, with prior product work at Entrata, Leland, and Bankaroo.", linkedin: "https://www.linkedin.com/in/sophia-strong/", photo: "/team/sophia-strong.jpg" },
   { name: "Rachel Moulton", role: "Chief of Staff", bio: "Rachel is involved in healthcare analytics and product management with a background in public health. She's focused on improving healthcare delivery through data and strategy and hopes to drive meaningful change in healthcare outcomes and experiences.", linkedin: "https://www.linkedin.com/in/rachel-moulton", photo: "/team/rachel-moulton.jpg" },
   { name: "Nathan McCauley", role: "Undergraduate", bio: "Nathan is a BYU Strategy and Computer Science student and an associate product manager intern at Google, focused on helping students break into product management.", linkedin: "https://www.linkedin.com/in/nate-mccauley/", photo: "/team/nate-mccauley.jpg" },
@@ -1667,7 +1667,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
  * Winter 2027 tracks and lanes, as the application at /app/apply states them (Strategy repo,
  * src/lib/practice/application.ts: TRACK_GROUPS and PARTICIPATION, checked 2026-12-09). Each
  * track has an MBA lane and an undergraduate lane; the role titles are the application's.
- * Change them there first, then here. No grant amounts: the application states them.
+ * Change them there first, then here. No wage amounts: only the application states them.
  */
 export const APPLY_URL = "/app/apply"
 
@@ -1707,8 +1707,8 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
       ],
     },
     teamRoom: "at least 6 hours a week; excused if you are placed in person at a client",
-    mba: { role: "Senior Product Manager", spots: "", detail: "Build and consult on the client\u2019s work, and apprentice undergraduates." },
-    ug: { role: "Product Manager or Forward Deployed Engineer", spots: "", detail: "Build and consult on the client\u2019s work." },
+    mba: { role: "Senior Product Manager", spots: "12 spots in all", detail: "Build and consult on the client\u2019s work, and apprentice undergraduates." },
+    ug: { role: "Product Manager or Forward Deployed Engineer", spots: "12 spots in all", detail: "Build and consult on the client\u2019s work." },
   },
   {
     slug: "products",
@@ -1881,6 +1881,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "A weekly check-in with your faculty advisor, and with the client\u2019s project leader when you are placed in an internship.",
     ],
     get: [
+      "Pay: paid as a BYU student employee for your 20 hours a week.",
       "A Claude Team plan seat, paid for by the Foundry.",
       "Mentorship from Foundry faculty, and from the client\u2019s project leader when you are placed in an internship.",
       "Consulting and product building experience on client work.",
@@ -2002,7 +2003,8 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     who:
       "Second-year MBAs and undergraduate juniors and seniors who want an internship. After you apply, " +
       "you choose the partner companies you are interested in, and only those companies see your " +
-      "profile. Each company makes its own hiring decision.",
+      "profile. Each company makes its own hiring decision. An unpaid internship is 3 credits and 10 " +
+      "hours a week; it has no 6-credit version.",
     fit: [
       "You want product or startup experience inside a company.",
       "You are ready to interview with partner companies.",
@@ -2096,7 +2098,7 @@ export type StudentTrack = {
 export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTrack[] }[] = [
   {
     heading: "6 credits · 20 hours a week",
-    lead: "Client work. Faculty place you on a consulting team or in a client internship, and may move you between them as client needs change.",
+    lead: "Client work, paid as a BYU student employee. Faculty place you on a consulting team or in a client internship, and may move you between them as client needs change. 12 spots for Winter 2027.",
     tracks: [
       {
         name: "Client work",
@@ -2107,6 +2109,8 @@ export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTr
           { k: "Second-year MBA", v: "Senior Product Manager" },
           { k: "Undergraduate", v: "Product Manager or Forward Deployed Engineer" },
           { k: "Mentorship", v: "Foundry faculty, and the client\u2019s project leader for interns" },
+          { k: "Pay", v: "Paid as a BYU student employee" },
+          { k: "Spots", v: "12 for Winter 2027" },
         ],
         more: "About client work",
         href: "/students/client-work",
@@ -2474,6 +2478,7 @@ export const INTERNSHIPS_PAGE = {
     { k: "Term", v: TERM },
     { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
     { k: "Mentorship", v: "Your project leader, with Foundry faculty" },
+    { k: "Faculty lead", v: "Craig Clawson leads Foundry Internships" },
   ],
   respHeading: "Responsibilities",
   youProvide: [

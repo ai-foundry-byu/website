@@ -161,7 +161,7 @@ export default function StudentsPage() {
               <Reveal key={g.heading}>
                 <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "0 0 6px", color: "var(--navy)" }}>{g.heading}</h3>
                 <p style={{ ...BODY, maxWidth: "70ch", margin: "0 0 16px" }}>{g.lead}</p>
-                <div className="lane-cards">
+                <div className={g.tracks.length === 1 ? "lane-cards lane-cards--one" : "lane-cards"}>
                   {g.tracks.map((t) => (
                     <Link key={t.href} href={t.href} className="lane-card reg-card">
                       <span aria-hidden="true" className="reg-tick tl" />
