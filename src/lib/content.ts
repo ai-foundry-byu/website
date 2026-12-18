@@ -855,26 +855,10 @@ export const FACULTY = {
 /* ────────────────────────────────────────────────────────────
    Culture
 
-   Scott's synthesis brief, 2026-08-01: establish the program's cultural DNA
-   by gathering principles from four organizations, in the spirit of Brigham
-   Young's admonition to gather up all the good and true principles wherever
-   they are found. Sources, credited by name on the page:
-
-     Amazon        Leadership Principles
-     Bridgewater   the original philosophy
-     McKinsey      purpose, mission, and values
-     The Church of Jesus Christ of Latter-day Saints
-                   Christlike attributes, Preach My Gospel ch. 6
-
-   The principles are synthesized in our own words, never quoted, and each row
-   names the organizations it draws from. The two practices (Ask First and the
-   red face test) are the Foundry's own.
-
-   This is the draft for the team to review at the Friday meeting; expect the
-   language to be edited there.
+   Since 2026-12-18 the principles mirror Part 1 of the AI Foundry Constitution in the course
+   book (four commitments, fourteen principles). The older nine-item list, synthesized from
+   Amazon, Bridgewater, McKinsey and Preach My Gospel with per-row credits, is in git history.
    ──────────────────────────────────────────────────────────── */
-
-export type Principle = { title: string; blurb: string; credit: string }
 
 export const CULTURE_EYEBROW = "Our culture"
 
@@ -890,70 +874,54 @@ export const PURPOSE =
 export const CULTURE_LEAD =
   "AI Foundry shares the mission, vision, and values of the BYU Marriott School of Business."
 
-export const CULTURE_DOUBLE_CLICK_HEADING = "How we operate"
+export const CULTURE_DOUBLE_CLICK_HEADING = "Our principles"
 
+/** From the AI Foundry Constitution in the course book (students/00-constitution.qmd), Part 1:
+ *  four commitments, fourteen principles, each the golden mean between too little and too much
+ *  (Scott Murff, 2026-12-18; replaces the older nine-item list). Keep in step with the book. */
 export const CULTURE_DOUBLE_CLICK_LEAD =
-  "In the spirit of Brigham Young's admonition to gather up all the good and true principles wherever they are found, these operating principles are gathered from four organizations we study and admire: Amazon's Leadership Principles, Bridgewater's original philosophy, McKinsey's values, and the Christlike attributes taught in Preach My Gospel. Credit is noted where it is owed."
+  "The AI Foundry Constitution adds four commitments. Each principle sits between doing too little and doing too much, the golden mean Aristotle described."
 
-export const CULTURE_PRINCIPLES: Principle[] = [
+export type Commitment = { title: string; principles: { name: string; mean: string }[] }
+
+export const CULTURE_COMMITMENTS: Commitment[] = [
   {
-    title: "Client results first",
-    blurb:
-      "We put the client's interest ahead of our own and measure ourselves by whether their performance actually improves.",
-    credit: "After McKinsey",
+    title: "Seek truth, and use it well",
+    principles: [
+      { name: "Act with integrity", mean: "States it plainly, including the part that costs something." },
+      { name: "Be discerning", mean: "Tells the person who needs it, in the way they can receive it." },
+      { name: "Be courageous", mean: "Challenges, then commits." },
+    ],
   },
   {
-    title: "Radical truthfulness",
-    blurb:
-      "We say what is true, especially when it is uncomfortable, and we carry an obligation to dissent when we disagree.",
-    credit: "After Bridgewater and McKinsey",
+    title: "Think hard and stay teachable",
+    principles: [
+      { name: "Be curious", mean: "Asks the question behind the question." },
+      { name: "Be rigorous", mean: "Reasons from first principles." },
+      { name: "Choose humility", mean: "Asks what they missed, then changes." },
+      { name: "Seek personal improvement", mean: "Asks for the critique, then acts on it." },
+    ],
   },
   {
-    title: "Ownership",
-    blurb:
-      "We act on behalf of the whole program, never say \u201Cthat is not my job,\u201D and keep a bias for action.",
-    credit: "After Amazon",
+    title: "Do great work",
+    principles: [
+      { name: "Act in faith", mean: "Moves on incomplete information." },
+      { name: "Strive for excellence", mean: "Raises the bar, then clears it." },
+      { name: "Demonstrate high agency", mean: "Sees the gap and closes it." },
+      { name: "Show patience", mean: "Presses where it can move, waits where it cannot." },
+    ],
   },
   {
-    title: "The highest standards",
-    blurb:
-      "We set high standards and keep raising them. Work counts when it ships and works.",
-    credit: "After Amazon and McKinsey",
-  },
-  {
-    title: "Learn relentlessly",
-    blurb:
-      "We stay curious, dive deep, and learn from our mistakes.",
-    credit: "After Amazon and Bridgewater",
-  },
-  {
-    title: "Meaningful work, meaningful relationships",
-    blurb:
-      "We pursue excellence together and care about the people we do it with.",
-    credit: "After Bridgewater",
-  },
-  {
-    title: "Christlike character",
-    blurb:
-      "Faith, hope, charity, virtue, knowledge, patience, humility, and diligence govern how we treat every client, teammate, and competitor.",
-    credit: "After Preach My Gospel",
+    title: "Make each other better",
+    principles: [
+      { name: "Respect others", mean: "Listens before answering." },
+      { name: "Forgive quickly", mean: "Says it once, then lets it go." },
+      { name: "Develop others", mean: "Hands it over and explains the why." },
+    ],
   },
 ]
 
-export const CULTURE_PRACTICES: Principle[] = [
-  {
-    title: "Ask for feedback",
-    blurb:
-      "Everyone here is empowered to give feedback, and the stronger habit is asking for it. The norm at the Foundry is to ask first.",
-    credit: "Our own",
-  },
-  {
-    title: "The red face test",
-    blurb:
-      "When the right course is ambiguous, ask: could I explain this decision to a leader I respect without going red in the face? If not, do not do it.",
-    credit: "Our own",
-  },
-]
+export const CONSTITUTION_LINK: NavLink = { label: "Read the full Constitution", href: "https://byu-strategy.github.io/ai-foundry/students/00-constitution.html" }
 
 /* ────────────────────────────────────────────────────────────
    Forms
