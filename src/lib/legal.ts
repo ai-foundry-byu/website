@@ -107,7 +107,7 @@ export const PRIVACY = {
   collects: [
     {
       form: "Get in touch",
-      path: "/quote",
+      path: "/contact",
       fields:
         "First and last name, email address, phone number, company, an optional website, a description of what you want built, and an optional timeline.",
       where: "Stored in our project database. Read by program staff who review incoming work.",
@@ -196,7 +196,7 @@ export const CONTACT = {
       title: "The program, or working with us",
       body: "Use the proposal form. It reaches the people who run the program.",
       action: "Get in touch",
-      href: "/quote",
+      href: "/contact",
     },
   ],
 }

@@ -185,7 +185,7 @@ function Ways() {
                   ))}
                 </ul>
                 <span className="lane-card__more">
-                  {o.href === "/quote" ? "Get in touch" : o.name} <Icon name="arrow--right" size={16} />
+                  {o.href === "/contact" ? "Get in touch" : o.name} <Icon name="arrow--right" size={16} />
                 </span>
               </Link>
             ))}

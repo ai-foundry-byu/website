@@ -65,6 +65,8 @@ const nextConfig: NextConfig = {
       // Site redesign 2026-12-17: /clients/internships replaces /host (the old company page for
       // hosting interns). /students/bring-your-own has its own page since 2026-12-18.
       { source: "/host", destination: "/clients/internships", permanent: true },
+      // The Get in touch form moved from /quote to /contact (2026-12-18). /api/quote is unchanged.
+      { source: "/quote", destination: "/contact", permanent: true },
       // Jobs board retired 2026-10-20 (see the note above). Temporary on purpose.
       { source: "/jobs", destination: "/", permanent: false },
       { source: "/jobs/:path*", destination: "/", permanent: false },

@@ -660,7 +660,7 @@ export const QUOTE_LEAD =
  * both the landing CTA band and the /quote intro. Derived, not retyped, so
  * an edit to QUOTE_LEAD flows through.
  */
-/** No trailing period: it renders as the /quote h1 (redesign 2026-12-17). */
+/** No trailing period: it renders as the /contact h1 (redesign 2026-12-17). */
 export const QUOTE_HEADLINE = QUOTE_LEAD.slice(0, QUOTE_LEAD.indexOf(". "))
 
 export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
@@ -669,7 +669,7 @@ export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
 export const QUOTE_CONFIRM = {
   eyebrow: "Request received",
   title: "We will follow up within a few days.",
-  detail: "A conversation first, then a written scope of work with cost and schedule.",
+  detail: "A conversation first, then a written scope of work with deliverables and schedule.",
 }
 
 /**
@@ -730,7 +730,7 @@ export const QUOTE_FIELDS: QuoteField[] = [
 export const QUOTE_STEPS: { n: number; title: string; detail: string }[] = [
   { n: 1, title: "You send the short form", detail: "Who you are and what you want built." },
   { n: 2, title: "We follow up", detail: "A conversation about what you want built." },
-  { n: 3, title: "You get a written scope", detail: "Deliverables, cost, and schedule, in writing." },
+  { n: 3, title: "You get a written scope", detail: "Deliverables and schedule, in writing." },
 ]
 
 /**
@@ -1047,10 +1047,10 @@ export const NAV_ALL: NavLink[] = [
 
 /**
  * Every "Start a project" button and link became Get in touch (2026-12-17), and all of them go to
- * the contact form at /quote. The home page's offerings anchor (/#quote) is no longer a
+ * the contact form at /contact (it was /quote until 2026-12-18; /quote redirects). The home page's offerings anchor (/#quote) is no longer a
  * destination: the bar's button goes straight to the form.
  */
-export const NAV_CTA: NavLink = { label: "Get in touch", href: "/quote" }
+export const NAV_CTA: NavLink = { label: "Get in touch", href: "/contact" }
 
 /**
  * The app at aifoundry.byu.edu/app (the Strategy repo, served here by the /app
@@ -1064,7 +1064,7 @@ export const APP_HOME = "/app"
 export const APP_PROFILE = "/app/profile"
 export const APP_SIGN_OUT = "/app/auth/signout"
 
-export const QUOTE_CTA: NavLink = { label: "Get in touch", href: "/quote" }
+export const QUOTE_CTA: NavLink = { label: "Get in touch", href: "/contact" }
 
 /* ────────────────────────────────────────────────────────────
    Roadmap
@@ -2352,7 +2352,7 @@ export const ENABLEMENT_TEAM: { label: string; seats: TeamSeat[] } = {
 export const ENABLEMENT_OFFER: ClientOffer = {
   name: "AI enablement",
   line: "Boot camps and workshops that train your team to build with AI.",
-  href: "/quote",
+  href: "/contact",
   team: ENABLEMENT_TEAM,
   rows: [
     { k: "Who attends", v: "Your team" },
