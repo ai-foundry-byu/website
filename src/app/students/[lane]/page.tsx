@@ -33,10 +33,9 @@ import {
  */
 /** Consulting and Products put an MBA and undergraduates on one team; Ventures and Internships are not teams. */
 const ROLES_TITLE: Record<string, string> = {
-  consulting: "Each team: one MBA and one undergraduate",
+  "client-work": "Your role follows from your program",
   products: "Each team: one MBA and two undergraduates",
   ventures: "Open to MBAs and undergraduates",
-  internships: "Open to MBAs and undergraduates",
 }
 
 export const dynamicParams = false
@@ -90,7 +89,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
   const [credits, hours] = t.load.split(" · ")
   const roles = t.mba && t.ug ? ([["mba", t.mba, p.mbaMore], ["ug", t.ug, p.ugMore]] as const) : null
   const spots = !t.mba || !t.ug ? null : t.mba.n && t.ug.n ? `${t.mba.n + t.ug.n}` : t.mba.spots.replace(" spots shared", ", shared")
-  const intern = t.slug === "internships"
+  const intern = t.slug === "partner-internship"
   const others = TRACKS.filter((o) => o.slug !== t.slug)
 
   return (
@@ -101,10 +100,10 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
           <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
             <Link href="/students" className="link-draw" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px", color: "var(--af-mist)", textDecoration: "none" }}>
               <Icon name="arrow--right" size={14} style={{ transform: "rotate(180deg)" }} />
-              All tracks
+              All options
             </Link>
             <Eyebrow tone="on-dark" style={{ display: "block", color: "var(--af-mist)", marginTop: "22px" }}>
-              Winter 2027 track
+              Winter 2027 option
             </Eyebrow>
             <h1
               className="af-head-dark"
@@ -198,7 +197,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
             <div>
               <List heading="What you give" items={p.give} />
               <p style={{ ...BODY, marginTop: "14px" }}>
-                Team room: {t.teamRoom} in RB 227.{" "}
+                Team room (RB 227): {t.teamRoom}.{" "}
                 <Link href="/students#team-room" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
                   The team room →
                 </Link>
@@ -214,16 +213,16 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
               <Reveal>
                 <SectionHeader eyebrow="Matching with a partner company" title="How it works" align="left" id="how-heading" />
                 <p style={{ ...BODY, marginTop: "14px", maxWidth: "70ch" }}>
-                  Undergraduates who ask to be matched choose the partner companies they are interested in. Only those companies see
-                  the student’s profile, and the offer comes from the company.
+                  After you apply, you choose the partner companies you are interested in. Only those companies see your profile,
+                  and the offer comes from the company.
                 </p>
               </Reveal>
               <Reveal>
                 <MatchTimeline steps={MATCH_STEPS_STUDENT} label="How matching works, for students" />
                 <p className="caption" style={{ color: "var(--text-meta)", margin: "14px 0 0" }}>
                   {MATCH_NOTE} Representing a company?{" "}
-                  <Link href="/clients/internships" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
-                    Foundry Internships for clients →
+                  <Link href="/contact" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
+                    Get in touch →
                   </Link>
                 </p>
               </Reveal>
@@ -238,7 +237,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
               <div>
                 <SectionHeader eyebrow="How to apply" title="One application" align="left" id="apply-heading" />
                 <p style={{ ...BODY, marginTop: "14px", maxWidth: "56ch" }}>
-                  Every track uses the same application. Choose {t.name} in it, and it asks for the items listed here. {APPLY_CLOSES}
+                  Every option uses the same application. Choose this option in it, and it asks for the items listed here. {APPLY_CLOSES}
                 </p>
                 <div style={{ marginTop: "24px" }}>
                   <Button variant="primary" href={APPLY_URL}>
@@ -246,15 +245,15 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
                   </Button>
                 </div>
               </div>
-              <List heading={`What the ${t.name} application asks for`} items={p.apply} />
+              <List heading="What the application asks for" items={p.apply} />
             </Reveal>
           </div>
         </section>
 
         <section style={{ padding: "28px 24px 40px", position: "relative" }}>
           <DrawRule bleed />
-          <nav aria-label="Other tracks" style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
-            <p className="lanes__term">Other tracks</p>
+          <nav aria-label="Other options" style={{ maxWidth: "var(--container)", margin: "0 auto" }}>
+            <p className="lanes__term">Other options</p>
             <div className="lane-other">
               {others.map((o) => (
                 <Link key={o.slug} href={laneHref(o.slug)} className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
