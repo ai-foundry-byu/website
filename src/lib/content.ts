@@ -44,7 +44,7 @@ export const SPONSORS: Sponsor[] = [
     width: 1983,
     height: 316,
     blurb:
-      "BYU Strategy is the Strategic Management Program at the BYU Marriott School of Business. Its faculty advise the Foundry, and the Foundry Lab is offered as STRAT 490R and MBA 693R.",
+      "BYU Strategy is the Strategic Management Program at the BYU Marriott School of Business. Its faculty advise the Foundry. Foundry students enroll in STRAT 477R, STRAT 490R or MBA 693R, depending on their track.",
   },
 ]
 
@@ -765,7 +765,6 @@ export const STAY_INTERESTS: { key: string; label: string; detail?: string; stro
   {
     key: "interns",
     label: "I'd consider hiring AI Foundry builder-consultants for an internship",
-    detail: "Through STRAT 477R, for credit.",
     strong: true,
   },
   { key: "project", label: "I'd consider hiring AI Foundry builder-consultants for a specific project", strong: true },
@@ -1659,8 +1658,10 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     term: "Winter 2027",
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
-      { label: "Consulting and internships", value: "STRAT 477R, 3 credits, and MBA 693R, 3 credits" },
-      { label: "Other tracks", value: "STRAT 477R, 3 credits" },
+      { label: "Foundry Consulting", value: "STRAT 490R and MBA 693R, 6 credits" },
+      { label: "Foundry Internships", value: "STRAT 477R and MBA 693R, 6 credits" },
+      { label: "Bring your own internship", value: "STRAT 477R, 3 credits" },
+      { label: "Foundry Ventures", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
       { label: "Leadership roles (MBAs)", value: "STRAT 490R-003 Strategy Leadership Lab, 1.5 credits; MBA section being added" },
       { label: "Lecture series (optional)", value: "MSB 342" },
     ],
@@ -1737,7 +1738,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
   {
     slug: "internships",
     name: "Foundry Internships",
-    load: "3 or 6 credits · 10 or 20 hours a week",
+    load: "6 credits · 20 hours a week",
     blurb: "Product work at a company, with a faculty mentor.",
     team: ["any"],
     partner: { label: "A host company", icon: "company", verb: "works at" },
@@ -1792,7 +1793,7 @@ export type LanePage = {
 export const LANE_PAGES: Record<LaneSlug, LanePage> = {
   consulting: {
     line: "Serve an outside client on a team of two.",
-    courses: "STRAT 490R-005 and MBA 693R-023. MBAs and undergraduates take both sections.",
+    courses: "STRAT 490R and MBA 693R (6 credits). MBAs and undergraduates take both.",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who want client work. A team of two " +
       "works on one outside client engagement and nothing else. An Engagement Advisor, a faculty " +
@@ -1809,7 +1810,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     ugMore: "Builds and consults on the client engagement with the Senior Product Manager.",
     give: [
       "20 hours a week.",
-      "6 credits in STRAT 490R-005 and MBA 693R-023.",
+      "6 credits in STRAT 490R and MBA 693R.",
       CLASS_LINE + ".",
       "A written update every week.",
       "A weekly deep dive with your Engagement Advisor, in the last 35 minutes of class.",
@@ -1876,7 +1877,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
   },
   ventures: {
     line: "Build your own company alongside other student founders.",
-    courses: "STRAT 477R.",
+    courses: "STRAT 477R (graduate students: MBA 693R).",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who are already building a company, " +
       "with a product or customers to show. Founders work alongside each other with a faculty " +
@@ -1891,7 +1892,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     ugMore: "An undergraduate junior or senior already building a company of their own.",
     give: [
       "About 10 hours a week on your company.",
-      "3 credits in STRAT 477R.",
+      "3 credits in STRAT 477R (graduate students: MBA 693R).",
       CLASS_LINE + ".",
       "A written update every week.",
       "A sprint review every two weeks with your faculty mentor: what you shipped and what customers told you.",
@@ -1915,10 +1916,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
   },
   internships: {
     line: "Product work at a company, with a faculty mentor.",
-    courses:
-      "STRAT 477R, 3 credits for 10 hours a week. For 20 hours a week and 6 credits, also enroll in " +
-      "the Foundry section: STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs. Internships " +
-      "are 6 credits starting Fall 2027.",
+    courses: "STRAT 477R and MBA 693R (6 credits).",
     who:
       "Second-year MBAs who have found an internship, and undergraduate juniors and seniors who " +
       "want one. Undergraduates are matched with one of the Foundry's partner companies or bring " +
@@ -1931,8 +1929,8 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     mbaMore: "Brings an internship they have already found.",
     ugMore: "Matched with a Foundry partner company, or brings an internship of their own.",
     give: [
-      "10 or 20 hours a week at your internship, matching what your company asks for.",
-      "3 or 6 credits: STRAT 477R is 3 credits for 10 hours a week; 20 hours a week adds the Foundry section for 6.",
+      "20 hours a week at your internship.",
+      "6 credits in STRAT 477R and MBA 693R.",
       CLASS_LINE + ".",
       "A written update every week.",
       "A faculty check-in every two weeks: what you shipped and what you learned.",
