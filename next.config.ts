@@ -65,6 +65,9 @@ const nextConfig: NextConfig = {
       // Site redesign 2026-12-17: /clients/internships replaces /host (the old company page for
       // hosting interns). /students/bring-your-own has its own page since 2026-12-18.
       { source: "/host", destination: "/clients/internships", permanent: true },
+      // The five student tracks became 6 credits (client work) and four 3-credit options (2026-12-18).
+      { source: "/students/consulting", destination: "/students/client-work", permanent: true },
+      { source: "/students/internships", destination: "/students/client-work", permanent: true },
       // The Get in touch form moved from /quote to /contact (2026-12-18). It posts to /app/api/contact;
       // the website's own /api/quote was removed the same day.
       { source: "/quote", destination: "/contact", permanent: true },

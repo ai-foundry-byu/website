@@ -44,7 +44,7 @@ export const SPONSORS: Sponsor[] = [
     width: 1983,
     height: 316,
     blurb:
-      "BYU Strategy is the Strategic Management Program at the BYU Marriott School of Business. Its faculty advise the Foundry. Foundry students enroll in STRAT 477R, STRAT 490R or MBA 693R, depending on their track.",
+      "BYU Strategy is the Strategic Management Program at the BYU Marriott School of Business. Its faculty advise the Foundry. Foundry students enroll in STRAT 477R, STRAT 490R or MBA 693R, depending on their option.",
   },
 ]
 
@@ -744,11 +744,11 @@ export const CONTACT_REASONS: ContactReason[] = [
   {
     key: "student",
     label: "I am a student",
-    sub: "Questions about tracks or applying",
+    sub: "Questions about the options or applying",
     icon: "education",
     message: "required",
     hint: "Your question.",
-    note: { text: "Every student fills out one application and selects a track.", link: { label: "For students", href: "/students" } },
+    note: { text: "Every student fills out one application and chooses an option.", link: { label: "For students", href: "/students" } },
   },
 ]
 
@@ -817,7 +817,7 @@ export type Member = {
 }
 
 export const TEAM: Member[] = [
-  { name: "JD Davenport", role: "Managing Director", bio: "JD is the Managing Director of AI Foundry and a BYU MBA candidate. Before the MBA he was an AI product consultant at Deloitte, then went from Technical PM to Principal at National Grid in about two years, building a cloud portfolio from zero to 500-plus services and an AI-driven pricing engine. He started AI Foundry to give MBAs real reps building and shipping with AI agents.", linkedin: "https://www.linkedin.com/in/jd-davenport/", photo: "/team/jd-davenport.jpg" },
+  { name: "JD Davenport", role: "Student Managing Director", bio: "JD is the Student Managing Director of AI Foundry and a BYU MBA candidate. Before the MBA he was an AI product consultant at Deloitte, then went from Technical PM to Principal at National Grid in about two years, building a cloud portfolio from zero to 500-plus services and an AI-driven pricing engine. He started AI Foundry to give MBAs real reps building and shipping with AI agents.", linkedin: "https://www.linkedin.com/in/jd-davenport/", photo: "/team/jd-davenport.jpg" },
   { name: "Sophia Strong", role: "Undergraduate", bio: "Sophia is a BYU Strategic Management student and a product management intern at BambooHR, with prior product work at Entrata, Leland, and Bankaroo.", linkedin: "https://www.linkedin.com/in/sophia-strong/", photo: "/team/sophia-strong.jpg" },
   { name: "Rachel Moulton", role: "Chief of Staff", bio: "Rachel is involved in healthcare analytics and product management with a background in public health. She's focused on improving healthcare delivery through data and strategy and hopes to drive meaningful change in healthcare outcomes and experiences.", linkedin: "https://www.linkedin.com/in/rachel-moulton", photo: "/team/rachel-moulton.jpg" },
   { name: "Nathan McCauley", role: "Undergraduate", bio: "Nathan is a BYU Strategy and Computer Science student and an associate product manager intern at Google, focused on helping students break into product management.", linkedin: "https://www.linkedin.com/in/nate-mccauley/", photo: "/team/nate-mccauley.jpg" },
@@ -985,18 +985,17 @@ export const NAV_CLIENTS: NavGroup = {
   ],
 }
 
-/** The unpaid-internship track has no page and no menu item. Bring your own internship has its own
- *  track page, /students/bring-your-own (2026-12-18). */
+/** The five options under the two credit loads (2026-12-18, the student guide and the application). */
 export const NAV_STUDENTS: NavGroup = {
   label: "For students",
-  overview: { label: "Overview", sub: "Every track, one application", href: "/students" },
+  overview: { label: "Overview", sub: "6 credits or 3 credits, one application", href: "/students" },
   items: [
-    { label: "Foundry Consulting", sub: "Client projects on a faculty-led team", href: "/students/consulting", icon: "group" },
-    { label: "Foundry Internships", sub: "Work inside a client organization", href: "/students/internships", icon: "enterprise" },
-    { label: "Bring your own internship", sub: "Credit for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
-    { label: "Foundry Ventures", sub: "Build your own company", href: "/students/ventures", icon: "rocket" },
-    { label: "Foundry Products", sub: "Build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
-    { label: "Apply", sub: "One application, select a track", href: "/students#apply", icon: "document--add" },
+    { label: "6 credits: client work", sub: "A consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
+    { label: "Foundry product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
+    { label: "Your company", sub: "3 credits: build your own company", href: "/students/ventures", icon: "rocket" },
+    { label: "Bring your own internship", sub: "3 credits for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
+    { label: "Partner internship", sub: "3 credits, usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
+    { label: "Apply", sub: "One application", href: "/students#apply", icon: "document--add" },
   ],
 }
 
@@ -1485,7 +1484,7 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
     blurb:
       "Students spend class time on client projects, working with their team and the faculty " +
       "advisor. Here they learn the Consultant skills and use the Builder skills for a client.",
-    points: ["STRAT 477R, STRAT 490R or MBA 693R, by track", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
+    points: ["STRAT 477R, STRAT 490R or MBA 693R, by option", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
   },
   {
     title: "3. Client engagements",
@@ -1545,10 +1544,10 @@ export const SELF_ASSESSMENT_URL =
 
 export const STUDENTS_EYEBROW = "For students"
 
-export const STUDENTS_HEADING = "Student tracks"
+export const STUDENTS_HEADING = "6 credits or 3 credits"
 
 export const STUDENTS_LEAD =
-  "Every student fills out one application and selects a track. " +
+  "Every student fills out one application and chooses 6 credits or 3 credits. " +
   "Applications for Winter 2027 close December 31."
 
 export const JOIN_EYEBROW = "How to get in"
@@ -1559,10 +1558,11 @@ export const JOIN_HEADING = "How to apply"
  *  students who took the foundation course skip the case and the exam, and still give a reference. */
 export const WAYS_IN: { title: string; blurb: string }[] = [
   {
-    title: "Take the foundation course",
+    title: "Take a course with Professor Murff",
     blurb:
-      "Product Management with AI. Students who took it skip the take-home build case and the " +
-      "entrance exam when they apply, and still give one reference.",
+      "Students who took MSB 341 in Fall 2026, or STRAT 490R in Fall 2025 or Winter 2026, skip the " +
+      "take-home build case and the entrance exam, and still give one reference. Fall 2026 Foundry " +
+      "members also skip the reference.",
   },
   {
     title: "Test in",
@@ -1583,8 +1583,8 @@ export const LEADERSHIP_EYEBROW = "For second-year MBAs"
 export const LEADERSHIP_HEADING = "Leadership roles"
 
 export const LEADERSHIP_LEAD =
-  "Second-year MBAs in any track can also apply to lead the Foundry itself. A leadership role " +
-  "is in addition to your track, takes up to 5 hours a week, and reports to Professor Murff."
+  "Second-year MBAs on any option can also apply to lead the Foundry itself. A leadership role " +
+  "is in addition to your option, takes up to 5 hours a week, and reports to Professor Murff."
 
 export const LEADERSHIP_LAB = {
   title: "Strategy Leadership Lab",
@@ -1599,7 +1599,7 @@ export const LEADERSHIP_LEAD_ROLE = {
 
 export const LEADERSHIP_ROLES: { role: string; detail: string }[] = [
   { role: "Partnerships", detail: "Finds organizations that could become clients or internship hosts." },
-  { role: "Operations and Finance", detail: "The budget, grants and day-to-day operations." },
+  { role: "Operations and Finance", detail: "The budget and day-to-day operations." },
   { role: "Delivery Quality", detail: "Checks in with each client and runs the client feedback survey." },
   { role: "Member Experience", detail: "Member interviews and surveys, peer feedback, culture and gear." },
   { role: "Alumni Relations", detail: "Alumni, the advisory board, donors, grants and sponsors." },
@@ -1614,7 +1614,7 @@ export const APPLICATION_STEP = {
   points: ["Profiles: GitHub, LinkedIn, resume", "Take-home case, entrance exam and one reference"],
 }
 
-export const TRACK_STEP = { title: "Your track", points: ["Consulting", "Internships", "Bring your own", "Ventures", "Products"] }
+export const TRACK_STEP = { title: "Your option", points: ["6 credits: client work", "3 credits: a Foundry product, your company, or an internship"] }
 
 /** One class period, Tuesday and Thursday, 9:30 to 10:45 AM, the same plan both days (Scott,
  *  2026-12-03; the application's wording). Minutes add to 75. */
@@ -1642,10 +1642,11 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     term: "Winter 2027",
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
-      { label: "Foundry Consulting", value: "STRAT 490R and MBA 693R, 6 credits" },
-      { label: "Foundry Internships", value: "STRAT 477R and MBA 693R, 6 credits" },
+      { label: "6 credits: client work", value: "Graduate students: MBA 693R. Undergraduates: STRAT 490R or STRAT 477R, confirmed before registration" },
+      { label: "Foundry product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
+      { label: "Your company", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
       { label: "Bring your own internship", value: "STRAT 477R, 3 credits" },
-      { label: "Foundry Ventures", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
+      { label: "Partner internship", value: "STRAT 477R, 3 credits" },
       { label: "Leadership roles (MBAs)", value: "STRAT 490R-003 Strategy Leadership Lab, 1.5 credits; MBA section being added" },
       { label: "Lecture series (optional)", value: "MSB 342" },
     ],
@@ -1655,8 +1656,8 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     note: "STRAT numbers pending university approval.",
     rows: [
       { label: "Foundation course", value: "STRAT 435 Product Management with AI (MBAs: MBA 693R)" },
-      { label: "Every Foundry track", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R, also 3 to 6 credits)" },
-      { label: "Foundry Internships", value: "6 credits, required" },
+      { label: "Every Foundry option", value: "STRAT 477R AI Product Practicum, 3 to 6 credits (MBAs: MBA 693R, also 3 to 6 credits)" },
+      { label: "6 credits: client work", value: "6 credits, required" },
       { label: "Lecture series (optional)", value: "STRAT 437 Product and AI Lecture Series" },
     ],
   },
@@ -1666,17 +1667,17 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
  * Winter 2027 tracks and lanes, as the application at /app/apply states them (Strategy repo,
  * src/lib/practice/application.ts: TRACK_GROUPS and PARTICIPATION, checked 2026-12-09). Each
  * track has an MBA lane and an undergraduate lane; the role titles are the application's.
- * Change them there first, then here. No grant amounts: the application states them.
+ * Change them there first, then here. No wage amounts: only the application states them.
  */
 export const APPLY_URL = "/app/apply"
 
 export const TRACKS_EYEBROW = "Winter 2027"
 
-export const TRACKS_HEADING = "Tracks"
+export const TRACKS_HEADING = "Options"
 
 export const TRACKS_LEAD =
-  "Open to second-year MBAs and undergraduate juniors and seniors. Every track meets in class " +
-  "and works in two-week sprints."
+  "Open to second-year MBAs and undergraduate juniors and seniors. Every option meets in class on " +
+  "Tuesdays and Thursdays and uses the team room."
 
 export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and seniors" } as const
 
@@ -1693,27 +1694,27 @@ export type Seat = "mba" | "ug" | "any"
  */
 export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: { label: string; seats: TeamSeat[] }; teamRoom: string; mba?: Lane; ug?: Lane }[] = [
   {
-    slug: "consulting",
-    name: "Foundry Consulting",
+    slug: "client-work",
+    name: "6 credits: client work",
     load: "6 credits · 20 hours a week",
-    blurb: "A team of two on one outside client engagement, with a faculty advisor.",
+    blurb: "Faculty place you on a Foundry consulting team or in a Foundry Internship with a client.",
     team: {
-      label: "Foundry team: a faculty advisor, one MBA and one undergraduate.",
+      label: "On a consulting team: a faculty advisor, one MBA and one undergraduate.",
       seats: [
         { kind: "fac", label: "Faculty advisor" },
         { kind: "mba", label: "MBA" },
         { kind: "ug", label: "Undergraduate" },
       ],
     },
-    teamRoom: "at least 6 hours a week",
-    mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
-    ug: { role: "Forward Deployed Engineer", spots: "6 spots", n: 6, detail: "Build and consult on the client engagement." },
+    teamRoom: "at least 6 hours a week; excused if you are placed in person at a client",
+    mba: { role: "Senior Product Manager", spots: "12 spots in all", detail: "Build and consult on the client\u2019s work, and apprentice undergraduates." },
+    ug: { role: "Product Manager or Forward Deployed Engineer", spots: "12 spots in all", detail: "Build and consult on the client\u2019s work." },
   },
   {
     slug: "products",
-    name: "Foundry Products",
+    name: "Foundry product",
     load: "3 credits · 10 hours a week",
-    blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
+    blurb: "A team of three building one of the Foundry's own products.",
     team: {
       label: "Foundry team: a faculty advisor and a team of three MBAs or undergraduates.",
       seats: [
@@ -1723,20 +1724,20 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
       ],
     },
     teamRoom: "at least 3 hours a week",
-    mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", n: 3, detail: "Lead the product team." },
+    mba: { role: "Senior Product Manager", spots: "3 spots", n: 3, detail: "Lead a team of three." },
     ug: { role: "Product Manager", spots: "6 spots", n: 6, detail: "Build the product with your team." },
   },
   {
     slug: "ventures",
-    name: "Foundry Ventures",
+    name: "Your company",
     load: "3 credits · 10 hours a week",
-    blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
+    blurb: "Work on a company you are already building. The Foundry takes no ownership in it.",
     team: {
-      label: "Foundry team: one or more founders, with a faculty mentor.",
+      label: "One or more founders, with a faculty advisor.",
       seats: [
         { kind: "any", label: "Founder" },
         { kind: "more", label: "One or more" },
-        { kind: "fac", label: "Faculty mentor" },
+        { kind: "fac", label: "Faculty advisor" },
       ],
     },
     teamRoom: "at least 3 hours a week",
@@ -1744,41 +1745,31 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
   },
   {
-    slug: "internships",
-    name: "Foundry Internships",
-    load: "6 credits · 20 hours a week",
-    blurb: "Product work at a company, with a faculty advisor.",
-    team: {
-      label: "Foundry team: one or more student interns.",
-      seats: [
-        { kind: "any", label: "Student intern" },
-        { kind: "more", label: "One or more" },
-      ],
-    },
-    teamRoom: "at least 3 hours a week if your internship is remote or hybrid",
-    mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
-    ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "Matched with a Foundry partner company, or bring an internship of your own." },
-  },
-  {
     slug: "bring-your-own",
     name: "Bring your own internship",
     load: "3 credits · 10 hours a week",
     blurb: "Credit for an internship you already have.",
     team: {
-      label: "Foundry team: one MBA or undergraduate.",
+      label: "One MBA or undergraduate, with their supervisor and a faculty advisor.",
       seats: [{ kind: "any", label: "MBA or undergraduate" }],
     },
-    teamRoom: "at least 3 hours a week",
+    teamRoom: "at least 3 hours a week; excused if your internship is in person",
+  },
+  {
+    slug: "partner-internship",
+    name: "Partner internship",
+    load: "3 credits · 10 hours a week",
+    blurb: "An internship with a Foundry partner company that chooses to hire you. Usually unpaid.",
+    team: {
+      label: "One or more student interns at the company.",
+      seats: [
+        { kind: "any", label: "Student intern" },
+        { kind: "more", label: "One or more" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week; excused if you are placed in person",
   },
 ]
-
-export const TRACKS_NOTE =
-  "Every applicant completes the take-home build case, takes the entrance exam and gives one " +
-  "reference. Ventures applicants describe their company in place of the case. Students who took " +
-  "a prerequisite course with Professor Murff skip the case and the exam, and still give a " +
-  "reference. Internships applicants also list their relevant coursework; those bringing their own " +
-  "internship offer fill in a shorter application, confirmed with their supervisor. First-year MBAs take " +
-  "the foundation course and apply in their second year."
 
 /**
  * The team room (/students#team-room, 2026-12-18, from the approved mockup students-team-room).
@@ -1788,21 +1779,21 @@ export const TRACKS_NOTE =
  */
 export const TEAM_ROOM = {
   id: "team-room",
-  eyebrow: "Every track",
+  eyebrow: "Every option",
   heading: "The team room",
   lead:
-    "Foundry students on every track spend time together in the team room. Time together in person " +
+    "Foundry students on every option spend time together in the team room. Time together in person " +
     "speeds up the work and makes it better.",
   minimums: [
-    { k: "Foundry Consulting", v: "At least 6 hours a week", strong: true },
-    { k: "Products, Ventures, Bring your own", v: "At least 3 hours a week", strong: true },
-    { k: "Internships", v: "At least 3 hours a week if remote or hybrid; none if in person", strong: true },
+    { k: "6 credits", v: "At least 6 hours a week", strong: true },
+    { k: "3 credits", v: "At least 3 hours a week", strong: true },
+    { k: "Interns working in person", v: "Excused, on either option", strong: true },
     { k: "Everyone", v: "Choose your hours in the application. You can change them later.", strong: false },
   ],
   points: [
     {
-      title: "Every track works here.",
-      body: "Consulting, Internships, Bring your own, Ventures and Products students share one room, with the Strategy Leadership Lab.",
+      title: "Every option works here.",
+      body: "Students on 6 credits and on 3 credits share one room, with the Strategy Leadership Lab.",
     },
     {
       title: "Sit as a team.",
@@ -1824,26 +1815,26 @@ export const TEAM_ROOM = {
     "Overflow rooms RB 202, 204 and 206 for calls.",
   hoursLabel: "Open hours, Winter 2027",
   hours: [
-    { days: "Monday and Wednesday", times: "8:50 AM to 12:00 PM, and 1:20 to 10:00 PM" },
-    { days: "Tuesday", times: "After class until 12:00 PM, and 12:50 to 10:00 PM" },
-    { days: "Thursday", times: "After class until 12:00 PM, and 1:50 to 10:00 PM" },
-    { days: "Friday", times: "8:00 AM to 10:00 PM" },
+    { days: "Monday and Wednesday", times: "7:00 to 8:00 AM, 8:50 AM to 12:00 PM, and 1:20 PM to midnight" },
+    { days: "Tuesday", times: "7:00 AM until class, after class until 12:00 PM, and 12:50 PM to midnight" },
+    { days: "Thursday", times: "7:00 AM until class, after class until 12:00 PM, and 1:50 PM to midnight" },
+    { days: "Friday", times: "7:00 AM to midnight" },
   ],
   classNote: "Class meets Tuesday and Thursday, 9:30 to 10:45 AM.",
 }
 
 /* ────────────────────────────────────────────────────────────
-   Track pages: /students/consulting, /products, /ventures, /internships
+   Option pages: /students/client-work, /products, /ventures, /bring-your-own, /partner-internship
 
-   One page per track, one template (src/app/students/[lane]). Every fact is the application's
-   (Strategy repo, src/lib/practice/application.ts and application-copy.ts, checked 2026-12-11):
-   change it there first, then here. Grant amounts stay out, as on /students: the application
-   states them. Craig Clawson is named only where the site already named him (Internships).
+   One page per option, one template (src/app/students/[lane]). Facts follow the student guide and
+   the application matrix (2026-12-18): change those first, then here. No wages or pay amounts on
+   the site: the application states them. /students/consulting and /students/internships redirect
+   to /students/client-work (next.config.ts).
    ──────────────────────────────────────────────────────────── */
 
-export type LaneSlug = "consulting" | "products" | "ventures" | "internships" | "bring-your-own"
+export type LaneSlug = "client-work" | "products" | "ventures" | "bring-your-own" | "partner-internship"
 
-export const LANE_SLUGS: LaneSlug[] = ["consulting", "products", "ventures", "internships", "bring-your-own"]
+export const LANE_SLUGS: LaneSlug[] = ["client-work", "products", "ventures", "bring-your-own", "partner-internship"]
 
 export const laneHref = (slug: LaneSlug) => `/students/${slug}`
 
@@ -1868,43 +1859,40 @@ export type LanePage = {
 }
 
 export const LANE_PAGES: Record<LaneSlug, LanePage> = {
-  consulting: {
-    line: "Serve an outside client on a team of two.",
-    courses: "STRAT 490R and MBA 693R (6 credits). MBAs and undergraduates take both.",
+  "client-work": {
+    line: "Client work, on a Foundry consulting team or in a Foundry Internship with a client.",
+    courses: "6 credits. Graduate students: MBA 693R. Undergraduates: STRAT 490R or STRAT 477R, confirmed before registration.",
     who:
-      "Second-year MBAs and undergraduate juniors and seniors who want client work. A team of two " +
-      "works on one outside client engagement and nothing else. A faculty advisor owns the client relationship and works with the team every week. Prepares you for " +
-      "consulting and for product management.",
+      "Second-year MBAs and undergraduate juniors and seniors who want client work. Faculty place each " +
+      "student on a Foundry consulting team serving a client, or inside a client\u2019s team as an intern, " +
+      "and may move students between them as client needs change. Hours and credit are the same either way.",
     fit: [
       "You have built something another person uses.",
       "You keep work moving without being chased.",
       "You can tell a client what you recommend, and why.",
     ],
-    mbaMore:
-      "Builds and consults, and runs the engagement day to day: the client's main contact, sets " +
-      "priorities, deliverables and dates, and reviews work before the client sees it.",
-    ugMore: "Builds and consults on the client engagement with the Senior Product Manager.",
+    mbaMore: "Builds and consults on the client\u2019s work, and apprentices undergraduates.",
+    ugMore: "Builds and consults on the client\u2019s work.",
     give: [
-      "20 hours a week.",
-      "6 credits in STRAT 490R and MBA 693R.",
+      "20 hours a week on client work.",
+      "6 credits.",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A weekly deep dive with your faculty advisor, in the last 35 minutes of class.",
-      "At least one meeting a week with the client, and same-day replies to client messages.",
-      "A review every week with your faculty advisor: your plan, what you shipped, and a short demo.",
+      "A weekly check-in with your faculty advisor, and with the client\u2019s project leader when you are placed in a Foundry Internship.",
     ],
     get: [
-      "An apprenticeship with your faculty advisor and your client.",
-      "Product build and consulting experience on a real engagement.",
-      "A letter grade.",
+      "Pay: paid as a BYU student employee for your 20 hours a week.",
+      "A Claude Team plan seat, paid for by the Foundry.",
+      "Mentorship from Foundry faculty, and from the client\u2019s project leader when you are placed in a Foundry Internship.",
+      "Consulting and product building experience on client work.",
+      "A letter grade, based on what you ship and on faculty, client and peer feedback.",
       "AI Foundry gear.",
     ],
     apply: [
       "Profiles: GitHub, LinkedIn and resume",
-      "The take-home build case",
-      "The entrance exam",
+      "Career goals and a short introduction video",
+      "The take-home build case and the entrance exam, unless faculty already know your work",
       "One reference",
-      "A short introduction video",
     ],
   },
   products: {
@@ -1915,45 +1903,42 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "semester is full with courses, a job or recruiting. Each product has a team of three: a " +
       "Senior Product Manager and two Product Managers. The products are ones the Foundry runs for " +
       "years: the Learning Harness, the client delivery harness, and the AI Foundry website and app. " +
-      "Professor Murff advises all three teams.",
+      "A faculty advisor works with each team.",
     fit: [
       "You have built something another person uses.",
       "You want to build with AI alongside a full semester.",
       "You keep work moving without being chased.",
     ],
-    mbaMore:
-      "Leads the product team: has the final say on sprint priorities, reviews work before it ships, " +
-      "and keeps Professor Murff informed between reviews.",
-    ugMore: "Plans each two-week sprint with the team, then builds, tests and releases the product.",
+    mbaMore: "Leads the team of three: has the final say on priorities and reviews work before it ships.",
+    ugMore: "Plans the work with the team, then builds, tests and releases the product.",
     give: [
       "About 10 hours a week.",
-      "3 credits in one section: STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs.",
+      "3 credits.",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A review every week with Professor Murff: your plan, what you shipped, and a short demo.",
-      "Short courses on Claude and other tools in your first sprint.",
+      "A review every week with your faculty advisor: your plan, what you shipped, and a short demo.",
     ],
     get: [
-      "Professor Murff as your product advisor.",
+      "A Claude Team plan seat, paid for by the Foundry.",
+      "Mentorship from a faculty advisor.",
       "A product you helped build that other people use.",
-      "A letter grade.",
+      "A letter grade, based on what you ship and on faculty and peer feedback.",
       "AI Foundry gear.",
     ],
     apply: [
       "Profiles: GitHub, LinkedIn and resume",
-      "The take-home build case",
-      "The entrance exam",
+      "Career goals and a short introduction video",
+      "The take-home build case and the entrance exam, unless faculty already know your work",
       "One reference",
-      "A short introduction video",
     ],
   },
   ventures: {
-    line: "Build your own company alongside other student founders.",
+    line: "Work on a company you are already building.",
     courses: "STRAT 477R (graduate students: MBA 693R).",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who are already building a company, " +
       "with a product or customers to show. Founders work alongside each other with a faculty " +
-      "advisor, and the Foundry opens its network, advisory board and AI tools to them. Your company " +
+      "advisor, and the Foundry opens its network and advisory board to them. Your company " +
       "stays yours: the Foundry takes no ownership in it.",
     fit: [
       "You are already building a company, with a product or customers to show.",
@@ -1967,68 +1952,32 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "3 credits in STRAT 477R (graduate students: MBA 693R).",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A sprint review every two weeks with your faculty advisor: what you shipped and what customers told you.",
-      "What you learn, shared with the other founders.",
+      "Reviews with your faculty advisor: what you shipped and what customers told you.",
     ],
     get: [
-      "A faculty advisor.",
+      "Mentorship from a faculty advisor.",
       "A cohort of student founders.",
-      "The Foundry's network, advisory board and AI tools.",
-      "A letter grade.",
+      "The Foundry's network and advisory board.",
+      "A letter grade, based on what you ship and on faculty and peer feedback.",
       "AI Foundry gear.",
     ],
     apply: [
       "Profiles: GitHub, LinkedIn and resume",
+      "Career goals and a short introduction video",
       "A description of your company, in place of the take-home build case",
-      "The entrance exam",
+      "The entrance exam, unless faculty already know your work",
       "One reference",
-      "A short introduction video",
-    ],
-  },
-  internships: {
-    line: "Product work at a company, with a faculty advisor.",
-    courses: "STRAT 477R and MBA 693R (6 credits).",
-    who:
-      "Second-year MBAs who have found an internship, and undergraduate juniors and seniors who " +
-      "want one. Undergraduates are matched with one of the Foundry's partner companies or bring " +
-      "their own. Every intern meets their company mentor every week and has a sprint review every two weeks.",
-    fit: [
-      "MBAs: you have an internship lined up.",
-      "Undergraduates: you want to be placed with a partner company, or you have an internship.",
-      "You want product or startup experience with a mentor.",
-    ],
-    mbaMore: "Brings an internship they have already found.",
-    ugMore: "Matched with a Foundry partner company, or brings an internship of their own.",
-    give: [
-      "20 hours a week at your internship.",
-      "6 credits in STRAT 477R and MBA 693R.",
-      CLASS_LINE + ".",
-      "A written update every week.",
-      "A check-in with your company mentor every week.",
-      "A sprint review every two weeks: what you shipped and what you learned.",
-    ],
-    get: [
-      "A faculty advisor.",
-      "For undergraduates, a match with a partner company.",
-      "Credit toward your degree for real work.",
-      "A letter grade.",
-      "AI Foundry gear.",
-    ],
-    apply: [
-      "To be matched: GitHub, LinkedIn and resume, your relevant coursework, the take-home build case, the entrance exam and one reference",
-      "To be matched, a short introduction video: optional and highly encouraged, because partner companies watch it",
-      "Bringing your own internship offer: a shorter application. Your LinkedIn, resume and the internship's details, which we confirm with your supervisor",
     ],
   },
   "bring-your-own": {
     line: "Credit for an internship you already have.",
     courses: "STRAT 477R.",
     who:
-      "Students who already have an internship, paid or unpaid, that they found on their own. You " +
-      "earn credit for it through STRAT 477R. Your employer\u2019s supervisor is your mentor, and you " +
-      "also do the Foundry\u2019s two-week sprints and class, like every Foundry student.",
+      "Second-year MBAs and undergraduate juniors and seniors who already have an internship they " +
+      "found on their own. You earn credit for it through STRAT 477R. Your supervisor mentors you, " +
+      "with a faculty advisor, and you attend class like every Foundry student.",
     fit: [
-      "You already have an internship, paid or unpaid.",
+      "You already have an internship.",
       "You found it on your own.",
       "You want credit for it.",
     ],
@@ -2036,17 +1985,50 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "10 hours a week at your internship.",
       "3 credits in STRAT 477R.",
       CLASS_LINE + ".",
-      "The Foundry\u2019s two-week sprints, like every Foundry student.",
     ],
     get: [
       "Credit toward your degree for your internship.",
-      "Mentorship from your employer\u2019s supervisor.",
-      "A letter grade.",
+      "Mentorship from your supervisor, with a faculty advisor.",
+      "A letter grade, based on what you ship and on faculty, employer and peer feedback.",
+      "AI Foundry gear.",
     ],
     apply: [
-      "One application: select Bring your own internship",
-      "Your LinkedIn and resume",
-      "The internship\u2019s details, which we confirm with your employer",
+      "A shorter application: your LinkedIn, resume and the internship\u2019s details",
+      "Your supervisor confirms the internship by email",
+    ],
+  },
+  "partner-internship": {
+    line: "An internship with a Foundry partner company that chooses to hire you. Usually unpaid.",
+    courses: "STRAT 477R.",
+    who:
+      "Second-year MBAs and undergraduate juniors and seniors who want an internship. After you apply, " +
+      "you choose the partner companies you are interested in, and only those companies see your " +
+      "profile. Each company makes its own hiring decision. Craig Clawson leads partner internships.",
+    fit: [
+      "You want product or startup experience inside a company.",
+      "You are ready to interview with partner companies.",
+      "You can commit 10 hours a week.",
+    ],
+    give: [
+      "10 hours a week for credit. Some companies would like 20; any hours beyond 10 are your choice.",
+      "3 credits in STRAT 477R.",
+      CLASS_LINE + ".",
+      "A written update every week.",
+      "A check-in with your company mentor every week.",
+    ],
+    get: [
+      "Pay: most partner internships are unpaid; a few pay. Each listing shows its pay.",
+      "Mentorship from the company\u2019s project leader, with a faculty advisor.",
+      "Credit toward your degree for real work.",
+      "A letter grade, based on what you ship and on faculty, company and peer feedback.",
+      "AI Foundry gear.",
+    ],
+    apply: [
+      "Profiles: GitHub, LinkedIn and resume",
+      "Your relevant coursework",
+      "Career goals, and a short introduction video (optional; partner companies watch it)",
+      "The take-home build case and the entrance exam, unless faculty already know your work",
+      "One reference",
     ],
   },
 }
@@ -2054,7 +2036,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
 export const APPLY_CLOSES = "Applications close December 31."
 
 /**
- * How Foundry Internships matching works (Strategy repo, docs/INTERN-MATCHING.md, 2026-12-11).
+ * How matching with a partner company works (Strategy repo, docs/INTERN-MATCHING.md, 2026-12-11).
  * Students choose first; a company sees only the students interested in it.
  */
 export const MATCH_STEPS_STUDENT: { title: string; body: string }[] = [
@@ -2067,66 +2049,6 @@ export const MATCH_STEPS_STUDENT: { title: string; body: string }[] = [
 ]
 
 export const MATCH_NOTE = "Each company makes its own hiring decisions. Applying does not guarantee an internship."
-
-/* ────────────────────────────────────────────────────────────
-   /host: companies that host Foundry interns
-
-   Facts from the Strategy repo: HOST_TERMS and the listing fields in src/lib/practice/internships.ts,
-   the flow in docs/INTERN-MATCHING.md (checked 2026-12-11). Company sign-up is in the app at
-   /app/host. HOST_TERMS names Craig Clawson in its last line; the public page says "Foundry faculty".
-   ──────────────────────────────────────────────────────────── */
-
-export const HOST_URL = "/app/host"
-
-export const HOST_EYEBROW = "For companies"
-
-export const HOST_HEADING = "Host an AI Foundry intern."
-
-export const HOST_LEAD =
-  "BYU Marriott undergraduate juniors and seniors do product work at partner companies for " +
-  "course credit in Foundry Internships. You list the internship, interview the students who " +
-  "are interested, and make your own hiring decision."
-
-export const HOST_INTERN: string[] = [
-  "Works as a Product Manager on a project or product you choose.",
-  "10 or 20 hours a week, for one semester.",
-  "Attends Foundry class on Tuesdays and Thursdays, 9:30 to 10:45 AM.",
-  "Meets their mentor every week, and has a sprint review every two weeks on what they shipped and what they learned.",
-]
-
-export const HOST_LISTING: string[] = [
-  "The mentor who will supervise the intern",
-  "Location: in person, hybrid or remote",
-  "Pay: paid or unpaid",
-  "10 or 20 hours a week",
-  "The project",
-  "Why it is a good opportunity",
-]
-
-export const HOST_LISTING_NOTE = "A company can list up to four internships a term."
-
-/** HOST_TERMS from the app, last line reworded to name the role rather than the person. */
-export const HOST_TERMS: string[] = [
-  "Provide your intern meaningful work on important projects or products.",
-  "Each mentor meets with their intern every week, and in the first week gives them access to the tools they need and a plan for their work.",
-  "Each mentor completes the mid-term and end-of-term evaluations.",
-  "Contact Foundry faculty promptly to discuss any concerns.",
-]
-
-export const MATCH_STEPS_COMPANY: { title: string; body: string }[] = [
-  { title: "Register", body: "Register your company in the app. Foundry faculty approve it." },
-  { title: "List", body: "List each internship and agree to the host terms." },
-  { title: "Review", body: "Review the profiles of students who are interested in your company." },
-  { title: "Introduction", body: "Say “I’d like to interview” and we email the student and your mentor an introduction." },
-  { title: "Interview", body: "The student replies within 24 hours with times. Your mentor sends the invite for a 30-minute call." },
-  { title: "Offer", body: "Make the offer directly, on the call or by email, then record it in the app." },
-  { title: "Accept", body: "The student accepts in the app, and their other interviews close." },
-]
-
-export const HOST_AFTER: string[] = [
-  "A first-week checklist in the app: tools, access and a plan for the work.",
-  "A mid-term and an end-of-term evaluation of the intern.",
-]
 
 export const STANDING_EYEBROW = "Where you stand"
 
@@ -2157,10 +2079,10 @@ export const HANDBOOK_LINKS: NavLink[] = [
 export const ALUMNI_LINE = "Graduated, or mentoring builders?"
 
 /* ────────────────────────────────────────────────────────────
-   /students track cards (redesign 2026-12-17, BUILD-NOTES §5 "Student tracks")
+   /students option cards (2026-12-18, the student guide)
 
-   One set of five cards. No pay groups, wages, paid or unpaid labels, or seat markers. The
-   unpaid internship has no card and no page, only the line under the cards.
+   Two groups: 6 credits (one card) and 3 credits (four cards). No wages or pay amounts on the
+   site; the application states them.
    ──────────────────────────────────────────────────────────── */
 
 export type StudentTrack = {
@@ -2173,66 +2095,75 @@ export type StudentTrack = {
   href: string
 }
 
-export const STUDENT_TRACKS: StudentTrack[] = [
+export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTrack[] }[] = [
   {
-    name: "Foundry Consulting",
-    icon: "group",
-    load: "6 credits · 20 hours a week",
-    line: "Client work on a team of two.",
-    rows: [
-      { k: "Second-year MBA", v: "Senior Product Manager (External)" },
-      { k: "Undergraduate", v: "Forward Deployed Engineer" },
-      { k: "Mentorship", v: "Foundry faculty" },
+    heading: "6 credits · 20 hours a week",
+    lead: "Client work, paid as a BYU student employee. Faculty place you on a consulting team or in a Foundry Internship with a client, and may move you between them as client needs change. 12 spots for Winter 2027.",
+    tracks: [
+      {
+        name: "Client work",
+        icon: "group",
+        load: "6 credits · 20 hours a week",
+        line: "On a Foundry consulting team or in a Foundry Internship with a client.",
+        rows: [
+          { k: "Second-year MBA", v: "Senior Product Manager" },
+          { k: "Undergraduate", v: "Product Manager or Forward Deployed Engineer" },
+          { k: "Mentorship", v: "Foundry faculty, and the client\u2019s project leader for interns" },
+          { k: "Pay", v: "Paid as a BYU student employee" },
+          { k: "Spots", v: "12 for Winter 2027" },
+        ],
+        more: "About client work",
+        href: "/students/client-work",
+      },
     ],
-    more: "About Foundry Consulting",
-    href: "/students/consulting",
   },
   {
-    name: "Foundry Internships",
-    icon: "enterprise",
-    load: "6 credits · 20 hours a week",
-    line: "Work on a client\u2019s priorities.",
-    rows: [
-      { k: "Mentorship", v: "Client project leader, with Foundry faculty" },
+    heading: "3 credits · 10 hours a week",
+    lead: "Choose what you will work on.",
+    tracks: [
+      {
+        name: "Foundry product",
+        icon: "cube",
+        load: "3 credits · 10 hours a week",
+        line: "Build one of the Foundry\u2019s own products on a team of three.",
+        rows: [{ k: "Mentorship", v: "A faculty advisor" }],
+        more: "About Foundry products",
+        href: "/students/products",
+      },
+      {
+        name: "Your company",
+        icon: "rocket",
+        load: "3 credits · 10 hours a week",
+        line: "Work on a company you are already building.",
+        rows: [{ k: "Mentorship", v: "A faculty advisor" }],
+        more: "About your company",
+        href: "/students/ventures",
+      },
+      {
+        name: "Bring your own internship",
+        icon: "portfolio",
+        load: "3 credits · 10 hours a week",
+        line: "Credit for an internship you already have.",
+        rows: [{ k: "Mentorship", v: "Your supervisor, with a faculty advisor" }],
+        more: "About bringing your own",
+        href: "/students/bring-your-own",
+      },
+      {
+        name: "Partner internship",
+        icon: "enterprise",
+        load: "3 credits · 10 hours a week",
+        line: "Depends on a partner company choosing to hire you.",
+        rows: [{ k: "Mentorship", v: "The company\u2019s project leader, with a faculty advisor" }],
+        more: "About partner internships",
+        href: "/students/partner-internship",
+      },
     ],
-    more: "About Foundry Internships",
-    href: "/students/internships",
-  },
-  {
-    name: "Bring your own internship",
-    icon: "portfolio",
-    load: "3 credits · 10 hours a week",
-    line: "Credit for an internship you already have.",
-    rows: [{ k: "Mentorship", v: "Your employer\u2019s supervisor" }],
-    more: "About bringing your own",
-    href: "/students/bring-your-own",
-  },
-  {
-    name: "Foundry Ventures",
-    icon: "rocket",
-    load: "3 credits · 10 hours a week",
-    line: "Work on your own company.",
-    rows: [{ k: "Mentorship", v: "A faculty advisor reviews each sprint" }],
-    more: "About Foundry Ventures",
-    href: "/students/ventures",
-  },
-  {
-    name: "Foundry Products",
-    icon: "cube",
-    load: "3 credits · 10 hours a week",
-    line: "Work on a Foundry product on a team of three.",
-    rows: [{ k: "Mentorship", v: "Foundry faculty" }],
-    more: "About Foundry Products",
-    href: "/students/products",
   },
 ]
 
-export const UNPAID_INTERNSHIP_LINE =
-  "Foundry unpaid internship: 3 credits, 10 hours a week, at a host organization the Foundry finds."
-
 export const APPLY_BLOCK = {
-  line: "Every student fills out one application and selects a track.",
-  caption: "Grading is the same on every track: peer, faculty and client feedback.",
+  line: "Every student fills out one application and chooses an option.",
+  caption: "Every option earns a letter grade, based on what you ship and on faculty, peer and client or employer feedback.",
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -2434,8 +2365,8 @@ export const HOME_WAYS_LEAD = "How to engage a Foundry team."
 /**
  * The engagement timeline (Timeline component). Columns: 1 is the pre-term column, 2 to 14 are
  * weeks 1 to 13, 15 is the after-term fork. `row` puts the label above (1) or below (3) the bar;
- * `end` right-aligns it. `ticks` splits a bar into segments with a mark at each end: 5 two-week
- * sprints, or 11 weekly check-ins.
+ * `end` right-aligns it. `ticks` splits a bar into segments with a mark at each end: 11 weekly
+ * check-ins. No sprint length is stated (Scott, 2026-12-18).
  */
 export type TimelinePhase = {
   name: string
@@ -2459,7 +2390,7 @@ export const CONSULTING_TIMELINE: TimelineSpec = {
   phases: [
     { name: "Scoping", when: "Before the term, 1 to 2 weeks", desc: "The outcome, the team and the devices and AI setup.", from: 1, to: 2, row: 1, kind: "pre" },
     { name: "Onboarding", when: "Week 1", desc: "Access, devices and AI setup. The team meets you.", from: 2, to: 3, row: 3 },
-    { name: "Delivery", when: "Weeks 2 to 11", desc: "Five two-week sprints. Each ends with a demo and your feedback.", from: 3, to: 13, row: 1, kind: "main", ticks: 5 },
+    { name: "Delivery", when: "Weeks 2 to 11", desc: "Sprints, each ending with a demo and your feedback.", from: 3, to: 13, row: 1, kind: "main" },
     { name: "Ramp down", when: "Week 12", desc: "Finish, document, test.", from: 13, to: 14, row: 3, end: true },
     { name: "Handoff", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 1, end: true },
   ],
@@ -2473,7 +2404,7 @@ export const INTERNSHIP_TIMELINE: TimelineSpec = {
   phases: [
     { name: "Matching", when: "Before the term, 1 to 2 weeks", desc: "The work, your project leader, devices and AI setup. The Foundry selects the students.", from: 1, to: 2, row: 1, kind: "pre" },
     { name: "Onboarding", when: "Week 1", desc: "Access and setup. The intern meets your team.", from: 2, to: 3, row: 3 },
-    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your project leader, with weekly check-ins and a sprint review every two weeks.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
+    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your project leader, with weekly check-ins.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
     { name: "Wrap-up", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 3, end: true },
   ],
   after: ["Extension", "Hire your intern"],
@@ -2485,7 +2416,7 @@ export const CLIENTS_PAGE = {
   optionsHeading: "Options",
   howHeading: "How an engagement works",
   howCaption:
-    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your project leader and a sprint review every two weeks.",
+    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your project leader.",
   dataLine: "How client data and AI accounts are handled:",
   dataLink: { label: "Data and AI", href: "/data" },
   startHeading: "Get started",
@@ -2509,7 +2440,7 @@ export const CONSULTING_PAGE = {
   getHeading: "What you get",
   get: [
     "A defined outcome, scoped with you.",
-    "A demo and your feedback at the end of each two-week sprint.",
+    "A demo and your feedback at the end of each sprint.",
     "The work and access, handed over at the end.",
     "Ownership of the work.",
     "A faculty advisor for escalations.",
@@ -2546,7 +2477,8 @@ export const INTERNSHIPS_PAGE = {
     { k: "Hours", v: "20 a week" },
     { k: "Term", v: TERM },
     { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
-    { k: "Mentorship", v: "Your project leader, with Scott Murff, Scott Toborg or Craig Clawson" },
+    { k: "Mentorship", v: "Your project leader, with Foundry faculty" },
+    { k: "Faculty lead", v: "Scott Murff leads Foundry Internship placements" },
   ],
   respHeading: "Responsibilities",
   youProvide: [
@@ -2559,7 +2491,7 @@ export const INTERNSHIPS_PAGE = {
   foundryProvides: [
     "Student selection",
     "A faculty advisor for every intern",
-    "Class and two-week sprints for every intern",
+    "Class and sprint reviews for every intern",
   ],
   howHeading: "How an internship works",
   startHeading: "Get started",

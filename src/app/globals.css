@@ -1722,6 +1722,13 @@ html[data-af-vt] header.sticky::before {
 /* /students: one card per track. */
 .lane-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 @media (max-width: 899px) { .lane-cards { grid-template-columns: minmax(0, 1fr); } }
+/* A group with one option (6 credits): the card spans the row, its roles beside the description. */
+.lane-cards--one { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) {
+  .lane-cards--one .lane-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 40px; row-gap: 10px; align-content: start; }
+  .lane-cards--one .lane-card > :not(.lane-card__roles):not(.reg-tick) { grid-column: 1; }
+  .lane-cards--one .lane-card__roles { grid-column: 2; grid-row: 1 / span 5; margin-top: 0; align-self: start; }
+}
 .lane-card {
   position: relative;
   display: flex;
@@ -2553,14 +2560,14 @@ main .af-hero-fac {
 
 /* The team room on /students (2026-12-18, mockup students-team-room). Two columns, stacked
    below 900px. The tables are plain hairline rows, the site's ledger style. */
-.tr {
+.troom {
   padding: 56px 24px 64px;
   position: relative;
   background: var(--surface-recessed);
   border-top: 1px solid var(--border-hairline);
   scroll-margin-top: 80px;
 }
-.tr__inner {
+.troom__inner {
   max-width: var(--container);
   margin: 0 auto;
   display: grid;
@@ -2569,28 +2576,28 @@ main .af-hero-fac {
   align-items: start;
 }
 @media (max-width: 899px) {
-  .tr__inner { grid-template-columns: 1fr; gap: 32px; }
+  .troom__inner { grid-template-columns: 1fr; gap: 32px; }
 }
-.tr__lead { font-size: var(--size-body); line-height: 1.6; color: var(--text-primary); margin: 0; max-width: 62ch; }
-.tr__table { border-collapse: collapse; width: 100%; font-size: 15px; color: var(--text-primary); margin-top: 4px; }
-.tr__table th,
-.tr__table td { padding: 10px 0; border-top: 1px solid var(--border-hairline); text-align: left; vertical-align: top; }
-.tr__table tr:last-child th,
-.tr__table tr:last-child td { border-bottom: 1px solid var(--border-hairline); }
-.tr__table th { padding-right: 16px; font-weight: 400; color: var(--text-meta); }
-.tr__table--hours th { white-space: nowrap; }
-.tr__table--hours tr:last-child th,
-.tr__table--hours tr:last-child td { border-bottom: 0; }
-.tr__strong { font-weight: 600; }
-.tr__points { list-style: none; padding: 0; margin: 8px 0 0; }
-.tr__points li:first-child { border-top: 0; padding-top: 4px; }
-.tr__points li { padding: 12px 0; border-top: 1px solid var(--border-hairline); font-size: 16px; line-height: 1.5; color: var(--text-primary); }
-.tr__points strong { font-weight: 600; color: var(--navy); }
-.tr__link { color: var(--royal); font-weight: 500; font-size: 15px; text-decoration: none; margin-top: 6px; align-self: flex-start; }
-.tr__card { background: #fff; border: 1px solid var(--border-hairline); padding: 24px; }
-.tr__room { display: block; font-size: 22px; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
-.tr__detail { font-size: 16px; line-height: 1.6; color: var(--text-meta); margin: 0; }
-.tr__note { margin: 12px 0 0; }
+.troom__lead { font-size: var(--size-body); line-height: 1.6; color: var(--text-primary); margin: 0; max-width: 62ch; }
+.troom__table { border-collapse: collapse; width: 100%; font-size: 15px; color: var(--text-primary); margin-top: 4px; }
+.troom__table th,
+.troom__table td { padding: 10px 0; border-top: 1px solid var(--border-hairline); text-align: left; vertical-align: top; }
+.troom__table tr:last-child th,
+.troom__table tr:last-child td { border-bottom: 1px solid var(--border-hairline); }
+.troom__table th { padding-right: 16px; font-weight: 400; color: var(--text-meta); }
+.troom__table--hours th { white-space: nowrap; }
+.troom__table--hours tr:last-child th,
+.troom__table--hours tr:last-child td { border-bottom: 0; }
+.troom__strong { font-weight: 600; }
+.troom__points { list-style: none; padding: 0; margin: 8px 0 0; }
+.troom__points li:first-child { border-top: 0; padding-top: 4px; }
+.troom__points li { padding: 12px 0; border-top: 1px solid var(--border-hairline); font-size: 16px; line-height: 1.5; color: var(--text-primary); }
+.troom__points strong { font-weight: 600; color: var(--navy); }
+.troom__link { color: var(--royal); font-weight: 500; font-size: 15px; text-decoration: none; margin-top: 6px; align-self: flex-start; }
+.troom__card { background: #fff; border: 1px solid var(--border-hairline); padding: 24px; }
+.troom__room { display: block; font-size: 22px; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
+.troom__detail { font-size: 16px; line-height: 1.6; color: var(--text-meta); margin: 0; }
+.troom__note { margin: 12px 0 0; }
 @media (max-width: 480px) {
-  .tr__table--hours th { white-space: normal; }
+  .troom__table--hours th { white-space: normal; }
 }

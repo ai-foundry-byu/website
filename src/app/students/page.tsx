@@ -23,11 +23,10 @@ import {
   COURSES_HEADING,
   COURSES_TERMS,
   APPLY_BLOCK,
-  STUDENT_TRACKS,
+  STUDENT_OPTIONS,
   TRACKS_EYEBROW,
   TRACKS_HEADING,
   TRACKS_LEAD,
-  UNPAID_INTERNSHIP_LINE,
   WAYS_IN,
   APPLICATION_STEP,
   TRACK_STEP,
@@ -57,7 +56,7 @@ import {
 export const metadata: Metadata = {
   title: "For students",
   description:
-    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the Winter 2027 tracks for MBAs and undergraduates, how to apply, course numbers, and the handbook.",
+    "How to join the AI Foundry at the " + SCHOOL_FULL + ": the Winter 2027 options for MBAs and undergraduates, 6 credits or 3 credits, how to apply, course numbers, and the handbook.",
   alternates: { canonical: "/students" },
 }
 
@@ -158,37 +157,40 @@ export default function StudentsPage() {
               <SectionHeader eyebrow={TRACKS_EYEBROW} title={TRACKS_HEADING} align="left" id="tracks-heading" />
               <p style={{ ...BODY, maxWidth: "70ch", marginTop: "14px" }}>{TRACKS_LEAD}</p>
             </Reveal>
-            <Reveal>
-              <div className="lane-cards af-cols3">
-                {STUDENT_TRACKS.map((t) => (
-                  <Link key={t.href} href={t.href} className="lane-card reg-card">
-                    <span aria-hidden="true" className="reg-tick tl" />
-                    <span aria-hidden="true" className="reg-tick tr" />
-                    <span aria-hidden="true" className="reg-tick bl" />
-                    <span aria-hidden="true" className="reg-tick br" />
-                    <span className="af-trk-ic" aria-hidden="true">
-                      <Icon name={t.icon} size={32} />
-                    </span>
-                    <h3 className="lane-card__name">{t.name}</h3>
-                    <p className="lanes__load" style={{ margin: 0 }}>{t.load}</p>
-                    <p className="lane-card__line">{t.line}</p>
-                    <ul className="lane-card__roles">
-                      {t.rows.map((r) => (
-                        <li key={r.k}>
-                          <span className="lane-card__who">{r.k}</span>
-                          <span className="lane-card__role">{r.v}</span>
-                          <span className="lane-card__spots" />
-                        </li>
-                      ))}
-                    </ul>
-                    <span className="lane-card__more">
-                      {t.more} <Icon name="arrow--right" size={16} />
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </Reveal>
-            <p className="caption" style={{ margin: "-18px 0 0" }}>{UNPAID_INTERNSHIP_LINE}</p>
+            {STUDENT_OPTIONS.map((g) => (
+              <Reveal key={g.heading}>
+                <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "0 0 6px", color: "var(--navy)" }}>{g.heading}</h3>
+                <p style={{ ...BODY, maxWidth: "70ch", margin: "0 0 16px" }}>{g.lead}</p>
+                <div className={g.tracks.length === 1 ? "lane-cards lane-cards--one" : "lane-cards"}>
+                  {g.tracks.map((t) => (
+                    <Link key={t.href} href={t.href} className="lane-card reg-card">
+                      <span aria-hidden="true" className="reg-tick tl" />
+                      <span aria-hidden="true" className="reg-tick tr" />
+                      <span aria-hidden="true" className="reg-tick bl" />
+                      <span aria-hidden="true" className="reg-tick br" />
+                      <span className="af-trk-ic" aria-hidden="true">
+                        <Icon name={t.icon} size={32} />
+                      </span>
+                      <h3 className="lane-card__name">{t.name}</h3>
+                      <p className="lanes__load" style={{ margin: 0 }}>{t.load}</p>
+                      <p className="lane-card__line">{t.line}</p>
+                      <ul className="lane-card__roles">
+                        {t.rows.map((r) => (
+                          <li key={r.k}>
+                            <span className="lane-card__who">{r.k}</span>
+                            <span className="lane-card__role">{r.v}</span>
+                            <span className="lane-card__spots" />
+                          </li>
+                        ))}
+                      </ul>
+                      <span className="lane-card__more">
+                        {t.more} <Icon name="arrow--right" size={16} />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </Reveal>
+            ))}
             <Reveal>
               <div id="apply">
                 <p style={{ margin: "0 0 6px" }}>{APPLY_BLOCK.line}</p>
