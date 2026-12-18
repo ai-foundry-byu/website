@@ -1,10 +1,10 @@
+import Link from "next/link"
 import { SiteHeader } from "@/components/SiteHeader"
 import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
 import { SiteFooter } from "@/components/SiteFooter"
 import { ArrowRight } from "lucide-react"
 import { HeroPair } from "@/components/HeroPair"
-import { CUT, HEX } from "@/components/AFBuild"
-import { LIFT, STAGGER, heroLift } from "@/lib/heroLift"
+import { FacultyFaces } from "@/components/Faculty"
 import { Button } from "@/components/ds/Button"
 import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
@@ -16,7 +16,10 @@ import {
   BUILD_HEADING,
   BUILDERS_LOGOS,
   BUILDERS_STRIP_EYEBROW,
+  CLOSE_DOORS,
+  FACULTY_LINE,
   HERO_DOORS,
+  LEADERSHIP_LABEL,
   HERO_STATEMENT,
   HOME_PHASES,
   HOME_HOW_HEADING,
@@ -37,17 +40,18 @@ import {
  * All copy comes from src/lib/content.ts.
  */
 
-/* The hero (Scott Murff, 2026-11-26): no wordmark of its own. The bar's AI FOUNDRY is built as a
-   blueprint on first paint (SiteHeader home), then its hexagon and diamond lift out into the Builder and
-   the Consultant under BUILDER-CONSULTANTS. (HeroPair). The studio line sits above as a lead-in, the
-   three doors (one per audience) below. Styles and clock: src/app/hero.css. */
-const HERO_LIFT_SCRIPT = `(${heroLift.toString()})(${JSON.stringify(HEX)},${JSON.stringify(CUT)},${LIFT},${STAGGER})`
+/* The hero (Scott Murff, 2026-11-26; redesign 2026-12-17): the studio line, BUILDER-CONSULTANTS
+   over the Builder's hexagon and the Consultant's diamond (HeroPair), one plain line about who leads
+   the teams, then three equal doors, one per audience. Since the redesign it renders in its finished
+   state, with no build or lift animation (the bar's wordmark is still too). Styles: src/app/hero.css. */
 
-/** The three doors, one per audience: under the hero and again in the closing band. */
-function Doors({ label }: { label: string }) {
+type Door = { who: string; label: string; href: string }
+
+/** A row of doors: three under the hero, and three again in the closing band. */
+function Doors({ label, doors, wide = false }: { label: string; doors: Door[]; wide?: boolean }) {
   return (
-    <nav className="af-doors" aria-label={label}>
-      {HERO_DOORS.map((d, i) => (
+    <nav className={`af-doors${wide ? " af-doors--3" : ""}`} aria-label={label}>
+      {doors.map((d, i) => (
         <a key={d.href} className="af-door" href={d.href} style={{ "--i": i } as React.CSSProperties}>
           <span className="af-door-who">{d.who}</span>
           <span className="af-door-act">{d.label}</span>
@@ -60,14 +64,32 @@ function Doors({ label }: { label: string }) {
 
 function Hero() {
   return (
-    <section className="af-hero is-playing" data-ground="navy">
+    <section className="af-hero" data-ground="navy">
       <div className="af-hero-inner">
         <p className="af-hero-lead">{HERO_STATEMENT}</p>
         <HeroPair />
-        <Doors label="Get involved" />
+        <p className="af-hero-fac">{FACULTY_LINE}</p>
+        <Doors label="Get involved" doors={HERO_DOORS} wide />
       </div>
-      {/* the lift starts as this HTML is parsed, not when the bundle hydrates (src/lib/heroLift.ts) */}
-      <script dangerouslySetInnerHTML={{ __html: HERO_LIFT_SCRIPT }} />
+    </section>
+  )
+}
+
+/** Foundry Leadership: a slim recessed band after the work, the three faculty and the way to the team. */
+function Leadership() {
+  return (
+    <section className="af-lead-band" aria-label={LEADERSHIP_LABEL}>
+      <div className="af-lead-band__inner">
+        <div>
+          <Eyebrow>{LEADERSHIP_LABEL}</Eyebrow>
+          <p style={{ margin: "10px 0 0" }}>
+            <Link href="/about#team" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
+              Our team →
+            </Link>
+          </p>
+        </div>
+        <FacultyFaces />
+      </div>
     </section>
   )
 }
@@ -95,7 +117,7 @@ function Work() {
   )
 }
 
-/* id="quote": the bar's Start a project button on every other page targets /#quote. */
+/* id="quote": kept so old links to /#quote still land on the offerings. */
 function Build() {
   return (
     <section id="quote" style={{ padding: "64px 24px", position: "relative" }}>
@@ -167,7 +189,7 @@ function Close() {
           <Eyebrow tone="on-dark">Our purpose</Eyebrow>
           <h2 className="af-close-purpose">{PURPOSE}</h2>
         </Reveal>
-        <Doors label="Get involved, again" />
+        <Doors label="Get involved, again" doors={CLOSE_DOORS} />
       </div>
     </section>
   )
@@ -181,6 +203,7 @@ export default function Home() {
         <Hero />
         <NameCarousel eyebrow={BUILDERS_STRIP_EYEBROW} items={BUILDERS_LOGOS} />
         <Work />
+        <Leadership />
         <Build />
         <How />
         <Close />

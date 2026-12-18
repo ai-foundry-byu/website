@@ -1,9 +1,4 @@
-"use client"
-
-import { useEffect } from "react"
-import { CUT, HEX } from "@/components/AFBuild"
 import { BUILDER_RING, BUILDER_TITLE, CONSULTANT_RING, CONSULTANT_TITLE, HERO_STACK } from "@/lib/content"
-import { LIFT, STAGGER, heroLift } from "@/lib/heroLift"
 import "@/app/hero.css"
 
 /**
@@ -13,6 +8,10 @@ import "@/app/hero.css"
  * They sit on the doors' grid, drawn in toward the middle (Scott, 2026-12-02): the hexagon's right
  * point on the left door's right edge, the diamond's left point on the right door's left edge, so the
  * shapes and the doors share verticals and the pair reads as one centred composition (hero.css).
+ *
+ * Since the redesign (2026-12-17) the hero renders in its finished state: the lift described
+ * below is switched off (page.tsx no longer sets .is-playing or writes the lift script;
+ * src/lib/heroLift.ts is kept for a rollback).
  *
  * On a wide screen, as the bar's AI FOUNDRY finishes its build (AFBuild in SiteHeader, home only),
  * an outline of the hexagon lifts out of the bar's O and lands as the Builder, and the diamond
@@ -69,10 +68,6 @@ function Profile({ g, label, cls }: { g: Geo; label: string; cls: string }) {
 
 export function HeroPair() {
   const [first, second] = HERO_STACK
-
-  // the lift normally starts from the inline script page.tsx writes after the hero (HERO_LIFT_SCRIPT);
-  // this covers arriving here by client-side navigation, where that script does not run
-  useEffect(() => heroLift(HEX, CUT, LIFT, STAGGER), [])
 
   return (
     <div className="af-pair">
