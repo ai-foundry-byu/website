@@ -92,7 +92,11 @@ export const CLOSE_DOORS: { who: string; label: string; href: string }[] = [
   { who: "Friends", label: "Stay in touch", href: "/network" },
 ]
 
-/** One plain line under the hero shapes, and the lead on /clients (redesign 2026-12-17). */
+/** The one line under the home hero shapes, a label like the line above the heading (no period). */
+export const HOME_HERO_LINE =
+  "BYU MBAs and undergraduates, led by faculty from McKinsey, NVIDIA, and AT&T"
+
+/** The lead on /clients (redesign 2026-12-17). */
 export const FACULTY_LINE =
   "Led by BYU faculty who came from careers at McKinsey & Company, NVIDIA and AT&T. " +
   "Each team pairs a faculty advisor with BYU MBA students and selected undergraduates."

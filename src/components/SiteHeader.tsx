@@ -17,8 +17,8 @@ const SPONSOR = SPONSORS[0]
  * The mark is a draft lockup (Scott Murff, 2026-11-26): the official BYU Strategy
  * program logo (Marriott's file, unaltered), a hairline rule, then the AI FOUNDRY
  * wordmark drawn live (AFBuild, light). On the home page it plays its blueprint build on first
- * paint and its O hands the hexagon and diamond to the hero (HeroPair). The home page drops the bar's Get in
- * touch button: the hero's For clients door replaces it.
+ * paint and its O hands the hexagon and diamond to the hero (HeroPair). Get in touch shows on every page,
+ * the home page included (Scott Murff, 2026-12-18).
  *
  * Menus are NavMenu (click, hover, Escape, outside click). Below lg the phone and tablet
  * menu lists the same three groups flat, under small group labels.
@@ -48,11 +48,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           {/* The door into the app, set off from the site's own pages by a hairline. */}
           <span aria-hidden="true" style={{ width: 1, height: 20, background: "var(--border-hairline)", margin: "0 -6px" }} />
           <AccountMenu variant="bar" />
-          {!home && (
-            <Button variant="primary" href={NAV_CTA.href}>
-              {NAV_CTA.label}
-            </Button>
-          )}
+          <Button variant="primary" href={NAV_CTA.href}>
+            {NAV_CTA.label}
+          </Button>
         </nav>
 
         {/* mobile and tablet nav: a native disclosure that MobileMenu closes on a pick,
