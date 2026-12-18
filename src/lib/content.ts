@@ -2133,7 +2133,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     load: "6 credits · 20 hours a week",
     line: "Work on a client\u2019s priorities.",
     rows: [
-      { k: "Mentorship", v: "A mentor the client names, with Foundry faculty" },
+      { k: "Mentorship", v: "Client project leader, with Foundry faculty" },
     ],
     more: "About Foundry Internships",
     href: "/students/internships",
@@ -2331,7 +2331,7 @@ export const CLIENT_OFFERS: ClientOffer[] = [
     rows: [
       { k: "Team", v: "One or more students" },
       { k: "Deliverables", v: "Set by you as the work comes" },
-      { k: "Mentorship", v: "Your named mentor, with Foundry faculty" },
+      { k: "Mentorship", v: "Your project leader, with Foundry faculty" },
       { k: "Hours", v: "20 a week per student" },
       { k: "Term", v: TERM },
     ],
@@ -2408,9 +2408,9 @@ export const INTERNSHIP_TIMELINE: TimelineSpec = {
     "Timeline: matching before the term, onboarding in week 1, work on your priorities in weeks 2 to 12, " +
     "wrap-up in week 13, then an extension or hiring your intern.",
   phases: [
-    { name: "Matching", when: "Before the term, 1 to 2 weeks", desc: "The work, your mentor, devices and AI setup. The Foundry selects the students.", from: 1, to: 2, row: 1, kind: "pre" },
+    { name: "Matching", when: "Before the term, 1 to 2 weeks", desc: "The work, your project leader, devices and AI setup. The Foundry selects the students.", from: 1, to: 2, row: 1, kind: "pre" },
     { name: "Onboarding", when: "Week 1", desc: "Access and setup. The intern meets your team.", from: 2, to: 3, row: 3 },
-    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your mentor, with weekly check-ins and a sprint review every two weeks.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
+    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your project leader, with weekly check-ins and a sprint review every two weeks.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
     { name: "Wrap-up", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 3, end: true },
   ],
   after: ["Extension", "Hire your intern"],
@@ -2422,7 +2422,7 @@ export const CLIENTS_PAGE = {
   optionsHeading: "Options",
   howHeading: "How an engagement works",
   howCaption:
-    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your mentor and a sprint review every two weeks.",
+    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your project leader and a sprint review every two weeks.",
   dataLine: "How client data and AI accounts are handled:",
   dataLink: { label: "Data and AI", href: "/data" },
   startHeading: "Get started",
@@ -2483,11 +2483,11 @@ export const INTERNSHIPS_PAGE = {
     { k: "Hours", v: "20 a week" },
     { k: "Term", v: TERM },
     { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
-    { k: "Mentorship", v: "Your named mentor, with Scott Murff, Scott Toborg or Craig Clawson" },
+    { k: "Mentorship", v: "Your project leader, with Scott Murff, Scott Toborg or Craig Clawson" },
   ],
   respHeading: "Responsibilities",
   youProvide: [
-    "A mentor who meets the intern every week",
+    "A project leader who meets the intern every week",
     "Tool access and a work plan in the first week",
     "The work, set as it comes",
     "Feedback at each sprint demo",
