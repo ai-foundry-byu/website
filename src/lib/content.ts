@@ -249,9 +249,8 @@ export const BUILDERS_HEADLINE =
      All are MIT except the Software Design Canon, CC BY 4.0 because it is a
      curated index rather than code. Each blurb claims nothing its own README
      does not.
-   - Agent Team Kit is held back: its repo carries no licence file, so it is
-     public but not open source, and choosing a licence is its author's call.
-     When a LICENSE lands it joins as a Tool.
+   - Agent Team Kit joined the list 2026-12-18 (owner's call). Its repo still
+     carries no licence file, so its status is "Public repo", not "Open source".
 
    status is where the thing is TODAY, not how proud we are of it: Live means
    people use it now, Rolling out means shipped and going into service, Open
@@ -340,15 +339,15 @@ export const WORK_CTA = { label: "See all our work", href: "/work" }
 
 export const WORK: WorkItem[] = [
   {
-    name: "LawGrader / WriteGrader",
+    name: "WriteGrader (LawGrader for legal writing)",
     kind: "Product",
     status: "Live",
     blurb:
       "Agentic grading for legal and academic writing. It drafts the scores and the margin comments; the instructor decides every final grade.",
     tags: ["Web", "AI grading"],
     links: [
-      { href: "https://lawgrader.ai", label: "Visit lawgrader.ai" },
-      { href: "https://new.writegrader.com", label: "new.writegrader.com" },
+      { href: "https://new.writegrader.com", label: "Visit new.writegrader.com" },
+      { href: "https://lawgrader.ai", label: "lawgrader.ai" },
     ],
     image: "/showcase/lawgrader.jpg",
   },
@@ -507,13 +506,22 @@ export const WORK: WorkItem[] = [
       "Demo run: harnessview mapping a sample helpdesk harness of three subagents and three MCP servers, with the billing server flagged as an error because its script path does not exist.",
     repo: "harnessview",
   },
+  {
+    name: "Agent Team Kit",
+    kind: "Tool",
+    status: "Public repo",
+    blurb: "A working setup for building real software with Claude Code agents: one person or a small team directing many agents, from the first mockup to a release.",
+    tags: ["Claude Code", "Agents"],
+    links: [{ href: GH + "agent-team-kit", label: "View repo" }],
+    repo: "agent-team-kit",
+  },
 ]
 
 /**
  * The three on the home page (Scott, 2026-11-27): one product a client can picture buying, one the
- * studio runs every day, one a builder can install. WriteGrader is the academic half of the
- * LawGrader / WriteGrader entry above; its blurb restates its own site (new.writegrader.com). Agent
- * Team Kit is in no other list until its repo has a licence (see the note above WORK).
+ * studio runs every day, one a builder can install. WriteGrader is the WORK entry above (LawGrader
+ * is its legal-writing product); its blurb restates its own site (new.writegrader.com). Agent Team
+ * Kit is drawn from WORK.
  */
 export const HOME_WORK_HEADING = "What we've built"
 
@@ -528,16 +536,8 @@ export const HOME_WORK: WorkItem[] = [
     links: [{ href: "https://new.writegrader.com", label: "Visit new.writegrader.com" }],
     image: "/showcase/writegrader.jpg",
   },
-  {
-    name: "Agent Team Kit",
-    kind: "Tool",
-    status: "Public repo",
-    featured: 2,
-    blurb: "A working setup for building real software with Claude Code agents: one person or a small team directing many agents, from the first mockup to a release.",
-    tags: ["Claude Code", "Agents"],
-    links: [{ href: GH + "agent-team-kit", label: "View repo" }],
-    repo: "agent-team-kit",
-  },
+  // Agent Team Kit as the library has it, second on the home page
+  ...WORK.filter((w) => w.name === "Agent Team Kit").map((w) => ({ ...w, featured: 2 })),
   // French 80/20 as the library has it, third on the home page
   ...WORK.filter((w) => w.name === "French 80/20").map((w) => ({ ...w, featured: 3 })),
 ]
@@ -816,7 +816,7 @@ export const TEAM: Member[] = [
   { name: "Calvin Nickerson", role: "Undergraduate", bio: "Calvin is a Finance student at BYU Marriott and an aspiring management consultant, currently working with Solar Grazing Solutions.", linkedin: "https://www.linkedin.com/in/calvin-nickerson/", photo: "/team/calvin-nickerson.jpg" },
   { name: "Alex Sisk", role: "External Deals", bio: "Alex is an MBA candidate concentrating in Finance with a background spanning commercial real estate, SaaS sales engineering, and entrepreneurship. He is launching a mortgage company with an AI-native operations strategy.", linkedin: "https://www.linkedin.com/in/alex-sisk/", photo: "/team/alex-sisk.jpg" },
   { name: "Jordan Faust", role: "Undergraduate", bio: "Jordan is a BYU Strategic Management student working in AI product management at Leland.", linkedin: "https://www.linkedin.com/in/jordan-faust-5a1028207/", photo: "/team/jordan-faust.jpg" },
-  { name: "Abe Bedard", role: "Small-business clients", bio: "Abraham is a strategy-obsessed entrepreneur, BYU MBA ('27), and CEO at Yatta Golf. After scaling the brand from scratch to $7M+ in annual revenue, his mission remains unchanged: build wicked-good product, develop world-class talent, and help humans enjoy the heck out of life.", linkedin: "https://www.linkedin.com/in/abraham-bedard/", photo: "/team/abe-bedard.jpg" },
+  { name: "Abe Bedard", role: "Small-business clients", bio: "Abraham is a strategy-obsessed entrepreneur, BYU MBA ('27), and CEO at Yatta Golf. He grew the brand from scratch to $7M+ in annual revenue. His aims are to build good products, develop talent, and help people enjoy life.", linkedin: "https://www.linkedin.com/in/abraham-bedard/", photo: "/team/abe-bedard.jpg" },
   { name: "Carter King", role: "Undergraduate", bio: "Carter is a Strategy student at BYU and a builder in Sandbox.", linkedin: "https://www.linkedin.com/in/carter-king1/", photo: "/team/carter-king.jpg" },
   { name: "Felix Vivanco Salazar", role: "Alumni Relations", bio: "Felix is a BYU MBA candidate ('27) and a senior mortgage broker at Direct Rate Home Loans, where he leads a team of loan officers. He began his career as an investment banking analyst at Goldman Sachs, later ran multimillion-dollar neurology research at University of Utah Health, and spent a year facilitating microloans for women entrepreneurs across Southeast Asia, the Middle East, and Latin America.", linkedin: "https://www.linkedin.com/in/felix-vivanco/", photo: "/team/felix-vivanco-salazar.jpg" },
   { name: "Tate Stevens", role: "Undergraduate", bio: "Tate is a BYU student, VP of the Management Consulting Association, and an AI solutions architect at Cicero, part of MGT.", linkedin: "https://www.linkedin.com/in/tate-stevens-604299222/", photo: "/team/tate-stevens.jpg" },
@@ -917,7 +917,7 @@ export const CULTURE_PRINCIPLES: Principle[] = [
   {
     title: "The highest standards",
     blurb:
-      "We hold standards others may find unreasonably high, and we keep raising them. Work counts when it ships and works.",
+      "We set high standards and keep raising them. Work counts when it ships and works.",
     credit: "After Amazon and McKinsey",
   },
   {
@@ -1618,7 +1618,7 @@ export const LEADERSHIP_LEAD_ROLE = {
 
 export const LEADERSHIP_ROLES: { role: string; detail: string }[] = [
   { role: "Partnerships", detail: "Finds organizations that could become clients or internship hosts." },
-  { role: "Operations and Finance", detail: "Engagement letters, invoices, the budget and grant payouts." },
+  { role: "Operations and Finance", detail: "The budget, grants and day-to-day operations." },
   { role: "Delivery Quality", detail: "Checks in with each client and runs the client feedback survey." },
   { role: "Member Experience", detail: "Member interviews and surveys, peer feedback, culture and gear." },
   { role: "Alumni Relations", detail: "Alumni, the advisory board, donors, grants and sponsors." },
@@ -2254,11 +2254,9 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     employer: "NVIDIA",
     education: "PhD, Business Economics, Chicago Booth · MBA, Chicago Booth · BA, Economics, University of Utah",
     experience: [
-      { org: "NVIDIA", title: "Director, Deep Learning Institute (2019 to 2026)" },
+      { org: "NVIDIA", title: "Director, Deep Learning Institute" },
       { org: "Jack Welch Management Institute", title: "Dean" },
       { org: "Duke Corporate Education", title: "Managing Director" },
-      { org: "BrainStorm", title: "Director of Product Development" },
-      { org: "Chicago Booth Executive MBA", title: "Adjunct faculty" },
     ],
     degrees: [
       { org: "University of Chicago Booth School of Business", title: "PhD, Business Economics" },
