@@ -1831,7 +1831,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     get: [
       "An apprenticeship with your faculty advisor and your client.",
       "Product build and consulting experience on a real engagement.",
-      "Your Builder profile, updated after every sprint.",
       "A letter grade.",
       "AI Foundry gear.",
     ],
@@ -1872,7 +1871,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     get: [
       "Professor Murff as your product advisor.",
       "A product you helped build that other people use.",
-      "Your Builder profile, updated after every sprint.",
       "A letter grade.",
       "AI Foundry gear.",
     ],
@@ -1911,7 +1909,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "A faculty advisor.",
       "A cohort of student founders.",
       "The Foundry's network, advisory board and AI tools.",
-      "Your Builder profile, updated after every sprint.",
       "A letter grade.",
       "AI Foundry gear.",
     ],
@@ -1949,7 +1946,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "A faculty advisor.",
       "For undergraduates, a match with a partner company.",
       "Credit toward your degree for real work.",
-      "Your Builder profile, updated after every sprint.",
       "A letter grade.",
       "AI Foundry gear.",
     ],
@@ -1980,7 +1976,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     get: [
       "Credit toward your degree for your internship.",
       "Mentorship from your employer\u2019s supervisor.",
-      "Your Builder profile, updated after every sprint.",
       "A letter grade.",
     ],
     apply: [
