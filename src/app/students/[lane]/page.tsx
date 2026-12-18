@@ -208,7 +208,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
                 <p className="caption" style={{ color: "var(--text-meta)", margin: "14px 0 0" }}>
                   {MATCH_NOTE} Representing a company?{" "}
                   <Link href="/clients/internships" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
-                    Foundry internships for clients →
+                    Foundry Internships for clients →
                   </Link>
                 </p>
               </Reveal>
