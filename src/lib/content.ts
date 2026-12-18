@@ -652,81 +652,111 @@ export const OFFERINGS: Offering[] = [
   },
 ]
 
-/** Under the button. Sets the effort expectation without itemising the form. */
-export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
-
-export const QUOTE_LEAD =
-  "Tell us about the work. A Foundry faculty member will reply to set up a first conversation. All information is treated as confidential."
-
 /**
- * The redesign splits QUOTE_LEAD into a headline sentence and the rest, on
- * both the landing CTA band and the /quote intro. Derived, not retyped, so
- * an edit to QUOTE_LEAD flows through.
+ * The Get in touch form on /contact (2026-12-18, from the approved mockup contact-merged): one
+ * form, six reasons. It posts to the AI Foundry app's /app/api/contact (Strategy repo,
+ * src/app/api/contact/route.ts; the reasons and option keys are its src/lib/contact.ts, so change
+ * them there too). "stay" joins the mailing list and sends no message; every other reason is
+ * saved and emailed to Scott Murff. /contact?reason=<key> preselects a reason.
  */
-/** No trailing period: it renders as the /contact h1 (redesign 2026-12-17). */
-export const QUOTE_HEADLINE = QUOTE_LEAD.slice(0, QUOTE_LEAD.indexOf(". "))
+export const CONTACT_HEADING = "Get in touch"
 
-export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
+export const CONTACT_LEAD =
+  "Choose a reason and we will route it to the right person. All information is treated as confidential."
 
-/** The confirmation state after a successful submission, from the redesign. */
-export const QUOTE_CONFIRM = {
-  eyebrow: "Request received",
-  title: "We will follow up within a few days",
-  detail: "A conversation first, then a written scope of work with deliverables and schedule.",
-}
+export type ContactReasonKey = "work" | "mentor" | "hire" | "give" | "stay" | "student"
 
-/**
- * The eight fields that go on the page.
- *
- * BYU Marketing Lab's quote form, the closest comparable and the one this site
- * is modelled on, asks exactly six: first name, last name, phone, email,
- * company, brief project description. Those six are all here.
- *
- * Two are added, and only two. Website and timeline are each a single tap and
- * each changes how the work gets scoped, which is the bar a field has to clear
- * to earn a place before first contact.
- *
- * Budget is deliberately NOT here. It is the strongest qualifier in the brief
- * and the fastest way to lose a first-time visitor who has not yet been given a
- * reason to trust the program. It moves to the follow-up survey, once there is
- * a conversation to hang it on.
- *
- * The other thirty-odd fields in the intake brief are the follow-up survey
- * below. Nothing from the brief is lost, it is just sequenced.
- */
-export type QuoteField = {
+export type ContactReason = {
+  key: ContactReasonKey
   label: string
-  type: "text" | "email" | "tel" | "url" | "textarea" | "select"
-  required: boolean
-  help?: string
-  options?: string[]
+  sub: string
+  /** A Carbon icon name from components/ds/Icon. */
+  icon: string
+  /** Optional checkboxes: key sent to the app, label shown. */
+  options?: { label: string; items: { key: string; label: string }[] }
+  /** none: no message field. */
+  message: "required" | "optional" | "none"
+  hint?: string
+  /** A line under the fields, with an optional link. */
+  note?: { text: string; link?: { label: string; href: string } }
 }
 
-export const QUOTE_FIELDS: QuoteField[] = [
-  { label: "First name", type: "text", required: true },
-  { label: "Last name", type: "text", required: true },
-  { label: "Email", type: "email", required: true },
-  { label: "Phone number", type: "tel", required: false },
-  { label: "Company", type: "text", required: true },
-  { label: "Website", type: "url", required: false },
+export const CONTACT_REASONS: ContactReason[] = [
   {
-    label: "What do you want built",
-    type: "textarea",
-    required: true,
-    help: "A few sentences is plenty. If you are not sure yet, say so. That is a normal place to start.",
+    key: "work",
+    label: "Work with the Foundry",
+    sub: "Consulting, internships or AI enablement",
+    icon: "enterprise",
+    options: {
+      label: "Interested in",
+      items: [
+        { key: "consulting", label: "Foundry Consulting" },
+        { key: "internships", label: "Foundry Internships" },
+        { key: "enablement", label: "AI enablement" },
+        { key: "unsure", label: "Not sure yet" },
+      ],
+    },
+    message: "required",
+    hint: "A few sentences about the work and your organization.",
   },
   {
-    label: "When do you need it",
-    type: "select",
-    required: false,
-    options: [
-      "As soon as possible",
-      "Within three months",
-      "Within the year",
-      "Exploring, no date yet",
-    ],
+    key: "mentor",
+    label: "Mentor, advise or speak",
+    sub: "Coach a team, guest lecture, join the advisory board",
+    icon: "partnership",
+    options: {
+      label: "How you would like to help",
+      items: [
+        { key: "mentor_team", label: "Mentor a student team" },
+        { key: "guest_lecture", label: "Guest lecture" },
+        { key: "team_room", label: "Visit the team room" },
+        { key: "advisory_board", label: "Advisory board" },
+      ],
+    },
+    message: "optional",
+    hint: "Anything you would like us to know.",
+  },
+  {
+    key: "hire",
+    label: "Hire Foundry students",
+    sub: "Full-time roles or internships at your organization",
+    icon: "user--follow",
+    message: "required",
+    hint: "The role, and a link to the posting if you have one.",
+  },
+  {
+    key: "give",
+    label: "Give to the Foundry",
+    sub: "Support students and the program",
+    icon: "favorite",
+    message: "optional",
+    hint: "What you have in mind.",
+    note: { text: "Ways to give to the Foundry:", link: { label: "For donors", href: "/donors" } },
+  },
+  {
+    key: "stay",
+    label: "Stay in touch",
+    sub: "Updates and event invitations",
+    icon: "email",
+    message: "none",
+    note: { text: "We will add you to the Foundry mailing list. You can unsubscribe anytime." },
+  },
+  {
+    key: "student",
+    label: "I am a student",
+    sub: "Questions about tracks or applying",
+    icon: "education",
+    message: "required",
+    hint: "Your question.",
+    note: { text: "Every student fills out one application and selects a track.", link: { label: "For students", href: "/students" } },
   },
 ]
+
+/** The confirmation after a successful send: one for the mailing list, one for a message. */
+export const CONTACT_CONFIRM = {
+  message: { eyebrow: "Message received", title: "We will reply within a few days", detail: "The reply comes to the email address you gave." },
+  stay: { eyebrow: "Thank you", title: "You are on the list", detail: "We will add you to the Foundry mailing list. You can unsubscribe anytime." },
+}
 
 /** What happens after the form. Three steps, so nobody wonders. Step 2 promised a longer intake
  *  survey until 2026-11-27; there is none (Scott), so it promises only the conversation. */
@@ -760,28 +790,9 @@ export const SURVEY_SECTIONS: IntakeSection[] = [
    Join the network
    ──────────────────────────────────────────────────────────── */
 
-/** The "Stay in touch" form on /network. Keys are what the app's
- *  /api/network/signup turns into list tags (interns -> intern_host, the rest
- *  ai_foundry_<key>). The two hiring boxes come first and in bold: they are
- *  what Scott asks employers about. */
-export const STAY_INTERESTS: { key: string; label: string; detail?: string; strong?: boolean }[] = [
-  {
-    key: "interns",
-    label: "I'd consider hiring AI Foundry builder-consultants for an internship",
-    strong: true,
-  },
-  { key: "project", label: "I'd consider hiring AI Foundry builder-consultants for a specific project", strong: true },
-  { key: "advisor", label: "I'd be interested in serving on the AI Foundry Board of Advisors" },
-  { key: "events", label: "I'd like invitations to AI events at BYU" },
-  { key: "digest", label: "I'd like the newsletter" },
-  { key: "student", label: "I'm a student interested in joining" },
-]
-
-export const STAY_CONFIRM = {
-  eyebrow: "Thank you",
-  title: "You're on the list",
-  detail: "We'll be in touch about what you checked.",
-}
+/** The email-only signup on /network (2026-12-18): name and email, sent to the app's
+ *  /app/api/contact as reason "stay", the same mailing list as Stay in touch on /contact. */
+export const STAY_LEAD = "Employers, alumni, clients and students. Leave your name and email for Foundry updates and event invitations."
 
 /* ────────────────────────────────────────────────────────────
    People
@@ -926,8 +937,9 @@ export const CONSTITUTION_LINK: NavLink = { label: "Read the full Constitution",
 /* ────────────────────────────────────────────────────────────
    Forms
 
-   As of 2026-08-01 the forms are native components posting to the same
-   Supabase project the previous site used: QuoteForm to /api/quote.
+   As of 2026-12-18 /contact (ContactForm) and /network (StayInTouchForm) post to
+   the AI Foundry app's /app/api/contact, which writes the Strategy database.
+   QuoteForm and /api/quote (the previous site's project_proposals) are gone.
    NetworkForm and /api/network were retired 2026-10-08: joining the network
    is now a Join button into the app (APP_JOIN), where requests wait for
    faculty or a leader. The embedded Google Forms era, including

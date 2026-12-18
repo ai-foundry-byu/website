@@ -2583,13 +2583,14 @@ main .af-hero-fac {
 .tr__table--hours tr:last-child td { border-bottom: 0; }
 .tr__strong { font-weight: 600; }
 .tr__points { list-style: none; padding: 0; margin: 8px 0 0; }
+.tr__points li:first-child { border-top: 0; padding-top: 4px; }
 .tr__points li { padding: 12px 0; border-top: 1px solid var(--border-hairline); font-size: 16px; line-height: 1.5; color: var(--text-primary); }
 .tr__points strong { font-weight: 600; color: var(--navy); }
 .tr__link { color: var(--royal); font-weight: 500; font-size: 15px; text-decoration: none; margin-top: 6px; align-self: flex-start; }
 .tr__card { background: #fff; border: 1px solid var(--border-hairline); padding: 24px; }
-.tr__room { font-size: 22px; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
+.tr__room { display: block; font-size: 22px; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
 .tr__detail { font-size: 16px; line-height: 1.6; color: var(--text-meta); margin: 0; }
-.tr__note { font-size: 13px; color: var(--text-meta); margin: 12px 0 0; }
+.tr__note { margin: 12px 0 0; }
 @media (max-width: 480px) {
   .tr__table--hours th { white-space: normal; }
 }

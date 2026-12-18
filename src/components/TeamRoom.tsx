@@ -43,7 +43,7 @@ export function TeamRoom() {
         <div className="tr__card">
           <Reveal>
           <Eyebrow>Where</Eyebrow>
-          <p className="tr__room">{t.room}</p>
+          <span className="tr__room">{t.room}</span>
           <p className="tr__detail">{t.roomDetail}</p>
           <Eyebrow style={{ display: "block", marginTop: "20px" }}>{t.hoursLabel}</Eyebrow>
           <table className="tr__table tr__table--hours">
@@ -57,7 +57,7 @@ export function TeamRoom() {
               ))}
             </tbody>
           </table>
-          <p className="tr__note">{t.classNote}</p>
+          <p className="caption tr__note">{t.classNote}</p>
           </Reveal>
         </div>
       </div>

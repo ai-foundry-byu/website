@@ -1,0 +1,74 @@
+/* The Get in touch form (2026-12-18, mockup contact-merged). The reason cards hide the radio
+   circle: selection shows as a royal border and a light tint, and the radio stays in the page
+   (visually hidden) for the keyboard and screen readers. */
+.form { display: grid; gap: 24px; }
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.legend { font-family: var(--font-body); font-weight: 500; font-size: var(--size-ui); line-height: 1.2; display: block; margin-bottom: 12px; padding: 0; }
+.req { color: var(--royal); }
+.opt { color: var(--text-meta); font-weight: 400; }
+.reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .reasons { grid-template-columns: 1fr; } }
+.reason {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.reason:hover { border-color: var(--royal); }
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.reason:has(.radio:checked) { border-color: var(--royal); box-shadow: inset 0 0 0 1px var(--royal); background: #f5f8fd; }
+.reason:has(.radio:focus-visible) { outline: 2px solid var(--royal); outline-offset: 2px; }
+.icon {
+  color: var(--navy);
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  background: #eef1f5;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+.reason:has(.radio:checked) .icon { background: var(--royal); color: #fff; }
+.title { font-family: var(--font-body); font-weight: 600; font-size: 15px; color: var(--navy); }
+.sub { font-family: var(--font-body); font-size: 13px; color: var(--text-meta); line-height: 1.35; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+.group { display: grid; gap: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-input);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  background: #fff;
+}
+.chip input { width: 16px; height: 16px; margin: 0; accent-color: var(--royal); }
+.chip:has(input:checked) { border-color: var(--royal); background: #f5f8fd; }
+.chip:has(input:focus-visible) { outline: 2px solid var(--royal); outline-offset: 2px; }
+.note { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--text-meta); margin: 0; }
+.note a { color: var(--royal); font-weight: 500; text-decoration: none; }
+.actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.alert { font-family: var(--font-body); font-weight: 600; font-size: var(--size-caption); line-height: 1.4; color: var(--royal); margin: 0; flex-basis: 100%; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

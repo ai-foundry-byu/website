@@ -1,24 +1,24 @@
 import type { Metadata } from "next"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
-import { QuoteForm } from "@/components/QuoteForm"
+import { ContactForm } from "@/components/ContactForm"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
-import { QUOTE_FOLLOW, QUOTE_HEADLINE, QUOTE_STEPS, SCHOOL_FULL } from "@/lib/content"
+import { CONTACT_HEADING, CONTACT_LEAD, QUOTE_STEPS, SCHOOL_FULL } from "@/lib/content"
 
 export const metadata: Metadata = {
   title: "Get in touch",
   description:
-    "Tell AI Foundry, an experiential learning program of the " +
+    "Get in touch with AI Foundry, an experiential learning program of the " +
     SCHOOL_FULL +
-    ", about the work. A Foundry faculty member will reply to set up a first conversation.",
+    ": work with the Foundry, mentor or speak, hire students, give, join the mailing list, or ask a question as a student.",
   alternates: { canonical: "/contact" },
 }
 
 /**
- * The form, and nothing else. Rebuilt to design_handoff .../ui_kits/quote:
- * plate H1 over the lead, the eight-field form, then the three
- * "what happens next" steps with royal cast numerals.
+ * The form, and nothing else: plate H1 over the lead, the Get in touch form (six reasons,
+ * 2026-12-18, mockup contact-merged), then the three "what happens next" steps with royal cast
+ * numerals. No eyebrow: it repeated the heading.
  */
 export default function ContactPage() {
   return (
@@ -27,8 +27,6 @@ export default function ContactPage() {
       <main>
         <section className="af-page-hero" data-ground="navy">
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            {/* The page eyebrow names the action the buttons name: Get in touch (2026-12-17). */}
-            <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>Get in touch</Eyebrow>
             <h1
               className="af-head-dark"
               style={{
@@ -38,13 +36,13 @@ export default function ContactPage() {
                 fontSize: "var(--size-h1)",
                 lineHeight: 1.05,
                 letterSpacing: "-0.005em",
-                margin: "14px 0 0",
+                margin: 0,
               }}
             >
-              {QUOTE_HEADLINE}
+              {CONTACT_HEADING}
             </h1>
             <p style={{ fontSize: "var(--size-body)", lineHeight: 1.55, color: "var(--text-on-dark-body)", maxWidth: "56ch", margin: "16px 0 0" }}>
-              {QUOTE_FOLLOW}
+              {CONTACT_LEAD}
             </p>
           </div>
         </section>
@@ -54,7 +52,7 @@ export default function ContactPage() {
             #F6F9FC move, Carbon's layer step. */}
         <section id="form" style={{ background: "var(--surface-recessed)", padding: "48px 24px 56px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <QuoteForm />
+            <ContactForm />
           </div>
         </section>
         <section style={{ padding: "56px 24px 64px", position: "relative" }}>

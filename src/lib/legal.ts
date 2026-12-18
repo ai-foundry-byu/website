@@ -112,16 +112,15 @@ export const PRIVACY = {
       form: "Get in touch",
       path: "/contact",
       fields:
-        "First and last name, email address, phone number, company, an optional website, a description of what you want built, and an optional timeline.",
-      where: "Stored in our project database. Read by program staff who review incoming work.",
+        "Why you are getting in touch, your first and last name, email address, an optional organization, a message, and any options you check.",
+      where:
+        "Stored in the AI Foundry app's database and emailed to program staff, who reply. Choosing Stay in touch adds you to the mailing list and sends no message.",
     },
     {
       form: "Join the network",
       path: "/network",
-      fields:
-        "Email address, which is required. Optionally your first and last name, your company or school, and which of six things you want to hear about.",
-      where:
-        "Stored in our network database and used to contact you about the things you checked.",
+      fields: "Email address, which is required, and optionally your first and last name.",
+      where: "Stored in the AI Foundry app's database and used to send Foundry updates and event invitations.",
     },
   ],
 
