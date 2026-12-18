@@ -13,7 +13,7 @@ import { CLIENT_OFFERS, CLIENTS_PAGE, CONSULTING_TIMELINE, FACULTY_LINE, LEADERS
 export const metadata: Metadata = {
   title: "Ways to work with us",
   description:
-    "Foundry Consulting and Foundry internships at the AI Foundry, " + SCHOOL_FULL + ": teams led by BYU faculty, 13 weeks, one semester.",
+    "Foundry Consulting and Foundry Internships at the AI Foundry, " + SCHOOL_FULL + ": teams led by BYU faculty, 13 weeks, one semester.",
   alternates: { canonical: "/clients" },
 }
 

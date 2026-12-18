@@ -7,16 +7,16 @@ import { Reveal } from "@/components/motion/MotionPrimitives"
 import { CLIENTS_PAGE, INTERNSHIP_TEAM, INTERNSHIP_TIMELINE, INTERNSHIPS_PAGE, SCHOOL_FULL } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Foundry internships",
+  title: "Foundry Internships",
   description:
-    "Foundry internships at the AI Foundry, " + SCHOOL_FULL + ": one or more students work on your priorities for 13 weeks, one semester.",
+    "Foundry Internships at the AI Foundry, " + SCHOOL_FULL + ": one or more students work on your priorities for 13 weeks, one semester.",
   alternates: { canonical: "/clients/internships" },
 }
 
 const H3: React.CSSProperties = { fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "0 0 10px", color: "var(--navy)" }
 
 /**
- * Foundry internships for clients (redesign 2026-12-17, .mockups/site-2026-12/clients-internships.html).
+ * Foundry Internships for clients (redesign 2026-12-17, .mockups/site-2026-12/clients-internships.html).
  * It replaces /host, which redirects here (next.config.ts); the /host matching timeline and host
  * terms are not carried over.
  */

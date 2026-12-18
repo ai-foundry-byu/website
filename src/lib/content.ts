@@ -672,7 +672,7 @@ export const OFFERINGS: Offering[] = [
   },
 ]
 /* "AI enablement and training" was removed 2026-12-17: clients have exactly two offers,
-   Foundry Consulting and Foundry internships (/clients). */
+   Foundry Consulting and Foundry Internships (/clients). */
 
 /** Under the button. Sets the effort expectation without itemising the form. */
 export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
@@ -1014,14 +1014,14 @@ export type NavGroup = { label: string; overview: NavItem; items: NavItem[] }
  * The top bar since the redesign (2026-12-17, .mockups/site-2026-12/BUILD-NOTES.md):
  * For clients, For students and About, each a menu that starts with an Overview, then Sign in and
  * the Get in touch button. Clients now have a door of their own (/clients), with the two offers,
- * Foundry Consulting and Foundry internships, under it.
+ * Foundry Consulting and Foundry Internships, under it.
  */
 export const NAV_CLIENTS: NavGroup = {
   label: "For clients",
   overview: { label: "Overview", sub: "Consulting and internships compared", href: "/clients" },
   items: [
     { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting", icon: "group" },
-    { label: "Foundry internships", sub: "Students on your priorities", href: "/clients/internships", icon: "enterprise" },
+    { label: "Foundry Internships", sub: "Students on your priorities", href: "/clients/internships", icon: "enterprise" },
     { label: "Data and AI", sub: "Devices and AI accounts", href: "/data", icon: "security" },
     { label: "Examples of our work", sub: "Products and tools", href: "/work", icon: "application--web" },
   ],
@@ -1034,7 +1034,7 @@ export const NAV_STUDENTS: NavGroup = {
   overview: { label: "Overview", sub: "Every track, one application", href: "/students" },
   items: [
     { label: "Foundry Consulting", sub: "Client projects on a faculty-led team", href: "/students/consulting", icon: "group" },
-    { label: "Foundry internships", sub: "Work inside a client organization", href: "/students/internships", icon: "enterprise" },
+    { label: "Foundry Internships", sub: "Work inside a client organization", href: "/students/internships", icon: "enterprise" },
     { label: "Bring your own internship", sub: "Credit for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
     { label: "Foundry Ventures", sub: "Build your own company", href: "/students/ventures", icon: "rocket" },
     { label: "Foundry Products", sub: "Build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
@@ -2115,7 +2115,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     href: "/students/consulting",
   },
   {
-    name: "Foundry internships",
+    name: "Foundry Internships",
     icon: "enterprise",
     load: "6 credits · 20 hours a week",
     line: "Work on a client\u2019s priorities.",
@@ -2123,7 +2123,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
       { k: "Direction", v: "A mentor the client names" },
       { k: "Supervision", v: "Foundry faculty" },
     ],
-    more: "About Foundry internships",
+    more: "About Foundry Internships",
     href: "/students/internships",
   },
   {
@@ -2260,7 +2260,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
 
 export const LEADERSHIP_LABEL = "Foundry Leadership"
 
-export const LEADERSHIP_LINE = "Scott Murff, Scott Toborg and Craig Clawson advise every engagement."
+export const LEADERSHIP_LINE = "Scott Murff, Scott Toborg and Craig Clawson are part of every engagement team."
 
 /* ────────────────────────────────────────────────────────────
    For clients: /clients, /clients/consulting, /clients/internships, /data
@@ -2316,7 +2316,7 @@ export const CLIENT_OFFERS: ClientOffer[] = [
     ],
   },
   {
-    name: "Foundry internships",
+    name: "Foundry Internships",
     line: "One or more students work on your priorities.",
     href: "/clients/internships",
     team: INTERNSHIP_TEAM,
@@ -2435,11 +2435,11 @@ export const CONSULTING_PAGE = {
   ],
   howHeading: "How a project works",
   otherLabel: "Other option",
-  other: { label: "Foundry internships", href: "/clients/internships" },
+  other: { label: "Foundry Internships", href: "/clients/internships" },
 }
 
 export const INTERNSHIPS_PAGE = {
-  heading: "Foundry internships",
+  heading: "Foundry Internships",
   lead: "One or more students work on your priorities.",
   internHeading: "The intern",
   intern: [
