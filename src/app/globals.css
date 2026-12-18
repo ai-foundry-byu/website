@@ -1625,32 +1625,6 @@ html[data-af-vt] header.sticky::before {
   .students-hero__shapes { max-width: 520px; }
 }
 
-.team { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
-.team__seats { display: inline-flex; flex-wrap: wrap; gap: 4px; }
-.team__seat, .team__partner {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  padding: 6px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.team__seat--mba { background: var(--navy); color: #fff; }
-.team__seat--ug { background: var(--fill-selected); color: var(--royal); box-shadow: inset 0 0 0 1px rgba(0, 61, 165, 0.35); }
-.team__seat--any { background: #fff; color: var(--navy); box-shadow: inset 0 0 0 1px var(--border-input); }
-.team__verb {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-meta);
-}
-.team__partner { border-radius: var(--radius); background: var(--surface-recessed); color: var(--navy); box-shadow: inset 0 0 0 1px var(--border-hairline); }
-
 .pips { display: inline-flex; gap: 3px; }
 .pips__pip { width: 9px; height: 9px; border-radius: 1px; }
 .pips__pip--mba { background: var(--navy); }
@@ -2575,4 +2549,47 @@ main .af-hero-fac {
   font-size: var(--size-caption);
   color: var(--text-meta);
   margin-top: 2px;
+}
+
+/* The team room on /students (2026-12-18, mockup students-team-room). Two columns, stacked
+   below 900px. The tables are plain hairline rows, the site's ledger style. */
+.tr {
+  padding: 56px 24px 64px;
+  position: relative;
+  background: var(--surface-recessed);
+  border-top: 1px solid var(--border-hairline);
+  scroll-margin-top: 80px;
+}
+.tr__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 899px) {
+  .tr__inner { grid-template-columns: 1fr; gap: 32px; }
+}
+.tr__lead { font-size: var(--size-body); line-height: 1.6; color: var(--text-primary); margin: 0; max-width: 62ch; }
+.tr__table { border-collapse: collapse; width: 100%; font-size: 15px; color: var(--text-primary); margin-top: 4px; }
+.tr__table th,
+.tr__table td { padding: 10px 0; border-top: 1px solid var(--border-hairline); text-align: left; vertical-align: top; }
+.tr__table tr:last-child th,
+.tr__table tr:last-child td { border-bottom: 1px solid var(--border-hairline); }
+.tr__table th { padding-right: 16px; font-weight: 400; color: var(--text-meta); }
+.tr__table--hours th { white-space: nowrap; }
+.tr__table--hours tr:last-child th,
+.tr__table--hours tr:last-child td { border-bottom: 0; }
+.tr__strong { font-weight: 600; }
+.tr__points { list-style: none; padding: 0; margin: 8px 0 0; }
+.tr__points li { padding: 12px 0; border-top: 1px solid var(--border-hairline); font-size: 16px; line-height: 1.5; color: var(--text-primary); }
+.tr__points strong { font-weight: 600; color: var(--navy); }
+.tr__link { color: var(--royal); font-weight: 500; font-size: 15px; text-decoration: none; margin-top: 6px; align-self: flex-start; }
+.tr__card { background: #fff; border: 1px solid var(--border-hairline); padding: 24px; }
+.tr__room { font-size: 22px; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
+.tr__detail { font-size: 16px; line-height: 1.6; color: var(--text-meta); margin: 0; }
+.tr__note { font-size: 13px; color: var(--text-meta); margin: 12px 0 0; }
+@media (max-width: 480px) {
+  .tr__table--hours th { white-space: normal; }
 }

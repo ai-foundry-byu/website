@@ -7,6 +7,7 @@ import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
 import { ClassPeriodBar, WaysInFlow } from "@/components/StudentVisuals"
+import { TeamRoom } from "@/components/TeamRoom"
 import { ToolkitDiagram } from "@/components/ToolkitDiagram"
 import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
@@ -199,6 +200,8 @@ export default function StudentsPage() {
             </Reveal>
           </div>
         </section>
+
+        <TeamRoom />
 
         <section aria-labelledby="lead-heading" style={{ padding: "56px 24px 64px", position: "relative" }}>
           <DrawRule bleed />

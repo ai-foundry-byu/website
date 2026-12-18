@@ -1669,21 +1669,30 @@ export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and s
 
 export type Lane = { role: string; spots: string; detail: string; /** Pips drawn; omit when spots are shared. */ n?: number }
 
-/** Who is on a team: navy = second-year MBA, light = undergraduate, outline = either. */
+/** A role's spots, drawn as pips: navy = second-year MBA, light = undergraduate, outline = either. */
 export type Seat = "mba" | "ug" | "any"
 
-/** What a team works on, drawn as the right-hand end of the team diagram. */
-export type Partner = { label: string; icon: "client" | "product" | "venture" | "company"; verb: string }
-
-/** mba and ug are omitted for a track with no roles or spots of its own (Bring your own internship). */
-export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: Seat[]; partner: Partner; mba?: Lane; ug?: Lane }[] = [
+/**
+ * mba and ug are omitted for a track with no roles or spots of its own (Bring your own internship).
+ * team is who sits on it, drawn as avatars on the track page the way /clients draws a team
+ * (TeamVisual, 2026-12-18; it replaced the "MBA or undergrad, works at, Your employer" chip).
+ * teamRoom is the track's minimum in the team room (the application's teamRoomMinimum).
+ */
+export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: { label: string; seats: TeamSeat[] }; teamRoom: string; mba?: Lane; ug?: Lane }[] = [
   {
     slug: "consulting",
     name: "Foundry Consulting",
     load: "6 credits · 20 hours a week",
     blurb: "A team of two on one outside client engagement, with a faculty advisor.",
-    team: ["mba", "ug"],
-    partner: { label: "An outside client", icon: "client", verb: "serves" },
+    team: {
+      label: "Foundry team: a faculty advisor, one MBA and one undergraduate.",
+      seats: [
+        { kind: "fac", label: "Faculty advisor" },
+        { kind: "mba", label: "MBA" },
+        { kind: "ug", label: "Undergraduate" },
+      ],
+    },
+    teamRoom: "at least 6 hours a week",
     mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
     ug: { role: "Forward Deployed Engineer", spots: "6 spots", n: 6, detail: "Build and consult on the client engagement." },
   },
@@ -1692,8 +1701,15 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Products",
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
-    team: ["mba", "ug", "ug"],
-    partner: { label: "A Foundry product", icon: "product", verb: "builds" },
+    team: {
+      label: "Foundry team: a faculty advisor and a team of three MBAs or undergraduates.",
+      seats: [
+        { kind: "fac", label: "Faculty advisor" },
+        { kind: "any", label: "MBA or undergraduate" },
+        { kind: "more", label: "One or more" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week",
     mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", n: 3, detail: "Lead the product team." },
     ug: { role: "Product Manager", spots: "6 spots", n: 6, detail: "Build the product with your team." },
   },
@@ -1702,8 +1718,15 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Ventures",
     load: "3 credits · 10 hours a week",
     blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
-    team: ["any"],
-    partner: { label: "Your own company", icon: "venture", verb: "builds" },
+    team: {
+      label: "Foundry team: one or more founders, with a faculty mentor.",
+      seats: [
+        { kind: "any", label: "Founder" },
+        { kind: "more", label: "One or more" },
+        { kind: "fac", label: "Faculty mentor" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week",
     mba: { role: "MBA Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
     ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
   },
@@ -1712,8 +1735,14 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Internships",
     load: "6 credits · 20 hours a week",
     blurb: "Product work at a company, with a faculty advisor.",
-    team: ["any"],
-    partner: { label: "A host company", icon: "company", verb: "works at" },
+    team: {
+      label: "Foundry team: one or more student interns.",
+      seats: [
+        { kind: "any", label: "Student intern" },
+        { kind: "more", label: "One or more" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week if your internship is remote or hybrid",
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
     ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "Matched with a Foundry partner company, or bring an internship of your own." },
   },
@@ -1722,8 +1751,11 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Bring your own internship",
     load: "3 credits · 10 hours a week",
     blurb: "Credit for an internship you already have.",
-    team: ["any"],
-    partner: { label: "Your employer", icon: "company", verb: "works at" },
+    team: {
+      label: "Foundry team: one MBA or undergraduate.",
+      seats: [{ kind: "any", label: "MBA or undergraduate" }],
+    },
+    teamRoom: "at least 3 hours a week",
   },
 ]
 
@@ -1734,6 +1766,58 @@ export const TRACKS_NOTE =
   "reference. Internships applicants also list their relevant coursework; those bringing their own " +
   "internship offer fill in a shorter application, confirmed with their supervisor. First-year MBAs take " +
   "the foundation course and apply in their second year."
+
+/**
+ * The team room (/students#team-room, 2026-12-18, from the approved mockup students-team-room).
+ * The minimums are the application's (Strategy repo, src/lib/practice/team-room.ts teamRoomMinimum
+ * and application.ts teamRoomNeed): change them there first, then here. The open hours and rooms
+ * are the Winter 2027 reservation. The constitution's Team room section has the rules.
+ */
+export const TEAM_ROOM = {
+  id: "team-room",
+  eyebrow: "Every track",
+  heading: "The team room",
+  lead:
+    "Foundry students on every track spend time together in the team room. Time together in person " +
+    "speeds up the work and makes it better.",
+  minimums: [
+    { k: "Foundry Consulting", v: "At least 6 hours a week", strong: true },
+    { k: "Products, Ventures, Bring your own", v: "At least 3 hours a week", strong: true },
+    { k: "Internships", v: "At least 3 hours a week if remote or hybrid; none if in person", strong: true },
+    { k: "Everyone", v: "Choose your hours in the application. You can change them later.", strong: false },
+  ],
+  points: [
+    {
+      title: "Every track works here.",
+      body: "Consulting, Internships, Bring your own, Ventures and Products students share one room, with the Strategy Leadership Lab.",
+    },
+    {
+      title: "Sit as a team.",
+      body: "Each team takes a table, puts the week's plan on a whiteboard and starts with a five-minute check-in.",
+    },
+    {
+      title: "Ask the room.",
+      body: "Stuck for more than 15 minutes? Ask someone at another table. Answering questions is part of being in the room.",
+    },
+    {
+      title: "Faculty drop in.",
+      body: "Scott Murff, Scott Toborg and Craig Clawson, and visiting mentors from the advisory board.",
+    },
+  ],
+  link: { label: "How the team room works", href: "https://byu-strategy.github.io/ai-foundry/students/00-constitution.html#team-room" },
+  room: "RB 227",
+  roomDetail:
+    "Richards Building, next to the Tanner Building. Team tables, whiteboards, a projector and snacks. " +
+    "Overflow rooms RB 202, 204 and 206 for calls.",
+  hoursLabel: "Open hours, Winter 2027",
+  hours: [
+    { days: "Monday and Wednesday", times: "8:50 AM to 12:00 PM, and 1:20 to 10:00 PM" },
+    { days: "Tuesday", times: "After class until 12:00 PM, and 12:50 to 10:00 PM" },
+    { days: "Thursday", times: "After class until 12:00 PM, and 1:50 to 10:00 PM" },
+    { days: "Friday", times: "8:00 AM to 10:00 PM" },
+  ],
+  classNote: "Class meets Tuesday and Thursday, 9:30 to 10:45 AM.",
+}
 
 /* ────────────────────────────────────────────────────────────
    Track pages: /students/consulting, /products, /ventures, /internships

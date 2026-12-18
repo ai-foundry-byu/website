@@ -7,7 +7,8 @@ import { Button } from "@/components/ds/Button"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { Icon } from "@/components/ds/Icon"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { Pips, TeamDiagram } from "@/components/StudentVisuals"
+import { Pips } from "@/components/StudentVisuals"
+import { TeamVisual } from "@/components/ClientVisuals"
 import { MatchTimeline } from "@/components/MatchTimeline"
 import { DrawRule, Reveal } from "@/components/motion/MotionPrimitives"
 import {
@@ -155,7 +156,7 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
               <div>
                 <SectionHeader eyebrow={t.name} title="Who it's for" align="left" id="who-heading" />
                 <p style={{ ...BODY, marginTop: "14px", maxWidth: "62ch" }}>{p.who}</p>
-                <TeamDiagram team={t.team} partner={t.partner} />
+                <TeamVisual team={t.team} />
                 <div style={{ marginTop: "24px" }}>
                   <p className="lanes__term">Course numbers, Winter 2027</p>
                   <p style={{ ...BODY, color: "var(--navy)" }}>{p.courses}</p>
@@ -194,7 +195,15 @@ export default async function LanePage({ params }: { params: Promise<{ lane: str
 
         <section style={{ padding: "56px 24px 64px", background: "var(--surface-recessed)" }}>
           <Reveal style={{ maxWidth: "var(--container)", margin: "0 auto", ...TWO_COL }}>
-            <List heading="What you give" items={p.give} />
+            <div>
+              <List heading="What you give" items={p.give} />
+              <p style={{ ...BODY, marginTop: "14px" }}>
+                Team room: {t.teamRoom} in RB 227.{" "}
+                <Link href="/students#team-room" className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, textDecoration: "none" }}>
+                  The team room →
+                </Link>
+              </p>
+            </div>
             <List heading="What you get" items={p.get} />
           </Reveal>
         </section>

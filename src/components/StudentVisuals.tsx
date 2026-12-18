@@ -1,44 +1,10 @@
-import { Application, ArrowRight, Building, Enterprise, Rocket, User } from "@carbon/icons-react"
 import { Icon } from "@/components/ds/Icon"
-import type { Partner, Seat } from "@/lib/content"
+import type { Seat } from "@/lib/content"
 
 /* The /students figures (Scott, 2026-12-09: "it's not very visual"). Each one draws a fact the
-   page already states: who is on a team, how many spots, how the two ways in meet, and how a
+   page already states: how many spots, how the two ways in meet, and how a
    class period divides. Colors: navy = second-year MBA, light royal = undergraduate, outline =
    either. No new palette. Icons are Carbon, the site's set. */
-
-const SEAT_TEXT: Record<Seat, string> = { mba: "MBA", ug: "Undergrad", any: "MBA or undergrad" }
-
-const PARTNER_ICON = { client: Enterprise, product: Application, venture: Rocket, company: Building }
-
-/**
- * A team in words and shapes (Scott, 2026-12-09: the first version's bare dots were "not totally
- * obvious"): one labeled seat per person, an arrow carrying the verb, and what the team works on.
- * Consulting reads "MBA + Undergrad, serves, An outside client".
- */
-export function TeamDiagram({ team, partner }: { team: Seat[]; partner: Partner }) {
-  const P = PARTNER_ICON[partner.icon]
-  return (
-    <div className="team" aria-label={`A team of ${team.map((t) => SEAT_TEXT[t]).join(", ")} ${partner.verb} ${partner.label.toLowerCase()}`} role="img">
-      <span className="team__seats">
-        {team.map((t, i) => (
-          <span key={i} className={"team__seat team__seat--" + t}>
-            <User size={14} aria-hidden="true" />
-            {SEAT_TEXT[t]}
-          </span>
-        ))}
-      </span>
-      <span className="team__verb">
-        {partner.verb}
-        <ArrowRight size={14} aria-hidden="true" />
-      </span>
-      <span className="team__partner">
-        <P size={16} aria-hidden="true" />
-        {partner.label}
-      </span>
-    </div>
-  )
-}
 
 /** Spots as squares, one per seat. */
 export function Pips({ n, seat }: { n: number; seat: Seat }) {
