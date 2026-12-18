@@ -16,8 +16,8 @@ import {
   CULTURE_DOUBLE_CLICK_LEAD,
   CULTURE_EYEBROW,
   CULTURE_LEAD,
-  CULTURE_PRACTICES,
-  CULTURE_PRINCIPLES,
+  CULTURE_COMMITMENTS,
+  CONSTITUTION_LINK,
   LEADERSHIP_LABEL,
   LEADERSHIP_LINE,
   SCHOOL_FULL,
@@ -53,7 +53,6 @@ const UNDERGRADS = TEAM.filter((m) => m.role === "Undergraduate")
 const ROSTER = [...STAFF, ...UNDERGRADS]
 
 /** Culture rows: principles then the Foundry's own practices, credit in parens. */
-const CULTURE_ROWS = [...CULTURE_PRINCIPLES, ...CULTURE_PRACTICES]
 
 export default function AboutPage() {
   return (
@@ -149,10 +148,27 @@ export default function AboutPage() {
               {CULTURE_DOUBLE_CLICK_LEAD}
             </p>
             <div style={{ borderBottom: "1px solid var(--border-strong)" }}>
-              {CULTURE_ROWS.map((p) => (
-                <ValueRow key={p.title} name={p.title} body={`${p.blurb} (${p.credit})`} />
+              {CULTURE_COMMITMENTS.map((c, i) => (
+                <ValueRow
+                  key={c.title}
+                  name={`${i + 1}. ${c.title}`}
+                  body={
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: "8px" }}>
+                      {c.principles.map((p) => (
+                        <li key={p.name}>
+                          <strong style={{ fontWeight: 600 }}>{p.name}.</strong> {p.mean}
+                        </li>
+                      ))}
+                    </ul>
+                  }
+                />
               ))}
             </div>
+            <p style={{ margin: "20px 0 0", textAlign: "center" }}>
+              <a href={CONSTITUTION_LINK.href} className="link-draw" style={{ color: "var(--royal)", fontWeight: 500, fontSize: "15px", textDecoration: "none" }}>
+                {CONSTITUTION_LINK.label} →
+              </a>
+            </p>
           </Reveal>
         </section>
       </main>

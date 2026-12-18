@@ -39,7 +39,7 @@ const STEPS = [
     n: "2",
     label: "Scope",
     title: "We scope it in writing.",
-    detail: "Deliverables, cost, and schedule, from a small student team matched to the expertise your project needs.",
+    detail: "Deliverables and schedule, from a small student team matched to the expertise your project needs.",
   },
   {
     n: "3",

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Tell AI Foundry, an experiential learning program of the " +
     SCHOOL_FULL +
     ", about the work. A Foundry faculty member will reply to set up a first conversation.",
-  alternates: { canonical: "/quote" },
+  alternates: { canonical: "/contact" },
 }
 
 /**
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
  * plate H1 over the lead, the eight-field form, then the three
  * "what happens next" steps with royal cast numerals.
  */
-export default function QuotePage() {
+export default function ContactPage() {
   return (
     <>
       <SiteHeader />

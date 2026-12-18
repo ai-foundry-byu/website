@@ -1,11 +1,12 @@
 "use client"
 
 import { useState } from "react"
+import type React from "react"
 
 /* Expanding value row. Titles only until clicked; body text is verbatim
    brand copy and must not be paraphrased.
    Port of design_handoff .../content/ValueRow.jsx. */
-export function ValueRow({ name, body, defaultOpen = false }: { name: string; body: string; defaultOpen?: boolean }) {
+export function ValueRow({ name, body, defaultOpen = false }: { name: string; body: React.ReactNode; defaultOpen?: boolean }) {
   const [open, setOpen] = useState(defaultOpen)
   return (
     <div style={{ borderTop: "1px solid var(--border-strong)" }}>
@@ -52,7 +53,7 @@ export function ValueRow({ name, body, defaultOpen = false }: { name: string; bo
         }}
       >
         <div style={{ overflow: "hidden" }}>
-          <p
+          <div
             style={{
               fontFamily: "var(--font-body)",
               fontSize: "15.5px",
@@ -64,7 +65,7 @@ export function ValueRow({ name, body, defaultOpen = false }: { name: string; bo
             }}
           >
             {body}
-          </p>
+          </div>
         </div>
       </div>
     </div>
