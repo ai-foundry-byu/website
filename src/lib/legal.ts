@@ -25,11 +25,14 @@
  *   · The jobs sign-in does not verify that an email address belongs to the
  *     person entering it. So the page says not to treat it as a secure account.
  *
+ * 2026-12-18: the jobs board (retired 2026-10-20) came off this page: its form row, the resume
+ * matching and sign-in notes, and its cookie. The proposal form is the Get in touch form at /contact.
+ *
  * Every external URL below was fetched and confirmed to return 200 on
  * 2026-09-18. Do not add one that has not been.
  */
 
-export const LEGAL_UPDATED = "18 September 2026"
+export const LEGAL_UPDATED = "18 December 2026"
 
 /** Verified 2026-09-18. byu.edu/privacy and privacy.byu.edu both land here. */
 export const BYU_PRIVACY_URL = "https://privacy.byu.edu"
@@ -53,7 +56,7 @@ export const ORG = {
   lead:
     "aifoundry.byu.edu is operated by the AI Foundry, an experiential learning program of the BYU Marriott School of Business at Brigham Young University in Provo, Utah.",
   detail:
-    "The AI Foundry is a program within BYU Marriott. It is not separately incorporated, and this site is a program site rather than a commercial one. The program's faculty advisor and the students who build here are listed on the About page.",
+    "The AI Foundry is a program within BYU Marriott. It is not separately incorporated, and this site is a program site rather than a commercial one. The program's faculty (Scott Murff, Scott Toborg and Craig Clawson) and the students who build here are listed on the About page.",
   /** Rows a verification reviewer scans. Keep this short and unambiguous. */
   facts: [
     { k: "Organization", v: "AI Foundry" },
@@ -72,7 +75,7 @@ export const SITE_USE = {
     {
       title: "This site is informational",
       body:
-        "Submitting a proposal request, joining the network, or signing in to the jobs board does not by itself create an engagement, an offer, or an obligation on either side. Project work begins only under a separate written agreement.",
+        "Sending the Get in touch form, joining the network, or signing in to the AI Foundry app does not by itself create an engagement, an offer, or an obligation on either side. Project work begins only under a separate written agreement.",
     },
     {
       title: "Content and marks",
@@ -82,7 +85,7 @@ export const SITE_USE = {
     {
       title: "Accuracy",
       body:
-        "Figures on this site, including the counts on the roadmap, are read from our own systems when a page loads. They can be wrong or out of date, and nothing here should be relied on as a formal representation of the program.",
+        "Figures on this site can be wrong or out of date, and nothing here should be relied on as a formal representation of the program.",
     },
     {
       title: "Links out",
@@ -116,40 +119,16 @@ export const PRIVACY = {
       form: "Join the network",
       path: "/network",
       fields:
-        "Email address, which is required. Optionally your name, organization, role, LinkedIn URL, and which of four things you want to hear about.",
+        "Email address, which is required. Optionally your first and last name, your company or school, and which of six things you want to hear about.",
       where:
-        "Stored in our network database and used to send the digest and event invitations you asked for.",
-    },
-    {
-      form: "Jobs board sign-in",
-      path: "/jobs",
-      fields:
-        "An email address, and a newsletter checkbox that adds you to the AI Foundry network list. If you upload a resume, the full text of that resume is stored.",
-      where:
-        "Stored in the jobs board's database. See the note on automated matching below.",
+        "Stored in our network database and used to contact you about the things you checked.",
     },
   ],
-
-  /**
-   * The disclosure the jobs board has never made. Naming the vendors is the
-   * point: "third parties" tells a student nothing they can act on.
-   */
-  ai: {
-    title: "Automated resume matching uses outside AI providers",
-    body:
-      "If you give the jobs board a resume, the text of that resume is sent to third-party AI providers so it can be turned into a structured profile and scored against job listings. Those providers are Groq and Anthropic. The resulting profile and scores are stored and shown to you. They are generated automatically, they are often wrong, and they are not an assessment of you by the program. If you would rather not have a resume processed this way, use the board without uploading one.",
-  },
-
-  verification: {
-    title: "Jobs board sign-in is not verified",
-    body:
-      "Signing in to the jobs board asks for an email address and does not confirm that the address belongs to you. Treat it as a convenience rather than a secure account, and upload only a resume you are comfortable associating with the address you enter.",
-  },
 
   cookie: {
     title: "Cookies",
     body:
-      "This domain sets one cookie, and only after you sign in to the jobs board: a signed token that remembers your sign-in for 90 days. There is no advertising or analytics tracking on this site.",
+      "Signing in to the AI Foundry app, served at aifoundry.byu.edu/app, sets a sign-in cookie on this domain. There is no advertising or analytics tracking on this site.",
   },
 
   /**
@@ -160,7 +139,7 @@ export const PRIVACY = {
   rights: {
     title: "What you can ask for",
     body:
-      "You can ask us for a copy of what this site holds about you, to correct anything that is wrong, or to delete your record, including a stored resume and anything derived from it. Email the address below and say which you want.",
+      "You can ask us for a copy of what this site holds about you, to correct anything that is wrong, or to delete your record. Email the address below and say which you want.",
     caveat:
       "These requests are handled by a person, not by an automated tool. There is no unsubscribe link and no delete button on the site yet. Before we change or delete anything about a specific person we will ask you to confirm the request from the address on file, and copies may remain in backups and in email for a period after a record is removed.",
   },
@@ -194,7 +173,7 @@ export const CONTACT = {
     },
     {
       title: "The program, or working with us",
-      body: "Use the proposal form. It reaches the people who run the program.",
+      body: "Use the Get in touch form. It reaches the people who run the program.",
       action: "Get in touch",
       href: "/contact",
     },

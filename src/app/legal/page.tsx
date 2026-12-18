@@ -94,7 +94,7 @@ export default function LegalPage() {
                 color: "var(--navy)",
               }}
             >
-              Who runs this site, and what it collects.
+              Who runs this site, and what it collects
             </h1>
             <p style={{ ...body, ...PROSE, marginTop: "18px" }}>
               This page identifies the organization behind aifoundry.byu.edu,
@@ -312,7 +312,7 @@ export default function LegalPage() {
             </table>
 
             <ul style={{ listStyle: "none", padding: 0, margin: "30px 0 0", maxWidth: "52rem" }}>
-              {[PRIVACY.ai, PRIVACY.verification, PRIVACY.cookie].map((n) => (
+              {[PRIVACY.cookie].map((n) => (
                 <li
                   key={n.title}
                   style={{ padding: "16px 0", borderTop: "1px solid var(--border-hairline)" }}
