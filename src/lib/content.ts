@@ -1815,10 +1815,10 @@ export const TEAM_ROOM = {
     "Overflow rooms RB 202, 204 and 206 for calls.",
   hoursLabel: "Open hours, Winter 2027",
   hours: [
-    { days: "Monday and Wednesday", times: "8:50 AM to 12:00 PM, and 1:20 to 10:00 PM" },
-    { days: "Tuesday", times: "After class until 12:00 PM, and 12:50 to 10:00 PM" },
-    { days: "Thursday", times: "After class until 12:00 PM, and 1:50 to 10:00 PM" },
-    { days: "Friday", times: "8:00 AM to 10:00 PM" },
+    { days: "Monday and Wednesday", times: "7:00 to 8:00 AM, 8:50 AM to 12:00 PM, and 1:20 PM to midnight" },
+    { days: "Tuesday", times: "7:00 AM until class, after class until 12:00 PM, and 12:50 PM to midnight" },
+    { days: "Thursday", times: "7:00 AM until class, after class until 12:00 PM, and 1:50 PM to midnight" },
+    { days: "Friday", times: "7:00 AM to midnight" },
   ],
   classNote: "Class meets Tuesday and Thursday, 9:30 to 10:45 AM.",
 }
