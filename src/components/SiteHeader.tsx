@@ -5,29 +5,23 @@ import { MobileMenu } from "@/components/MobileMenu"
 import { NavMenu } from "@/components/NavMenu"
 import { Button } from "@/components/ds/Button"
 import { AFBuild } from "@/components/AFBuild"
-import { NAV, NAV_ABOUT, NAV_CTA, NAV_STUDENTS, PROGRAM, SCHOOL_FULL, SPONSORS } from "@/lib/content"
+import { NAV_CTA, NAV_GROUPS, PROGRAM, SCHOOL_FULL, SPONSORS } from "@/lib/content"
 
 const SPONSOR = SPONSORS[0]
 
 /**
- * Top bar: co-brand lockup left, links, the door into the app (AccountMenu),
- * and one action right. Port of
+ * Top bar: co-brand lockup left, the three menus (For clients, For students, About), the door into
+ * the app (AccountMenu), and the Get in touch button right (redesign 2026-12-17). Port of
  * design_handoff .../navigation/NavBar.jsx onto the repo's nav content.
  *
  * The mark is a draft lockup (Scott Murff, 2026-11-26): the official BYU Strategy
  * program logo (Marriott's file, unaltered), a hairline rule, then the AI FOUNDRY
- * wordmark drawn live (AFBuild, light). Marriott Marketing is reviewing it; until
- * it approves a final file this draft is what runs. On the home page (`home`) the
- * wordmark plays its blueprint build on first paint and its O hands the hexagon and
- * diamond to the hero (HeroPair); everywhere else it is still. The home page also
- * drops the bar's Start a project button: the hero's Clients door replaces it.
+ * wordmark drawn live (AFBuild, light). On the home page it plays its blueprint build on first
+ * paint and its O hands the hexagon and diamond to the hero (HeroPair). The home page drops the bar's Get in
+ * touch button: the hero's For clients door replaces it.
  *
- * Nav links render through CurtainNavLink (the corbin-curtain-site
- * experiment) so route changes run behind the curtain. The CTA is
- * deliberately not curtained: it targets the /#quote anchor.
- *
- * The handoff bar is desktop-only; the mobile disclosure below is the
- * repo's own, styled to the system (Plex 500 UI labels, hairline panel).
+ * Menus are NavMenu (click, hover, Escape, outside click). Below lg the phone and tablet
+ * menu lists the same three groups flat, under small group labels.
  */
 export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
@@ -48,18 +42,9 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         {/* desktop nav — the tabs carry the link-draw underline (motion
             plan #2) so header hover speaks the same hairline language. */}
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
-          {NAV.map((link) => (
-            <CurtainNavLink
-              key={link.href}
-              href={link.href}
-              className="link-draw whitespace-nowrap no-underline"
-              style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}
-            >
-              {link.label}
-            </CurtainNavLink>
+          {NAV_GROUPS.map((g) => (
+            <NavMenu key={g.label} group={g} />
           ))}
-          <NavMenu label={NAV_STUDENTS.label} items={NAV_STUDENTS.items} />
-          <NavMenu label={NAV_ABOUT.label} items={NAV_ABOUT.items} />
           {/* The door into the app, set off from the site's own pages by a hairline. */}
           <span aria-hidden="true" style={{ width: 1, height: 20, background: "var(--border-hairline)", margin: "0 -6px" }} />
           <AccountMenu variant="bar" />
@@ -84,36 +69,34 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
           </summary>
           <nav
             aria-label="Main"
-            className="absolute right-0 top-full z-50 mt-2 w-56 py-2"
-            style={{ background: "#fff", border: "1px solid var(--border-hairline)", borderRadius: "var(--radius)" }}
+            className="absolute right-0 top-full z-50 mt-2 w-64 py-2"
+            style={{ background: "#fff", border: "1px solid var(--border-hairline)", borderRadius: "var(--radius)", maxHeight: "calc(100dvh - 88px)", overflowY: "auto" }}
           >
             <ul>
-              {NAV.map((link) => (
-                <li key={link.href}>
-                  <CurtainNavLink
-                    href={link.href}
-                    className="block px-4 py-3 no-underline"
-                    style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}
-                  >
-                    {link.label}
-                  </CurtainNavLink>
-                </li>
-              ))}
-              {/* For students and About, each under a small label, since the phone menu
-                  is already a list and needs no second disclosure. */}
-              {[NAV_STUDENTS, NAV_ABOUT].map((group) => [
+              {/* The three menus, each under a small label, since the phone menu is already a list
+                  and needs no second disclosure. */}
+              {NAV_GROUPS.map((group, gi) => [
                 <li
                   key={group.label}
                   className="px-4 pb-1 pt-3"
-                  style={{ borderTop: "1px solid var(--border-hairline)", marginTop: 4, fontFamily: "var(--font-body)", fontSize: "var(--size-caption)", color: "var(--text-meta)" }}
+                  style={{
+                    borderTop: gi ? "1px solid var(--border-hairline)" : undefined,
+                    marginTop: gi ? 4 : 0,
+                    fontFamily: "var(--font-body)",
+                    fontSize: "11px",
+                    fontWeight: 600,
+                    letterSpacing: "0.06em",
+                    textTransform: "uppercase",
+                    color: "var(--text-meta)",
+                  }}
                 >
                   {group.label}
                 </li>,
-                ...group.items.map((link) => (
-                  <li key={link.href}>
+                ...[group.overview, ...group.items].map((link) => (
+                  <li key={group.label + link.href}>
                     <CurtainNavLink
                       href={link.href}
-                      className="block px-4 py-3 no-underline"
+                      className="block px-4 py-2.5 no-underline"
                       style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}
                     >
                       {link.label}

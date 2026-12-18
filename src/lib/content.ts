@@ -54,7 +54,8 @@ export const SPONSOR_NAMES = SPONSORS.map((s) => s.name).join(" and ")
    Hero
    ──────────────────────────────────────────────────────────── */
 
-export const HERO_STATEMENT = "An AI-native product studio and consultancy."
+/** No trailing period on display lines (site redesign, 2026-12-17). */
+export const HERO_STATEMENT = "An AI-native product studio and consultancy"
 
 /** One sentence, by Brandon's decision. It does one job: say whose program this
  *  is, on first reference and in full, per the naming rule above. Anything about
@@ -73,15 +74,28 @@ export const HERO_SUPPORT =
 /** The headline (Scott, 2026-11-26; it was "Full-stack product builder-consultants."). It names
  *  the two profiles the hero's O lifts out (the Builder and the Consultant); HERO_STATEMENT sits
  *  under it. Builder-consultant is hyphenated, two equal roles; the break comes after the hyphen. */
-export const HERO_STACK = ["Builder-", "consultants."]
+export const HERO_STACK = ["Builder-", "consultants"]
 
 /** The hero's three doors, one per audience (Scott, 2026-11-26). They replace the two hero
  *  buttons and, on the home page, the bar's own Start a project button. */
+/* Redesign 2026-12-17: clients first, one door each to the new audience pages. */
 export const HERO_DOORS: { who: string; label: string; href: string }[] = [
+  { who: "For clients", label: "Consulting and internships", href: "/clients" },
+  { who: "For students", label: "Tracks and how to apply", href: "/students" },
+  { who: "For supporters", label: "Give, mentor or join the network", href: "/donors" },
+]
+
+/** The closing band's doors, under the purpose (redesign 2026-12-17). */
+export const CLOSE_DOORS: { who: string; label: string; href: string }[] = [
   { who: "Students", label: "Apply or learn more", href: "/students" },
-  { who: "Clients", label: "Start a project", href: "/quote" },
+  { who: "Clients", label: "Work with us", href: "/clients" },
   { who: "Friends", label: "Stay in touch", href: "/network" },
 ]
+
+/** One plain line under the hero shapes, and the lead on /clients (redesign 2026-12-17). */
+export const FACULTY_LINE =
+  "Led by BYU faculty who came from careers at McKinsey & Company, NVIDIA and AT&T. " +
+  "Each team pairs a faculty advisor with BYU MBA students and selected undergraduates."
 
 /** Not currently rendered — removed from the hero by Corbin 2026-08-16;
  *  kept as the decided support line should it come back. */
@@ -541,14 +555,13 @@ export const HOME_PHASES: { phase: string; milestones: { title: string; detail?:
     phase: "Scope",
     milestones: [
       { title: "A written scope", detail: "Deliverables, cost, and schedule." },
-      { title: "Sign the engagement letter", detail: "In the AI Foundry client portal." },
     ],
   },
   {
     phase: "Build",
     milestones: [
       { title: "Onboarding", detail: "Access, data, and your team." },
-      { title: "Two builders", detail: "For as long as the scope calls for." },
+      { title: "Your team", detail: "A faculty advisor, one MBA and one undergraduate." },
     ],
   },
   {
@@ -653,29 +666,23 @@ export const OFFERINGS: Offering[] = [
       "Document processing, extraction, routing, and summarization",
     ],
   },
-  {
-    name: "AI enablement and training",
-    blurb: "We train your own team to build this way, with the same tools we use.",
-    points: [
-      "Claude Code, Codex, and frontier agent tooling",
-      "Agentic workflow and automation setup",
-      "Co-working alongside your staff, then handoff",
-    ],
-  },
 ]
+/* "AI enablement and training" was removed 2026-12-17: clients have exactly two offers,
+   Foundry Consulting and Foundry internships (/clients). */
 
 /** Under the button. Sets the effort expectation without itemising the form. */
 export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
 
 export const QUOTE_LEAD =
-  "Tell us what you want built. We come back with a scope of work, a cost estimate, and a delivery timeline. All information is treated as confidential."
+  "Tell us about the work. A Foundry faculty member will reply to set up a first conversation. All information is treated as confidential."
 
 /**
  * The redesign splits QUOTE_LEAD into a headline sentence and the rest, on
  * both the landing CTA band and the /quote intro. Derived, not retyped, so
  * an edit to QUOTE_LEAD flows through.
  */
-export const QUOTE_HEADLINE = QUOTE_LEAD.slice(0, QUOTE_LEAD.indexOf(". ") + 1)
+/** No trailing period: it renders as the /quote h1 (redesign 2026-12-17). */
+export const QUOTE_HEADLINE = QUOTE_LEAD.slice(0, QUOTE_LEAD.indexOf(". "))
 
 export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
 
@@ -805,7 +812,9 @@ export const STAY_CONFIRM = {
 /** The /about page opener, from the redesign. BUILDERS_DETAIL is its lead. */
 export const ABOUT_EYEBROW = "About us"
 
-export const ABOUT_HEADING = "The people who build."
+export const ABOUT_HEADING = "Our team"
+
+export const ABOUT_LEAD = "Faculty and students of the AI Foundry."
 
 export type Member = {
   name: string
@@ -991,68 +1000,79 @@ export const CULTURE_PRACTICES: Principle[] = [
 
 export type NavLink = { label: string; href: string }
 
+/** A header menu item: a one-line subline under every label, and a Carbon icon on the student tracks. */
+export type NavItem = NavLink & { sub: string; icon?: string }
+
+/** A header menu: an Overview item first (small group label, then "Overview"), then its children. */
+export type NavGroup = { label: string; overview: NavItem; items: NavItem[] }
+
 /**
- * The top bar, by Scott's call 2026-10-15: what everyone wants (Our work, Our
- * approach), the student door (For students), and About as the one menu. Clients
- * have no tab of their own: the Start a project button is their door, so a
- * "For clients" tab would be a second door to the same place.
+ * The top bar since the redesign (2026-12-17, .mockups/site-2026-12/BUILD-NOTES.md):
+ * For clients, For students and About, each a menu that starts with an Overview, then Sign in and
+ * the Get in touch button. Clients now have a door of their own (/clients), with the two offers,
+ * Foundry Consulting and Foundry internships, under it.
  */
-export const NAV: NavLink[] = [
-  { label: "Our work", href: "/work" },
+export const NAV_CLIENTS: NavGroup = {
+  label: "For clients",
+  overview: { label: "Overview", sub: "Consulting and internships compared", href: "/clients" },
+  items: [
+    { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting" },
+    { label: "Foundry internships", sub: "Students on your priorities", href: "/clients/internships" },
+    { label: "Data and AI", sub: "Devices and AI accounts", href: "/data" },
+    { label: "Examples of our work", sub: "Products and tools", href: "/work" },
+  ],
+}
+
+/** The unpaid-internship track has no page and no menu item. Bring your own internship has no page
+ *  of its own yet: /students/bring-your-own redirects to the internships track page (next.config.ts). */
+export const NAV_STUDENTS: NavGroup = {
+  label: "For students",
+  overview: { label: "Overview", sub: "Every track, one application", href: "/students" },
+  items: [
+    { label: "Foundry Consulting", sub: "Client projects on a faculty-led team", href: "/students/consulting", icon: "group" },
+    { label: "Foundry internships", sub: "Work inside a client organization", href: "/students/internships", icon: "enterprise" },
+    { label: "Bring your own internship", sub: "Credit for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
+    { label: "Foundry Ventures", sub: "Build your own company", href: "/students/ventures", icon: "rocket" },
+    { label: "Foundry Products", sub: "Build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
+    { label: "Apply", sub: "One application, select a track", href: "/students#apply", icon: "document--add" },
+  ],
+}
+
+export const NAV_ABOUT: NavGroup = {
+  label: "About",
+  overview: { label: "Overview", sub: "Who we are", href: "/about" },
+  items: [
+    { label: "Our team", sub: "Faculty and students", href: "/about#team" },
+    { label: "Our approach", sub: "How the Foundry teaches and works", href: "/approach" },
+    { label: "Examples of our work", sub: "Products and tools", href: "/work" },
+    { label: "Join the network", sub: "Stay in touch with the Foundry", href: "/network" },
+    { label: "Donors", sub: "Give to the Foundry", href: "/donors" },
+  ],
+}
+
+export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
+
+/**
+ * The footer's pages (redesign 2026-12-17): Roadmap and the October update are off it (both pages
+ * still exist), "Host an intern" became For clients, "Our work" became "Examples of our work", and
+ * Data and AI follows Legal (SiteFooter adds Get in touch, Legal and Data and AI).
+ */
+export const NAV_ALL: NavLink[] = [
+  { label: "Examples of our work", href: "/work" },
   { label: "Our approach", href: "/approach" },
+  { label: "For students", href: "/students" },
+  { label: "For clients", href: "/clients" },
+  { label: "About us", href: "/about" },
+  { label: "Join the network", href: "/network" },
+  { label: "Donors", href: "/donors" },
 ]
 
 /**
- * For students became a menu on 2026-12-11: the overview, one page per
- * track, and the page for companies that host interns, which sits here because hosting is part
- * of Foundry Internships.
+ * Every "Start a project" button and link became Get in touch (2026-12-17), and all of them go to
+ * the contact form at /quote. The home page's offerings anchor (/#quote) is no longer a
+ * destination: the bar's button goes straight to the form.
  */
-export const NAV_STUDENTS: { label: string; items: NavLink[] } = {
-  label: "For students",
-  items: [
-    { label: "All four tracks", href: "/students" },
-    { label: "Foundry Consulting", href: "/students/consulting" },
-    { label: "Foundry Products", href: "/students/products" },
-    { label: "Foundry Ventures", href: "/students/ventures" },
-    { label: "Foundry Internships", href: "/students/internships" },
-    { label: "Host an intern", href: "/host" },
-  ],
-}
-
-/**
- * About is a menu because its pages serve different readers (the curious, the
- * network, donors). Donors moved here from the top bar on 2026-10-15. It went
- * into the top bar on 2026-08-25 because a thank-you page nobody can find thanks
- * nobody; one click under About keeps it findable without a URL.
- */
-export const NAV_ABOUT: { label: string; items: NavLink[] } = {
-  label: "About",
-  items: [
-    { label: "About us", href: "/about" },
-    { label: "Join the network", href: "/network" },
-    { label: "Donors", href: "/donors" },
-  ],
-}
-
-/** Every page in the top bar, flat, for the footer. */
-export const NAV_ALL: NavLink[] = [...NAV, { label: "For students", href: "/students" }, { label: "Host an intern", href: "/host" }, ...NAV_ABOUT.items]
-
-/**
- * Two steps, two destinations, and they do not overlap.
- *
- *   NAV_CTA   -> /#quote   what we build, and what an engagement is
- *   QUOTE_CTA -> /quote    the form, and nothing else
- *
- * The offerings live in exactly one place and the form lives in exactly one
- * place, so neither can drift out of step with a second copy of itself. The
- * hero button and the top bar both land on the offerings; the only route to
- * the form is through them.
- */
-/** Both CTAs read "Start a project" per Scott, 2026-10-15 (was "Work with us"
- *  per Corbin 2026-08-16, which a student could read as "join us"; before that
- *  "Request a proposal"). The two-destination scheme above is unchanged, only
- *  the words on the buttons. */
-export const NAV_CTA: NavLink = { label: "Start a project", href: "/#quote" }
+export const NAV_CTA: NavLink = { label: "Get in touch", href: "/quote" }
 
 /**
  * The app at aifoundry.byu.edu/app (the Strategy repo, served here by the /app
@@ -1066,7 +1086,7 @@ export const APP_HOME = "/app"
 export const APP_PROFILE = "/app/profile"
 export const APP_SIGN_OUT = "/app/auth/signout"
 
-export const QUOTE_CTA: NavLink = { label: "Start a project", href: "/quote" }
+export const QUOTE_CTA: NavLink = { label: "Get in touch", href: "/quote" }
 
 /* ────────────────────────────────────────────────────────────
    Roadmap
@@ -1563,15 +1583,15 @@ export const SELF_ASSESSMENT_URL =
 
 export const STUDENTS_EYEBROW = "For students"
 
-export const STUDENTS_HEADING = "Build production software for real organizations, for credit."
+export const STUDENTS_HEADING = "Student tracks"
 
 export const STUDENTS_LEAD =
-  "The AI Foundry is a BYU Marriott studio where students build AI software for real " +
-  "organizations. Here is how to join, what it asks of you, and what you get."
+  "Every student fills out one application and selects a track. " +
+  "Applications for Winter 2027 close December 31."
 
 export const JOIN_EYEBROW = "How to get in"
 
-export const JOIN_HEADING = "Two ways in, one application."
+export const JOIN_HEADING = "How to apply"
 
 /** Scott, 2026-12-09: anyone can test in by completing the full application. Scott, 2026-12-11:
  *  students who took the foundation course skip the case and the exam, and still give a reference. */
@@ -1598,7 +1618,7 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
  */
 export const LEADERSHIP_EYEBROW = "For second-year MBAs"
 
-export const LEADERSHIP_HEADING = "Nine leadership roles."
+export const LEADERSHIP_HEADING = "Leadership roles"
 
 export const LEADERSHIP_LEAD =
   "Second-year MBAs in any track can also apply to lead the Foundry itself. A leadership role " +
@@ -1617,7 +1637,7 @@ export const LEADERSHIP_LEAD_ROLE = {
 
 export const LEADERSHIP_ROLES: { role: string; detail: string }[] = [
   { role: "Partnerships", detail: "Finds organizations that could become clients or internship hosts." },
-  { role: "Operations and Finance", detail: "Engagement letters through paid invoice; the budget and grant payouts." },
+  { role: "Operations and Finance", detail: "Engagement letters, invoices, the budget and grant payouts." },
   { role: "Delivery Quality", detail: "Checks in with each client and runs the client feedback survey." },
   { role: "Member Experience", detail: "Member interviews and surveys, peer feedback, culture and gear." },
   { role: "Alumni Relations", detail: "Alumni, the advisory board, donors, grants and sponsors." },
@@ -1632,7 +1652,7 @@ export const APPLICATION_STEP = {
   points: ["Profiles: GitHub, LinkedIn, resume", "Take-home case, entrance exam and one reference"],
 }
 
-export const TRACK_STEP = { title: "Your track", points: ["Consulting", "Products", "Ventures", "Internships"] }
+export const TRACK_STEP = { title: "Your track", points: ["Consulting", "Internships", "Bring your own", "Ventures", "Products"] }
 
 /** One class period, Tuesday and Thursday, 9:30 to 10:45 AM, the same plan both days (Scott,
  *  2026-12-03; the application's wording). Minutes add to 75. */
@@ -1660,10 +1680,8 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     term: "Winter 2027",
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
-      { label: "Foundry Consulting", value: "STRAT 490R-005 and MBA 693R-023, 6 credits: MBAs and undergraduates take both sections" },
-      { label: "Foundry Products", value: "STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs), 3 credits" },
-      { label: "Foundry Ventures", value: "STRAT 477R, 3 credits" },
-      { label: "Foundry Internships", value: "STRAT 477R, 3 credits for 10 hours a week; for 20 hours a week and 6 credits, also STRAT 490R-005 (undergraduates) or MBA 693R-023 (MBAs)" },
+      { label: "Consulting and internships", value: "STRAT 477R, 3 credits, and MBA 693R, 3 credits" },
+      { label: "Other tracks", value: "STRAT 477R, 3 credits" },
       { label: "Leadership roles (MBAs)", value: "STRAT 490R-003 Strategy Leadership Lab, 1.5 credits; MBA section being added" },
       { label: "Lecture series (optional)", value: "MSB 342" },
     ],
@@ -1690,11 +1708,11 @@ export const APPLY_URL = "/app/apply"
 
 export const TRACKS_EYEBROW = "Winter 2027"
 
-export const TRACKS_HEADING = "Four tracks, two lanes in each."
+export const TRACKS_HEADING = "Tracks"
 
 export const TRACKS_LEAD =
-  "Second-year MBAs and undergraduate juniors and seniors apply through one application. " +
-  "Pick a track; your program decides your role in it. Applications close December 31."
+  "Open to second-year MBAs and undergraduate juniors and seniors. Every track meets in class " +
+  "and works in two-week sprints."
 
 export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and seniors" } as const
 
@@ -1741,7 +1759,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     slug: "internships",
     name: "Foundry Internships",
     load: "3 or 6 credits · 10 or 20 hours a week",
-    blurb: "Product work at a company, mentored by Craig Clawson.",
+    blurb: "Product work at a company, with a faculty mentor.",
     team: ["any"],
     partner: { label: "A host company", icon: "company", verb: "works at" },
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
@@ -1917,7 +1935,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     ],
   },
   internships: {
-    line: "Product work at a company, mentored by Craig Clawson.",
+    line: "Product work at a company, with a faculty mentor.",
     courses:
       "STRAT 477R, 3 credits for 10 hours a week. For 20 hours a week and 6 credits, also enroll in " +
       "the Foundry section: STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs. Internships " +
@@ -2060,3 +2078,406 @@ export const HANDBOOK_LINKS: NavLink[] = [
 ]
 
 export const ALUMNI_LINE = "Graduated, or mentoring builders?"
+
+/* ────────────────────────────────────────────────────────────
+   /students track cards (redesign 2026-12-17, BUILD-NOTES §5 "Student tracks")
+
+   One set of five cards. No pay groups, wages, paid or unpaid labels, or seat markers. The
+   unpaid internship has no card and no page, only the line under the cards.
+   ──────────────────────────────────────────────────────────── */
+
+export type StudentTrack = {
+  name: string
+  icon: string
+  load: string
+  line: string
+  rows: { k: string; v: string }[]
+  more: string
+  href: string
+}
+
+export const STUDENT_TRACKS: StudentTrack[] = [
+  {
+    name: "Foundry Consulting",
+    icon: "group",
+    load: "6 credits · 20 hours a week",
+    line: "Client work on a team of two.",
+    rows: [
+      { k: "Second-year MBA", v: "Senior Product Manager (External)" },
+      { k: "Undergraduate", v: "Forward Deployed Engineer" },
+      { k: "Direction", v: "Foundry faculty" },
+    ],
+    more: "About Foundry Consulting",
+    href: "/students/consulting",
+  },
+  {
+    name: "Foundry internships",
+    icon: "enterprise",
+    load: "6 credits · 20 hours a week",
+    line: "Work on a client\u2019s priorities.",
+    rows: [
+      { k: "Direction", v: "A mentor the client names" },
+      { k: "Supervision", v: "Foundry faculty" },
+    ],
+    more: "About Foundry internships",
+    href: "/students/internships",
+  },
+  {
+    name: "Bring your own internship",
+    icon: "portfolio",
+    load: "3 credits · 10 hours a week",
+    line: "Credit for an internship you already have.",
+    rows: [{ k: "Direction", v: "Your employer\u2019s supervisor" }],
+    more: "About bringing your own",
+    href: "/students/bring-your-own",
+  },
+  {
+    name: "Foundry Ventures",
+    icon: "rocket",
+    load: "3 credits · 10 hours a week",
+    line: "Work on your own company.",
+    rows: [{ k: "Mentor", v: "A faculty mentor reviews each sprint" }],
+    more: "About Foundry Ventures",
+    href: "/students/ventures",
+  },
+  {
+    name: "Foundry Products",
+    icon: "cube",
+    load: "3 credits · 10 hours a week",
+    line: "Work on a Foundry product on a team of three.",
+    rows: [{ k: "Direction", v: "Foundry faculty" }],
+    more: "About Foundry Products",
+    href: "/students/products",
+  },
+]
+
+export const UNPAID_INTERNSHIP_LINE =
+  "Foundry unpaid internship: 3 credits, 10 hours a week, at a host organization the Foundry finds."
+
+export const APPLY_BLOCK = {
+  line: "Every student fills out one application and selects a track.",
+  caption: "Grading is the same on every track: peer, faculty and client feedback.",
+}
+
+/* ────────────────────────────────────────────────────────────
+   Foundry Leadership: the faculty (redesign 2026-12-17, BUILD-NOTES §4)
+
+   The single source for the three faculty everywhere they appear: the slim list (home band,
+   /clients hero) and the full cards (/clients/consulting, /about#team). Faculty are
+   interchangeable: no copy assigns one of them to one track. Murff's degree is BA, Economics,
+   BYU (Scott, 2026-12-17).
+   ──────────────────────────────────────────────────────────── */
+
+export type FacultyLine = { org: string; title: string }
+
+export type FacultyMember = {
+  name: string
+  /** The line under the name. */
+  title: string
+  photo: string
+  /** Slim list: the employer line, then the education line. */
+  employer: string
+  education: string
+  /** Full card blocks. */
+  current?: string[]
+  experience: FacultyLine[]
+  degrees: FacultyLine[]
+  links?: NavLink[]
+}
+
+export const FACULTY_MEMBERS: FacultyMember[] = [
+  {
+    name: "Scott Murff",
+    title: "Faculty Director, AI Foundry",
+    photo: "/team/scott-murff.jpg",
+    employer: "McKinsey & Company",
+    education: "MS, Management Science and Engineering, Stanford · BA, Economics, BYU",
+    current: [
+      "Associate Teaching Professor of Strategy, BYU Marriott School of Business",
+      "Director, Strategic Management Program",
+    ],
+    experience: [
+      { org: "McKinsey & Company", title: "Principal Product Manager and Engagement Manager" },
+      { org: "Zions Bancorporation", title: "Led quantitative forecasting of balance sheets and income statements" },
+      { org: "Office of the Comptroller of the Currency", title: "Research Analyst" },
+    ],
+    degrees: [
+      { org: "Stanford University", title: "MS, Management Science and Engineering" },
+      { org: "Brigham Young University", title: "BA, Economics" },
+    ],
+    links: [
+      { href: "https://marriott.byu.edu/directory/details?id=14373", label: "BYU Marriott directory" },
+      { href: "https://www.linkedin.com/in/scottdmurff/", label: "LinkedIn" },
+    ],
+  },
+  {
+    name: "Scott Toborg",
+    title: "Faculty Advisor, AI Foundry",
+    photo: "/team/scott-toborg.jpg",
+    employer: "AT&T",
+    education: "PhD, Computer Engineering, USC · MS, Computer Science, BYU · BS, BYU",
+    current: [
+      "Adjunct Professor of Computer Science and Business Strategy, BYU",
+      "Co-leads the BYU Computer Science AI Capstone Program",
+    ],
+    experience: [
+      { org: "AT&T", title: "Principal, Advanced Marketing Analytics; Senior Program Manager (2011 to 2018)" },
+      { org: "Nu Skin", title: "Vice President, Global Data Science and Analytics" },
+      { org: "Teradata", title: "Head of Data Science and Advanced Analytics Products; Principal Data Scientist" },
+      { org: "Control4", title: "Vice President, Products" },
+      { org: "Strata8 Networks", title: "Senior Vice President, Service Delivery Systems" },
+    ],
+    degrees: [
+      { org: "University of Southern California", title: "PhD, Computer Engineering" },
+      { org: "Brigham Young University", title: "MS, Computer Science" },
+      { org: "Brigham Young University", title: "BS" },
+    ],
+  },
+  {
+    name: "Craig Clawson",
+    title: "Faculty Advisor, AI Foundry",
+    photo: "/team/craig-clawson.jpg",
+    employer: "NVIDIA",
+    education: "PhD, Business Economics, Chicago Booth · MBA, Chicago Booth · BA, Economics, University of Utah",
+    experience: [
+      { org: "NVIDIA", title: "Director, Deep Learning Institute (2019 to 2026)" },
+      { org: "Jack Welch Management Institute", title: "Dean" },
+      { org: "Duke Corporate Education", title: "Managing Director" },
+      { org: "BrainStorm", title: "Director of Product Development" },
+      { org: "Chicago Booth Executive MBA", title: "Adjunct faculty" },
+    ],
+    degrees: [
+      { org: "University of Chicago Booth School of Business", title: "PhD, Business Economics" },
+      { org: "University of Chicago Booth School of Business", title: "MBA" },
+      { org: "University of Utah", title: "BA, Economics" },
+    ],
+  },
+]
+
+export const LEADERSHIP_LABEL = "Foundry Leadership"
+
+export const LEADERSHIP_LINE = "Scott Murff, Scott Toborg and Craig Clawson advise every engagement."
+
+/* ────────────────────────────────────────────────────────────
+   For clients: /clients, /clients/consulting, /clients/internships, /data
+   (redesign 2026-12-17, BUILD-NOTES §5). Copy is verbatim from the approved mockups.
+
+   Public client pages carry no fees, billing, employer, agreement, quote, signing, deletion
+   timing, student pay or grade wording, and nothing about regulated data: those live in the
+   offline client guide sent after a first call. Term wording everywhere: 13 weeks, one semester.
+   ──────────────────────────────────────────────────────────── */
+
+export const TERM = "13 weeks, one semester"
+
+/** Who is on a Foundry team, drawn as avatars: royal = faculty, navy = MBA, light = undergraduate or any student. */
+export type TeamSeat = { kind: "fac" | "mba" | "ug" | "any" | "more"; label: string }
+
+export const CONSULTING_TEAM: { label: string; seats: TeamSeat[] } = {
+  label: "Foundry team: a faculty advisor, one MBA and one undergraduate.",
+  seats: [
+    { kind: "fac", label: "Faculty advisor" },
+    { kind: "mba", label: "MBA" },
+    { kind: "ug", label: "Undergraduate" },
+  ],
+}
+
+export const INTERNSHIP_TEAM: { label: string; seats: TeamSeat[] } = {
+  label: "Foundry team: one or more student interns.",
+  seats: [
+    { kind: "any", label: "Student intern" },
+    { kind: "more", label: "One or more" },
+  ],
+}
+
+export type ClientOffer = {
+  name: string
+  line: string
+  href: string
+  team: typeof CONSULTING_TEAM
+  rows: { k: string; v: string }[]
+}
+
+export const CLIENT_OFFERS: ClientOffer[] = [
+  {
+    name: "Foundry Consulting",
+    line: "A faculty-led team scopes and delivers a defined outcome.",
+    href: "/clients/consulting",
+    team: CONSULTING_TEAM,
+    rows: [
+      { k: "Team", v: "Typically one MBA and one undergraduate, with a faculty advisor" },
+      { k: "Deliverables", v: "A defined outcome, scoped with you" },
+      { k: "Direction", v: "Foundry faculty" },
+      { k: "Hours", v: "20 a week per student" },
+      { k: "Term", v: TERM },
+    ],
+  },
+  {
+    name: "Foundry internships",
+    line: "One or more students work on your priorities.",
+    href: "/clients/internships",
+    team: INTERNSHIP_TEAM,
+    rows: [
+      { k: "Team", v: "One or more students" },
+      { k: "Deliverables", v: "Set by you as the work comes" },
+      { k: "Direction", v: "Your named mentor" },
+      { k: "Supervision", v: "Foundry faculty" },
+      { k: "Hours", v: "20 a week per student" },
+      { k: "Term", v: TERM },
+    ],
+  },
+]
+
+/**
+ * The engagement timeline (Timeline component). Columns: 1 is the pre-term column, 2 to 14 are
+ * weeks 1 to 13, 15 is the after-term fork. `row` puts the label above (1) or below (3) the bar;
+ * `end` right-aligns it. `ticks` splits a bar into segments with a mark at each end: 5 two-week
+ * sprints, or 11 weekly check-ins.
+ */
+export type TimelinePhase = {
+  name: string
+  when: string
+  desc: string
+  from: number
+  to: number
+  row: 1 | 3
+  kind?: "pre" | "main"
+  end?: boolean
+  ticks?: number
+  weekly?: boolean
+}
+
+export type TimelineSpec = { label: string; phases: TimelinePhase[]; after: string[] }
+
+export const CONSULTING_TIMELINE: TimelineSpec = {
+  label:
+    "Timeline: scoping before the term, onboarding in week 1, delivery in weeks 2 to 11, ramp down in week 12, " +
+    "handoff in week 13, then a maintenance agreement or an extension.",
+  phases: [
+    { name: "Scoping", when: "Before the term, 1 to 2 weeks", desc: "The outcome, the team and the devices and AI setup.", from: 1, to: 2, row: 1, kind: "pre" },
+    { name: "Onboarding", when: "Week 1", desc: "Access, devices and AI setup. The team meets you.", from: 2, to: 3, row: 3 },
+    { name: "Delivery", when: "Weeks 2 to 11", desc: "Five two-week sprints. Each ends with a demo and your feedback.", from: 3, to: 13, row: 1, kind: "main", ticks: 5 },
+    { name: "Ramp down", when: "Week 12", desc: "Finish, document, test.", from: 13, to: 14, row: 3, end: true },
+    { name: "Handoff", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 1, end: true },
+  ],
+  after: ["Maintenance agreement", "Extension"],
+}
+
+export const INTERNSHIP_TIMELINE: TimelineSpec = {
+  label:
+    "Timeline: matching before the term, onboarding in week 1, work on your priorities in weeks 2 to 12, " +
+    "wrap-up in week 13, then an extension or hiring your intern.",
+  phases: [
+    { name: "Matching", when: "Before the term, 1 to 2 weeks", desc: "The work, your mentor, devices and AI setup. The Foundry selects the students.", from: 1, to: 2, row: 1, kind: "pre" },
+    { name: "Onboarding", when: "Week 1", desc: "Access and setup. The intern meets your team.", from: 2, to: 3, row: 3 },
+    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your mentor, with weekly check-ins.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
+    { name: "Wrap-up", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 3, end: true },
+  ],
+  after: ["Extension", "Hire your intern"],
+}
+
+export const CLIENTS_PAGE = {
+  eyebrow: "For clients",
+  heading: "Ways to work with us",
+  optionsHeading: "Options",
+  howHeading: "How an engagement works",
+  howCaption:
+    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your mentor in place of sprint demos.",
+  dataLine: "How client data and AI accounts are handled:",
+  dataLink: { label: "Data and AI", href: "/data" },
+  startHeading: "Get started",
+  startLead: "Engagements start in January (Winter) or September (Fall).",
+  steps: [
+    { title: "Talk", body: "A conversation with a Foundry faculty member about the work." },
+    { title: "Scope", body: "Consulting or internships, the work, and a devices and AI setup." },
+    { title: "Start", body: "Your team starts in the first week of the semester." },
+  ],
+}
+
+export const CONSULTING_PAGE = {
+  back: { label: "Ways to work with us", href: "/clients" },
+  heading: "Foundry Consulting",
+  lead: "A faculty-led team scopes and delivers a defined outcome.",
+  facts: [
+    { k: "Team", v: "Faculty advisor, one MBA, one undergraduate" },
+    { k: "Hours", v: "20 a week per student" },
+    { k: "Term", v: TERM },
+  ],
+  getHeading: "What you get",
+  get: [
+    "A defined outcome, scoped with you.",
+    "A demo and your feedback at the end of each two-week sprint.",
+    "The work and access, handed over at the end.",
+    "Ownership of the work.",
+    "A faculty supervisor for escalations.",
+  ],
+  teamHeading: "Your team",
+  teamLead: "The Foundry selects the students.",
+  roles: [
+    {
+      who: "BYU faculty",
+      title: "Faculty Engagement Advisor",
+      body: "Owns the client relationship, the scope and the result. Reviews deliverables and joins client calls.",
+    },
+    {
+      who: "Second-year MBA",
+      title: "Senior Product Manager (External)",
+      body: "Your main day-to-day contact. Sets priorities and reviews work before you see it.",
+    },
+    {
+      who: "Undergraduate junior or senior",
+      title: "Forward Deployed Engineer",
+      body: "Builds the work, talks with you and presents their own work.",
+    },
+  ],
+  howHeading: "How a project works",
+  otherLabel: "Other option",
+  other: { label: "Foundry internships", href: "/clients/internships" },
+}
+
+export const INTERNSHIPS_PAGE = {
+  heading: "Foundry internships",
+  lead: "One or more students work on your priorities.",
+  internHeading: "The intern",
+  intern: [
+    { k: "Hours", v: "20 a week" },
+    { k: "Term", v: TERM },
+    { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
+    { k: "Direction", v: "Your named mentor" },
+    { k: "Supervision", v: "Scott Murff, Scott Toborg or Craig Clawson" },
+  ],
+  respHeading: "Responsibilities",
+  youProvide: [
+    "A mentor who meets the intern every week",
+    "Tool access and a work plan in the first week",
+    "The work, set as it comes",
+    "Feedback at each sprint demo",
+    "A devices and AI setup",
+  ],
+  foundryProvides: [
+    "Student selection",
+    "A faculty supervisor for every intern",
+    "Class and two-week sprints for every intern",
+  ],
+  howHeading: "How an internship works",
+  startHeading: "Get started",
+  startLead: "Internships start in January (Winter) or September (Fall).",
+}
+
+export const DATA_PAGE = {
+  heading: "Data and AI",
+  lead: "How Foundry teams handle your data and which AI accounts they use.",
+  everyHeading: "In every setup",
+  setupsHeading: "Three setups",
+  setupsLead: "Foundry teams work within your IT setup, in one of three ways.",
+  setups: ["Foundry AI accounts", "Your AI accounts", "Your devices and AI accounts"],
+  rows: [
+    { k: "Device", v: ["Student\u2019s own laptop", "Student\u2019s own laptop", "Client-issued laptop"] },
+    { k: "AI accounts", v: ["Foundry Claude Team plan and CES GPT", "Your AI subscription", "Your AI subscription"] },
+    { k: "Who administers the AI accounts", v: ["The Foundry", "You", "You"] },
+    { k: "Model training", v: ["None on the Foundry\u2019s Claude Team plan", "Your account settings", "Your account settings"] },
+    { k: "Who controls access to AI accounts", v: ["The Foundry", "You", "You"] },
+    { k: "Your data on students\u2019 own devices", v: ["Yes", "Yes", "No"] },
+  ],
+  closing: "Engagement-specific terms are in the client guide we send after a first conversation.",
+  commercialTerms: "https://www.anthropic.com/legal/commercial-terms",
+}

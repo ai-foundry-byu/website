@@ -29,14 +29,14 @@ const AA_LARGE = 3
  * step with the LADDER comment in globals.css.
  */
 const APCA_LEDGER = [
-  ["text-primary", "surface-default", 99.6],
+  ["text-primary", "surface-default", 104.3],
   ["text-accent", "surface-default", 91.0],
-  ["text-meta", "surface-default", 76.8],
+  ["text-meta", "surface-default", 86.3],
   ["text-muted", "surface-default", 86.1],
   ["text-on-inverse", "surface-inverse", -102.8],
   ["text-on-dark-body", "surface-inverse", -77.8],
   ["text-on-dark-soft", "surface-inverse", -84.7],
-  ["text-primary", "surface-recessed", 94.6],
+  ["text-primary", "surface-recessed", 98.8],
   ["text-accent", "surface-recessed", 86.0],
   ["text-on-accent", "surface-accent", -95.4],
   ["text-accent", "surface-inverse", 0.0],

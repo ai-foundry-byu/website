@@ -1,4 +1,4 @@
-/* Rail-62 all-caps label. tone: accent (royal), meta (slate), on-dark.
+/* All-caps label. tone: accent (royal), meta (slate), on-dark.
    Port of design_handoff .../display/Eyebrow.jsx. */
 const COLORS: Record<string, string> = {
   accent: "var(--accent)",
@@ -19,13 +19,11 @@ export function Eyebrow({
     <span
       style={{
         fontFamily: "var(--font-display)",
-        /* Runout: the kit's label, Archivo at full width with open
-           tracking, in place of the condensed Rail 62. */
+        /* Type option B (2026-12-17): Plex Sans 600, 12.5px, uppercase, 0.06em. */
         fontWeight: 600,
-        fontStretch: "125%",
-        fontSize: "var(--size-eyebrow)",
+        fontSize: "12.5px",
         textTransform: "uppercase",
-        letterSpacing: "0.14em",
+        letterSpacing: "0.06em",
         lineHeight: 1.2,
         color: COLORS[tone] || COLORS.accent,
         display: "inline-block",

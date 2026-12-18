@@ -81,21 +81,27 @@
      scripts/check-contrast.mjs; body text wants |Lc| >= 75,
      fluent non-body >= 60, large display >= 45):
 
-       navy    on white      13.56:1 |  99.6   any text
+       navy    on white      13.56:1 |  99.6   headings, any text
+       ink #1a1a1a on white  17.4:1  | 104.3   body text (type B, text-primary)
+       grey #4a5563 on white  7.5:1  |  86.3   secondary text (type B, text-meta)
        royal   on white       9.50:1 |  91.0   any text (clears APCA body)
-       navy/70 on white        5.4:1 |  76.8   secondary text, any size
+       navy/70 on white        5.4:1 |  76.8   retired secondary ink (was text-meta)
        slate   on white       7.49:1 |  86.1   metadata (v3 Slate #4a5663)
        white     on navy     13.56:1 | -102.8  headings, buttons, labels
        white/82  on navy       9.5:1 |  -77.8  body-length text on navy
        mist      on navy     10.57:1 |  -84.7  metadata / nav links on navy (v3 Mist)
        navy  on recessed     12.63:1 |  94.6   text on the navy/4 surface
+       ink   on recessed             |  98.8   body text on the recessed surface
        royal on recessed      8.85:1 |  86.0   links on the navy/4 surface
        white on royal         9.50:1 | -95.4   button ink
        royal on navy          1.43:1 |   0.0   NEVER — APCA scores it zero */
 
   /* text inks (true alpha) */
-  --text-primary: var(--navy);
-  --text-meta: rgba(0, 46, 93, 0.7); /* navy/70 — secondary text, AA any size */
+  /* Type option B (approved 2026-12-17): ink body text, a neutral grey for
+     secondary text. Headings, links and accents stay navy and royal.
+     #1a1a1a on white 17.4:1; #4a5563 on white 7.5:1 (AA any size). */
+  --text-primary: #1a1a1a;
+  --text-meta: #4a5563;
 
   /* on-dark text (baked solids) */
   --text-on-dark: var(--white); /* headings, buttons, short labels only */
@@ -143,12 +149,16 @@
      The families arrive via next/font in layout.tsx; the
      --font-archivo / --font-plex-* variables it defines
      already carry fallback stacks. */
-  --font-display: var(--font-archivo), "Archivo", sans-serif;
+  /* Type option B (approved 2026-12-17): IBM Plex Sans everywhere. Display
+     was Archivo Expanded and mono was IBM Plex Mono; there is no monospace
+     anywhere now. The AI FOUNDRY wordmark is drawn as paths (AFBuild), so it
+     keeps its Archivo letterforms. Headings are Plex 600 at normal width. */
+  --font-display: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
   --font-body: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
-  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  --font-mono: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
 
-  --w-cast: 125%;
-  --w-plate: 112.5%; /* Runout: the kit's h2 width (was 100) */
+  --w-cast: 100%;
+  --w-plate: 100%;
   --w-rail: 62%;
 
   --size-hero: 64px;
@@ -156,7 +166,7 @@
   --size-h2: 30px;
   --size-h3: 20px;
   --size-h4: 17px;
-  --size-body: 17px;
+  --size-body: 18px;
   --size-ui: 14px;
   --size-caption: 13px;
   --size-eyebrow: 12px;
@@ -336,7 +346,7 @@ html {
     font-family: var(--font-body);
     font-size: var(--size-body);
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -372,19 +382,20 @@ html {
 
   h1 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-stretch: var(--w-plate);
     font-size: var(--size-h1);
-    letter-spacing: -0.005em;
+    letter-spacing: normal;
     line-height: 1.05;
   }
 
   h2 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-stretch: var(--w-plate);
     font-size: var(--size-h2);
     line-height: 1.15;
+    color: var(--navy);
   }
 
   /* The cast line: Archivo above 24px, Plex at 24px and below.
@@ -395,6 +406,7 @@ html {
     font-weight: 600;
     font-size: var(--size-h3);
     line-height: 1.3;
+    color: var(--navy);
   }
 
   h4 {
@@ -1797,4 +1809,770 @@ html[data-af-vt] header.sticky::before {
 @media (max-width: 719px) {
   .timeline { display: none; }
   .timeline-steps { display: block; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPE OPTION B (approved 2026-12-17; .mockups/site-2026-12/_type-b.css)
+   The tokens above carry most of it: one family (IBM Plex Sans), headings
+   at 600 and normal width, ink body text, grey secondary text. These rules
+   finish the job on markup that sets its type inline (many pages pass
+   fontWeight 700, letter-spacing and display widths in style props, which
+   only !important can override). Scoped to <main> and the labels; the
+   AI FOUNDRY wordmark is SVG paths and is untouched.
+   ═══════════════════════════════════════════════════════════ */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+main h2,
+main h3:not(.af-head-dark) {
+  color: var(--navy);
+}
+/* Body copy: 18px, 1.6, ink. Captions stay smaller and grey. */
+main p:not(.caption):not(.lanes__load):not(.lanes__term),
+main li,
+main .role__body,
+main .lane-card__line {
+  font-size: 18px !important;
+  line-height: 1.6 !important;
+  color: var(--text-primary);
+}
+main .caption,
+main p.caption {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: var(--text-meta) !important;
+}
+main .lane-card__role,
+main .lane-facts__v {
+  color: var(--text-primary);
+  font-size: 16px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+main .af-page-hero .lane-facts__v {
+  color: #fff;
+}
+/* Labels, eyebrows, metadata and buttons: Plex 12.5px, uppercase, 0.06em, 600. */
+.lanes__load,
+.lanes__term,
+.lane-facts__k,
+.role__who,
+.lane-card__who,
+.ds-btn {
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 600 !important;
+}
+.lane-card__who,
+.role__who,
+.lanes__load {
+  color: var(--text-meta) !important;
+}
+.lane-card__who {
+  padding-right: 10px;
+  font-size: 11.5px !important;
+}
+@media (max-width: 600px) {
+  .lane-card__who {
+    font-size: 10.5px !important;
+    letter-spacing: 0.03em !important;
+  }
+}
+a.link-draw,
+.lane-card__more {
+  color: var(--royal);
+}
+/* Dark grounds keep light text. */
+main [data-ground="navy"] p,
+main [data-ground="navy"] li,
+main .af-band p,
+main .af-band li,
+main .af-hero-lead,
+main .af-page-hero p {
+  color: var(--text-on-dark-body) !important;
+}
+main [data-ground="navy"] h2,
+main .af-band h2,
+main .af-close h2,
+main .af-close-purpose {
+  color: #fff !important;
+}
+main .students-hero__shapes p,
+main .students-hero__shapes li {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+main .period p,
+main .period span,
+main figure.period * {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SITE REDESIGN 2026-12-17 (.mockups/site-2026-12, BUILD-NOTES.md)
+   Built from the mockups' mk- classes: faculty lists and cards, the team
+   visual, the engagement timeline, numbered steps, the setups table and the
+   track icon.
+   ═══════════════════════════════════════════════════════════ */
+
+/* Faculty portraits: mono with a navy tint at rest, color on hover (as TeamCard). */
+.af-portrait {
+  position: relative;
+  display: inline-block;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  background: var(--navy);
+  box-shadow: 0 0 0 1px var(--border-hairline);
+}
+.af-portrait img,
+.af-fac-card__img img {
+  filter: grayscale(100%);
+  transition: filter var(--dur-base) var(--ease-stamp);
+}
+.af-tint {
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  mix-blend-mode: color;
+  opacity: 0.45;
+  transition: opacity var(--dur-base) var(--ease-stamp);
+  pointer-events: none;
+}
+.af-face:hover .af-portrait img,
+.af-fac-card:hover .af-fac-card__img img {
+  filter: none;
+}
+.af-face:hover .af-tint,
+.af-fac-card:hover .af-tint {
+  opacity: 0;
+}
+
+/* The slim faculty list (home band, /clients hero). */
+.af-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: flex-start;
+}
+.af-face {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.af-face__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+}
+.af-face__role {
+  font-size: var(--size-caption);
+  color: var(--text-meta);
+  line-height: 1.35;
+}
+.af-face__cred {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-meta);
+  max-width: 36ch;
+}
+.af-faces--dark {
+  flex-direction: column;
+  gap: 16px;
+}
+.af-faces--dark .af-face__name {
+  color: #fff;
+}
+.af-faces--dark .af-face__role {
+  color: var(--af-mist);
+}
+.af-faces--dark .af-face__cred {
+  color: #c9d3df; /* 9.6:1 on navy */
+}
+.af-faces--dark .af-portrait {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.af-lead-band {
+  padding: 36px 24px;
+  background: var(--surface-recessed);
+  border-top: 1px solid var(--border-hairline);
+}
+.af-lead-band__inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Full faculty cards (/clients/consulting, /about#team). */
+.af-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 899px) {
+  .af-team-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.af-fac-card {
+  border: 1px solid var(--border-hairline);
+  background: #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.af-fac-card__img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+.af-fac-card__body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.af-fac-card__name {
+  font-family: var(--font-body);
+  font-size: var(--size-h4);
+  margin: 0;
+}
+.af-fac-block {
+  margin-top: 12px;
+}
+.af-fac-label {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-meta);
+  margin: 0 0 6px;
+}
+main ul.af-fac-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+main ul.af-fac-list li {
+  font-size: 14.5px !important;
+  line-height: 1.45 !important;
+  color: var(--text-primary);
+}
+.af-fac-list strong {
+  display: block;
+  font-weight: 600;
+}
+.af-fac-list span {
+  display: block;
+}
+
+/* The team visual: who is on a Foundry team, as avatars. */
+.af-tv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 4px;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--border-hairline);
+}
+.af-tv--bare {
+  border-top: 0;
+  margin: 0;
+  padding: 0;
+}
+.af-tv__k {
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-meta);
+}
+.af-tv__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  align-items: flex-start;
+}
+.af-tv__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.af-tv__lab {
+  font-size: 13.5px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.af-av {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.af-av--fac {
+  background: var(--royal);
+  color: #fff;
+}
+.af-av--mba {
+  background: var(--navy);
+  color: #fff;
+}
+.af-av--ug,
+.af-av--any {
+  background: #e6ecf6;
+  color: var(--royal);
+}
+.af-av--more {
+  background: #fff;
+  color: var(--text-meta);
+  border: 1px dashed var(--border-strong);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* The engagement timeline: weeks 1 to 13 to scale, a dashed pre-term column and
+   an after-term fork. Desktop horizontal, a vertical list at 760px and below. */
+.af-tl__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.af-tl__name {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 14px;
+}
+.af-tl__when {
+  color: var(--royal);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.af-tl__desc {
+  color: var(--text-primary);
+}
+.af-tl__forklab {
+  font-size: 12px;
+  color: var(--text-meta);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.af-tl__opt {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 2px;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: var(--navy);
+  background: #fff;
+  white-space: nowrap;
+}
+main .af-tl__grid li {
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+@media (min-width: 761px) {
+  .af-tl__grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(13, minmax(0, 1fr)) 3fr;
+    grid-template-rows: auto 22px auto auto;
+    column-gap: 3px;
+    row-gap: 8px;
+  }
+  .af-tl__ph {
+    display: contents;
+  }
+  .af-tl__bar {
+    height: 22px;
+    background: var(--navy);
+    border-radius: 2px;
+    position: relative;
+    grid-row: 2;
+  }
+  .af-tl__ph--pre .af-tl__bar {
+    background: transparent;
+    border: 1.5px dashed var(--border-strong);
+  }
+  .af-tl__ph--main .af-tl__bar {
+    background: var(--royal);
+  }
+  .af-tl__segs {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  .af-tl__seg {
+    border-right: 2px solid #fff;
+    position: relative;
+  }
+  .af-tl__seg:last-child {
+    border-right: 0;
+  }
+  .af-tl__seg::after {
+    content: "";
+    position: absolute;
+    right: -5px;
+    top: -6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid #fff;
+  }
+  .af-tl__seg:last-child::after {
+    right: -4px;
+  }
+  .af-tl__seg--wk::after {
+    width: 5px;
+    height: 5px;
+    top: -4px;
+    right: -3.5px;
+  }
+  .af-tl__lab {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 190px;
+  }
+  .af-tl__lab--end {
+    justify-self: end;
+    text-align: right;
+  }
+  .af-tl__ph--main .af-tl__lab {
+    width: auto;
+    max-width: 420px;
+  }
+  .af-tl__fork {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    padding-left: 18px;
+    position: relative;
+    grid-column: 15 / 16;
+    grid-row: 1 / 4;
+  }
+  .af-tl__fork::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 10px;
+    border-top: 1.5px dashed var(--border-strong);
+  }
+  .af-tl__axis {
+    display: contents;
+  }
+  .af-tl__axis span {
+    grid-row: 4;
+    font-size: 11.5px !important;
+    color: var(--text-meta);
+    text-align: center;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 4px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  .af-tl__grid {
+    border-left: 2px solid var(--navy);
+    margin-left: 6px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .af-tl__ph {
+    position: relative;
+    display: block;
+  }
+  .af-tl__ph::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--navy);
+    border: 2px solid #fff;
+  }
+  .af-tl__ph--pre::before,
+  .af-tl__ph--after::before {
+    background: #fff;
+    border: 2px dashed var(--border-strong);
+  }
+  .af-tl__ph--main::before {
+    background: var(--royal);
+  }
+  .af-tl__bar,
+  .af-tl__axis {
+    display: none;
+  }
+  .af-tl__lab {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  main .af-tl__grid li {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+  .af-tl__fork {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+}
+
+/* Numbered steps (/clients Get started). */
+.af-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+}
+@media (max-width: 759px) {
+  .af-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.af-step {
+  border-top: 2px solid var(--navy);
+  padding: 14px 0 6px;
+}
+.af-step__n {
+  font-size: 13px;
+  color: var(--text-meta);
+}
+.af-step__t {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--navy);
+  margin: 4px 0 6px;
+}
+main .af-step__b {
+  margin: 0;
+}
+
+/* Plain hairline list (What you get, Responsibilities, In every setup). */
+.af-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.af-list li {
+  border-top: 1px solid var(--border-hairline);
+  padding: 11px 0;
+}
+
+/* /data: the three setups, a table on wide screens and one card per setup on phones. */
+.af-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.af-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  line-height: 1.4;
+}
+.af-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+  padding: 8px 16px 8px 0;
+  border-bottom: 1px solid var(--border-strong);
+  vertical-align: bottom;
+}
+.af-table th span {
+  display: block;
+  font-size: 11px;
+}
+.af-table td {
+  text-align: left;
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  font-size: 16px;
+  vertical-align: top;
+}
+.af-table td:first-child {
+  color: var(--text-meta);
+}
+.af-setups {
+  display: none;
+}
+.af-setup {
+  background: #fff;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin: 0 0 12px;
+}
+.af-setup__n {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+.af-setup__t {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 17px;
+  margin: 2px 0 8px;
+}
+@media (max-width: 760px) {
+  .af-setups-table {
+    display: none;
+  }
+  .af-setups {
+    display: block;
+  }
+}
+
+/* /students track cards: three columns, a 32px Carbon icon in a rounded square. */
+.lane-cards.af-cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 899px) {
+  .lane-cards.af-cols3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.af-trk-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  background: #eef1f5;
+  color: var(--navy);
+  margin: 0 0 12px;
+}
+
+/* Home hero: three equal doors and the faculty line under the shapes. */
+.af-hero .af-doors--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 980px;
+  align-items: stretch;
+}
+.af-hero .af-doors--3 .af-door {
+  padding: 18px 48px 18px 20px;
+}
+main .af-hero-fac {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  text-align: center;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: var(--text-on-dark-body);
+}
+@media (max-width: 760px) {
+  .af-hero .af-doors--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  main .af-hero-fac {
+    font-size: 15px !important;
+    padding: 0 4px;
+  }
+}
+
+/* Header menus: an Overview item first, then items with a one-line subline. */
+.af-menu {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 12px;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 288px;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+}
+.af-menu::before {
+  /* a hover bridge across the 12px gap, so the panel stays open on the way down */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+.af-menu__ov {
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+}
+.af-menu__a {
+  display: block;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--size-ui);
+  line-height: 1.4;
+  color: var(--navy);
+}
+.af-menu__a:hover,
+.af-menu__a:focus-visible {
+  background: var(--fill-selected);
+  color: var(--navy);
+}
+.af-menu__a--ic {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  column-gap: 10px;
+  align-items: start;
+}
+.af-menu__ic {
+  color: var(--navy);
+  grid-row: 1 / 3;
+  padding-top: 1px;
+}
+.af-menu__grp {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+  margin-bottom: 2px;
+}
+.af-menu__sub {
+  display: block;
+  font-weight: 400;
+  font-size: var(--size-caption);
+  color: var(--text-meta);
+  margin-top: 2px;
 }

@@ -1,26 +1,28 @@
 import Image from "next/image"
 import Link from "next/link"
 import { AFBuild } from "@/components/AFBuild"
-import { LINKEDIN_LINK, NAV_ALL, PROGRAM, QUOTE_CTA, ROADMAP_LINK, SCHOOL_FULL, SPONSOR_LABEL, SPONSORS, UPDATE_LINK } from "@/lib/content"
+import { LINKEDIN_LINK, NAV_ALL, PROGRAM, QUOTE_CTA, SCHOOL_FULL, SPONSOR_LABEL, SPONSORS } from "@/lib/content"
 
 /**
  * Footer. Port of design_handoff .../navigation/Footer.jsx onto the repo's
  * nav content. Navy ground, so text runs Plex 300 (the on-dark optical
  * fix) and soft text is white at 75%. Royal never appears as text here.
- * The roadmap link stays footer-only; see the note on ROADMAP_LINK.
+ * Since the redesign (2026-12-17) Roadmap and the monthly update are off the footer (both
+ * pages still exist) and Data and AI follows Legal.
  */
 /**
- * Legal sits last, after the roadmap. It is the only footer entry that is not a
+ * Legal sits near the end. It is the only footer entry that is not a
  * destination anyone browses to on purpose: it is there because a privacy
  * notice nobody can find is not a notice, and because external verification
  * flows look for exactly this link in exactly this place. BYU's own footers
  * (byu.edu, marriott.byu.edu) carry the same one link and nothing else.
  */
 const LEGAL_LINK = { label: "Legal", href: "/legal" }
+const DATA_LINK = { label: "Data and AI", href: "/data" }
 
 const SPONSOR = SPONSORS[0]
 
-const FOOTER_LINKS = [...NAV_ALL, QUOTE_CTA, ROADMAP_LINK, UPDATE_LINK, LEGAL_LINK]
+const FOOTER_LINKS = [...NAV_ALL, QUOTE_CTA, LEGAL_LINK, DATA_LINK]
 
 export function SiteFooter() {
   return (

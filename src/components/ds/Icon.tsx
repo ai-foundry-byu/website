@@ -1,10 +1,18 @@
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Checkmark,
   Close,
+  Cube,
+  DocumentAdd,
+  Enterprise,
+  Group,
   Launch,
   Menu,
+  Portfolio,
+  Rocket,
+  User,
   Warning,
   type CarbonIconType,
 } from "@carbon/icons-react"
@@ -20,6 +28,7 @@ import {
  * stay unicode: + (values expand), · (carousel separator). No emoji, ever.
  */
 const ICONS: Record<string, CarbonIconType> = {
+  "arrow--left": ArrowLeft,
   "arrow--right": ArrowRight,
   "arrow--up-right": ArrowUpRight,
   checkmark: Checkmark,
@@ -27,6 +36,14 @@ const ICONS: Record<string, CarbonIconType> = {
   launch: Launch,
   menu: Menu,
   warning: Warning,
+  /* the student tracks (header menu and /students cards, 2026-12-17) */
+  group: Group,
+  enterprise: Enterprise,
+  portfolio: Portfolio,
+  rocket: Rocket,
+  cube: Cube,
+  "document--add": DocumentAdd,
+  user: User,
 }
 
 export function Icon({

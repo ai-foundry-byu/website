@@ -3,21 +3,23 @@ import type { Metadata } from "next"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { Eyebrow } from "@/components/ds/Eyebrow"
-import { Icon } from "@/components/ds/Icon"
 import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
 import { TeamCard } from "@/components/ds/TeamCard"
+import { FacultyCards } from "@/components/Faculty"
+import { SectionHeader } from "@/components/ds/SectionHeader"
 import { ValueRow } from "@/components/ds/ValueRow"
 import {
   ABOUT_EYEBROW,
   ABOUT_HEADING,
-  BUILDERS_DETAIL,
+  ABOUT_LEAD,
   BUILDERS_EYEBROW,
   CULTURE_DOUBLE_CLICK_LEAD,
   CULTURE_EYEBROW,
   CULTURE_LEAD,
   CULTURE_PRACTICES,
   CULTURE_PRINCIPLES,
-  FACULTY,
+  LEADERSHIP_LABEL,
+  LEADERSHIP_LINE,
   SCHOOL_FULL,
   SPONSOR_LABEL,
   SPONSOR_NAMES,
@@ -37,8 +39,8 @@ export const metadata: Metadata = {
 }
 
 /**
- * About, rebuilt to design_handoff .../ui_kits/about: intro, the faculty
- * advisor in a hairline card, the team as compact photo cards (headshots
+ * About, rebuilt to design_handoff .../ui_kits/about: intro, Foundry
+ * Leadership as three full faculty cards (redesign 2026-12-17), the team as compact photo cards (headshots
  * rest in navy-tinted monochrome, full color on hover), then culture as
  * expanding rows with credits.
  *
@@ -76,62 +78,23 @@ export default function AboutPage() {
               {ABOUT_HEADING}
             </h1>
             <p style={{ fontSize: "var(--size-body)", lineHeight: 1.55, color: "var(--text-on-dark-body)", maxWidth: "60ch", margin: "16px 0 0" }}>
-              {BUILDERS_DETAIL}
+              {ABOUT_LEAD}
             </p>
           </Reveal>
         </section>
 
-        <section style={{ padding: "48px 24px 40px" }}>
-          <Reveal
-            style={{
-              maxWidth: "var(--container)",
-              margin: "0 auto",
-              border: "1px solid var(--border-hairline)",
-              padding: "28px",
-              display: "flex",
-              gap: "24px",
-              alignItems: "center",
-              flexWrap: "wrap",
-              borderRadius: "var(--radius)",
-            }}
-          >
-            <div style={{ flex: "1 1 380px" }}>
-              <h2 className="sr-only">{FACULTY.role}</h2>
-              <Eyebrow tone="meta">{FACULTY.role}</Eyebrow>
-              <h3 style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: "var(--size-h3)", margin: "8px 0 4px" }}>
-                {FACULTY.name}
-              </h3>
-              <p style={{ fontFamily: "var(--font-body)", fontSize: "15px", lineHeight: 1.55, margin: 0, maxWidth: "66ch" }}>
-                {FACULTY.detail}
-              </p>
-              <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", marginTop: "10px" }}>
-                {FACULTY.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-draw"
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      fontFamily: "var(--font-body)",
-                      fontWeight: 500,
-                      fontSize: "13px",
-                      color: "var(--royal)",
-                      textDecoration: "none",
-                    }}
-                  >
-                    {l.label}{" "}
-                    <span className="arr">
-                      <Icon name="launch" size={14} />
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+        {/* Foundry Leadership (redesign 2026-12-17): the three faculty as full cards, above the
+            student builders. #team is the About menu's "Our team" and the home band's link. */}
+        <section id="team" style={{ padding: "56px 24px 48px" }}>
+          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "24px" }}>
+            <Reveal>
+              <SectionHeader title={LEADERSHIP_LABEL} align="left" />
+              <p style={{ lineHeight: 1.55, color: "var(--text-meta)", margin: "14px 0 0", maxWidth: "70ch" }}>{LEADERSHIP_LINE}</p>
+            </Reveal>
+            <Reveal>
+              <FacultyCards />
+            </Reveal>
+          </div>
         </section>
 
         <section style={{ padding: "0 24px 64px" }}>

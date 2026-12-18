@@ -1,27 +1,16 @@
 import type { Metadata } from "next";
-import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import { RouteTransitions } from "@/components/RouteTransitions";
 import { MotionRoot } from "@/components/motion/MotionPrimitives";
 import "./globals.css";
 import "./af-build.css";
 
 /**
- * The three families of the design system, and no others. Spec:
- * design_handoff_ai_foundry_website/DESIGN_SYSTEM.md.
- *
- * Archivo MUST load with the wdth axis or every width stop (125 Cast /
- * 100 Plate / 62 Rail) silently renders at 100 and the whole display
- * voice collapses. Width is controlled with font-stretch, never
- * font-variation-settings, because the latter overrides font-weight and
- * breaks fallback behavior.
+ * One family since type option B (approved 2026-12-17): IBM Plex Sans for
+ * display, body and labels. Archivo (display) and IBM Plex Mono (code) are
+ * no longer loaded; the AI FOUNDRY wordmark is drawn as SVG paths, so it
+ * keeps its Archivo letterforms without the font. Tokens: globals.css.
  */
-const archivo = Archivo({
-  variable: "--font-archivo",
-  subsets: ["latin"],
-  display: "swap",
-  axes: ["wdth"],
-});
-
 // Not a variable family on Google Fonts, so the weights are enumerated.
 // 300 exists solely for body text on navy grounds (the optical fix).
 const plexSans = IBM_Plex_Sans({
@@ -30,13 +19,6 @@ const plexSans = IBM_Plex_Sans({
   display: "swap",
   weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500"],
 });
 
 const TITLE = "AI Foundry | BYU Marriott School of Business";
@@ -97,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${plexSans.variable} h-full antialiased`}
     >
       {/* RouteTransitions runs internal navigations through
           the View Transitions API; it replaces the curtain experiment here.

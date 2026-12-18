@@ -7,11 +7,11 @@ import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/Moti
 import { QUOTE_FOLLOW, QUOTE_HEADLINE, QUOTE_STEPS, SCHOOL_FULL } from "@/lib/content"
 
 export const metadata: Metadata = {
-  title: "Start a project",
+  title: "Get in touch",
   description:
     "Tell AI Foundry, an experiential learning program of the " +
     SCHOOL_FULL +
-    ", what you want built. Eight fields, and you get back a scope of work, a cost estimate, and a delivery timeline.",
+    ", about the work. A Foundry faculty member will reply to set up a first conversation.",
   alternates: { canonical: "/quote" },
 }
 
@@ -27,9 +27,8 @@ export default function QuotePage() {
       <main>
         <section className="af-page-hero" data-ground="navy">
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            {/* The page eyebrow keeps naming the action; only BUTTONS
-                read "Start a project" (Scott, 2026-10-15). */}
-            <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>Start a project</Eyebrow>
+            {/* The page eyebrow names the action the buttons name: Get in touch (2026-12-17). */}
+            <Eyebrow tone="on-dark" style={{ color: "var(--af-mist)" }}>Get in touch</Eyebrow>
             <h1
               className="af-head-dark"
               style={{
