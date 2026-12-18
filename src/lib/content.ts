@@ -1427,7 +1427,7 @@ export type Axis = { name: string; detail: string }
 
 export const APPROACH_EYEBROW = "Our approach"
 
-export const APPROACH_HEADING = "We train full-stack product builder-consultants."
+export const APPROACH_HEADING = "We train full-stack product builder-consultants"
 
 export const APPROACH_LEAD =
   "A builder makes software products. A builder-consultant makes them " +
@@ -1460,8 +1460,8 @@ export const BUILDER_RING = [
 ]
 
 export const BUILDER_MEASURE =
-  "Students rate themselves on all six at the start of the fall semester and again in " +
-  "December, and get their own profile back both times."
+  "Students rate themselves on all six at the start of the semester and again at its end, " +
+  "and get their own profile back both times."
 
 export const CONSULTANT_AXES: Axis[] = [
   { name: "Judgment", detail: "Solving the right problem, and saying what the facts support." },
@@ -1486,7 +1486,7 @@ export const CONSULTANT_TITLE = "The Consultant"
 
 export const PEDAGOGY_EYEBROW = "Our pedagogy"
 
-export const PEDAGOGY_HEADING = "Two classes, then client work."
+export const PEDAGOGY_HEADING = "Two classes, then client work"
 
 export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[] = [
   {
@@ -1501,15 +1501,15 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
     blurb:
       "Students spend class time on client projects, working with their team and the faculty " +
       "advisor. Here they learn the Consultant skills and use the Builder skills for a client.",
-    points: ["MBA 693R · STRAT 490R", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
+    points: ["STRAT 477R, STRAT 490R or MBA 693R, by track", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
   },
   {
     title: "3. Client engagements",
     blurb:
-      "Organizations hire the Foundry by the month. A team of two builders works about " +
-      "40 hours a week on each engagement. The client runs the software, and it ships " +
-      "under the students' names.",
-    points: ["Monthly, three months recommended", "A faculty Engagement Advisor on every engagement"],
+      "An engagement runs 13 weeks, one semester, and starts in January or September. A team " +
+      "is typically one MBA and one undergraduate with a faculty advisor, and each student " +
+      "works 20 hours a week. The client runs the software, and it ships under the students' names.",
+    points: ["13 weeks, one semester", "A faculty advisor on every engagement"],
   },
 ]
 
@@ -1543,7 +1543,7 @@ export const PEDAGOGY_PRINCIPLES: { title: string; body: string }[] = [
 
 export const APPROACH_CULTURE_LINK: NavLink = { label: "How we operate", href: "/about" }
 
-export const APPROACH_CLIENT_HEADING = "What this means for your project."
+export const APPROACH_CLIENT_HEADING = "What this means for your project"
 
 export const APPROACH_CLIENT_LEAD =
   "The students on your project are rated on judgment, ownership, communication, and " +
