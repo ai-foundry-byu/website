@@ -671,7 +671,7 @@ export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
 /** The confirmation state after a successful submission, from the redesign. */
 export const QUOTE_CONFIRM = {
   eyebrow: "Request received",
-  title: "We will follow up within a few days.",
+  title: "We will follow up within a few days",
   detail: "A conversation first, then a written scope of work with deliverables and schedule.",
 }
 
@@ -779,7 +779,7 @@ export const STAY_INTERESTS: { key: string; label: string; detail?: string; stro
 
 export const STAY_CONFIRM = {
   eyebrow: "Thank you",
-  title: "You're on the list.",
+  title: "You're on the list",
   detail: "We'll be in touch about what you checked.",
 }
 
