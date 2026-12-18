@@ -37,7 +37,7 @@ export default function InternshipsPage() {
 
         <Band title={p.internHeading}>
           <Reveal>
-            <TeamVisual team={INTERNSHIP_TEAM} bare />
+            <TeamVisual team={INTERNSHIP_TEAM} />
           </Reveal>
           <Reveal>
             <dl className="courses" style={{ maxWidth: "760px" }}>

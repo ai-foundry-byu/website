@@ -58,7 +58,7 @@ export default function ConsultingPage() {
 
         <Band title={p.teamHeading} lead={p.teamLead} ground="recessed">
           <Reveal>
-            <TeamVisual team={CONSULTING_TEAM} bare />
+            <TeamVisual team={CONSULTING_TEAM} />
           </Reveal>
           <Reveal>
             <div className="roles" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>

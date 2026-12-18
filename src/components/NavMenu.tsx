@@ -15,6 +15,8 @@ const LABEL: React.CSSProperties = {
 
 /** Hover-out grace, so a pointer crossing the gap to the panel does not close it. */
 const CLOSE_DELAY = 160
+/** A click this soon after a hover-open is the same gesture, not a request to close. */
+const HOVER_GRACE = 600
 
 /**
  * A top-bar menu (For clients, For students, About; redesign 2026-12-17). The label is a
@@ -42,8 +44,10 @@ export function NavMenu({ group }: { group: NavGroup }) {
     const close = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpenOn(null)
     const esc = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return
+      // focus returns to the label only when it was inside this menu (a hover-opened
+      // menu does not pull focus from wherever the keyboard user is)
+      if (ref.current?.contains(document.activeElement)) btn.current?.focus()
       setOpenOn(null)
-      btn.current?.focus()
     }
     document.addEventListener("mousedown", close)
     document.addEventListener("keydown", esc)
@@ -57,8 +61,12 @@ export function NavMenu({ group }: { group: NavGroup }) {
     if (timer.current) clearTimeout(timer.current)
   }, [])
 
+  // When the pointer arrives, hover opens the menu, and the click that usually follows must not
+  // close it again: a click within HOVER_GRACE ms of a hover-open keeps it open.
+  const hoverAt = useRef(0)
   const enter = () => {
     if (timer.current) clearTimeout(timer.current)
+    if (!open) hoverAt.current = Date.now()
     setOpen(true)
   }
   const leave = () => {
@@ -98,7 +106,7 @@ export function NavMenu({ group }: { group: NavGroup }) {
         type="button"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen(!open || Date.now() - hoverAt.current < HOVER_GRACE)}
         className="link-draw inline-flex items-center gap-1 whitespace-nowrap"
         style={{ ...LABEL, background: "transparent", border: 0, padding: 0, cursor: "pointer" }}
       >
