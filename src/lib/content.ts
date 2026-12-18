@@ -1818,7 +1818,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "A review every week with your Engagement Advisor: your plan, what you shipped, and a short demo.",
     ],
     get: [
-      "A grant each semester. The application states the amount.",
       "An apprenticeship with your Engagement Advisor and your client.",
       "Product build and consulting experience on a real engagement.",
       "Your Builder profile, updated after every sprint.",
@@ -1860,7 +1859,6 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "Short courses on Claude and other tools in your first sprint.",
     ],
     get: [
-      "A grant each semester. The application states the amount.",
       "Professor Murff as your product advisor.",
       "A product you helped build that other people use.",
       "Your Builder profile, updated after every sprint.",
