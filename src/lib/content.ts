@@ -2199,11 +2199,9 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
       "Co-leads the BYU Computer Science AI Capstone Program",
     ],
     experience: [
-      { org: "AT&T", title: "Principal, Advanced Marketing Analytics; Senior Program Manager (2011 to 2018)" },
       { org: "Nu Skin", title: "Vice President, Global Data Science and Analytics" },
       { org: "Teradata", title: "Head of Data Science and Advanced Analytics Products; Principal Data Scientist" },
-      { org: "Control4", title: "Vice President, Products" },
-      { org: "Strata8 Networks", title: "Senior Vice President, Service Delivery Systems" },
+      { org: "AT&T", title: "Principal, Advanced Marketing Analytics; Senior Program Manager" },
     ],
     degrees: [
       { org: "University of Southern California", title: "PhD, Computer Engineering" },
