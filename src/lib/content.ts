@@ -1927,7 +1927,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     who:
       "Second-year MBAs who have found an internship, and undergraduate juniors and seniors who " +
       "want one. Undergraduates are matched with one of the Foundry's partner companies or bring " +
-      "their own. Every intern has a faculty check-in every two weeks.",
+      "their own. Every intern meets their company mentor every week and has a sprint review every two weeks.",
     fit: [
       "MBAs: you have an internship lined up.",
       "Undergraduates: you want to be placed with a partner company, or you have an internship.",
@@ -1940,7 +1940,8 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "6 credits in STRAT 477R and MBA 693R.",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A faculty check-in every two weeks: what you shipped and what you learned.",
+      "A check-in with your company mentor every week.",
+      "A sprint review every two weeks: what you shipped and what you learned.",
     ],
     get: [
       "A faculty mentor.",
@@ -2028,7 +2029,7 @@ export const HOST_INTERN: string[] = [
   "Works as a Product Manager on a project or product you choose.",
   "10 or 20 hours a week, for one semester.",
   "Attends Foundry class on Tuesdays and Thursdays, 9:30 to 10:45 AM.",
-  "Meets Foundry faculty every two weeks to review what they shipped and what they learned.",
+  "Meets their mentor every week, and has a sprint review every two weeks on what they shipped and what they learned.",
 ]
 
 export const HOST_LISTING: string[] = [
@@ -2407,7 +2408,7 @@ export const INTERNSHIP_TIMELINE: TimelineSpec = {
   phases: [
     { name: "Matching", when: "Before the term, 1 to 2 weeks", desc: "The work, your mentor, devices and AI setup. The Foundry selects the students.", from: 1, to: 2, row: 1, kind: "pre" },
     { name: "Onboarding", when: "Week 1", desc: "Access and setup. The intern meets your team.", from: 2, to: 3, row: 3 },
-    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your mentor, with weekly check-ins.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
+    { name: "Work on your priorities", when: "Weeks 2 to 12", desc: "Directed by your mentor, with weekly check-ins and a sprint review every two weeks.", from: 3, to: 14, row: 1, kind: "main", ticks: 11, weekly: true },
     { name: "Wrap-up", when: "Week 13", desc: "Work and access handed over.", from: 14, to: 15, row: 3, end: true },
   ],
   after: ["Extension", "Hire your intern"],
@@ -2419,7 +2420,7 @@ export const CLIENTS_PAGE = {
   optionsHeading: "Options",
   howHeading: "How an engagement works",
   howCaption:
-    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your mentor in place of sprint demos.",
+    "13 weeks, one semester. Internships follow the same weeks, with weekly check-ins with your mentor and a sprint review every two weeks.",
   dataLine: "How client data and AI accounts are handled:",
   dataLink: { label: "Data and AI", href: "/data" },
   startHeading: "Get started",
