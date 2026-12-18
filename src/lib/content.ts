@@ -2228,7 +2228,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     employer: "AT&T",
     education: "PhD, Computer Engineering, USC · MS, Computer Science, BYU · BS, BYU",
     current: [
-      "Adjunct Professor of Computer Science and Business Strategy, BYU",
+      "Adjunct Professor of Computer Science and Strategy, BYU",
       "Co-leads the BYU Computer Science AI Capstone Program",
     ],
     experience: [
@@ -2241,6 +2241,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
       { org: "Brigham Young University", title: "MS, Computer Science" },
       { org: "Brigham Young University", title: "BS" },
     ],
+    links: [{ href: "https://www.linkedin.com/in/scottttoborgphd/", label: "LinkedIn" }],
   },
   {
     name: "Craig Clawson",
@@ -2248,6 +2249,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
     photo: "/team/craig-clawson.jpg",
     employer: "NVIDIA",
     education: "PhD, Business Economics, Chicago Booth · MBA, Chicago Booth · BA, Economics, University of Utah",
+    current: ["Adjunct Professor of Strategy, BYU Marriott School of Business"],
     experience: [
       { org: "NVIDIA", title: "Director, Deep Learning Institute" },
       { org: "Jack Welch Management Institute", title: "Dean" },
@@ -2258,6 +2260,7 @@ export const FACULTY_MEMBERS: FacultyMember[] = [
       { org: "University of Chicago Booth School of Business", title: "MBA" },
       { org: "University of Utah", title: "BA, Economics" },
     ],
+    links: [{ href: "https://www.linkedin.com/in/cclawson/", label: "LinkedIn" }],
   },
 ]
 
