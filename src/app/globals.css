@@ -1716,7 +1716,7 @@ html[data-af-vt] header.sticky::before {
   display: flex; flex-direction: column; gap: 4px;
   border: 1px solid var(--border-hairline); border-radius: var(--radius); background: #fff; padding: 14px 16px;
 }
-.lead__top { border-color: var(--royal); box-shadow: inset 0 3px 0 var(--royal); max-width: 520px; }
+.lead__top { max-width: 520px; } /* plain, like the Director cards (Scott Murff, 2026-12-18) */
 .lead__label { margin: 6px 0 0; font-weight: 600; font-size: var(--size-caption); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-meta); }
 .lead__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .lead__role { font-weight: 600; font-size: 15px; line-height: 1.3; color: var(--navy); }
