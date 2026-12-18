@@ -28,7 +28,7 @@ import {
 /**
  * One page per Winter 2027 track, one template (2026-12-11). The track's
  * name, roles and spots come from TRACKS, which /students also draws; the longer wording is
- * LANE_PAGES. Foundry Internships adds How it works: the matching timeline. Bring your own internship
+ * LANE_PAGES. Partner internships add How it works: the matching timeline. Bring your own internship
  * has no roles or spots, so its page drops the Spots fact and the Roles section.
  */
 /** Consulting and Products put an MBA and undergraduates on one team; Ventures and Internships are not teams. */

@@ -990,11 +990,11 @@ export const NAV_STUDENTS: NavGroup = {
   label: "For students",
   overview: { label: "Overview", sub: "6 credits or 3 credits, one application", href: "/students" },
   items: [
-    { label: "6 credits: client work", sub: "A consulting team or a client internship", href: "/students/client-work", icon: "group" },
+    { label: "6 credits: client work", sub: "A consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
     { label: "Foundry product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
     { label: "Your company", sub: "3 credits: build your own company", href: "/students/ventures", icon: "rocket" },
     { label: "Bring your own internship", sub: "3 credits for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
-    { label: "Unpaid internship with a partner company", sub: "3 credits, if a partner company hires you", href: "/students/partner-internship", icon: "enterprise" },
+    { label: "Partner internship", sub: "3 credits, usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
     { label: "Apply", sub: "One application", href: "/students#apply", icon: "document--add" },
   ],
 }
@@ -1646,7 +1646,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
       { label: "Foundry product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
       { label: "Your company", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
       { label: "Bring your own internship", value: "STRAT 477R, 3 credits" },
-      { label: "Unpaid internship with a partner company", value: "STRAT 477R, 3 credits" },
+      { label: "Partner internship", value: "STRAT 477R, 3 credits" },
       { label: "Leadership roles (MBAs)", value: "STRAT 490R-003 Strategy Leadership Lab, 1.5 credits; MBA section being added" },
       { label: "Lecture series (optional)", value: "MSB 342" },
     ],
@@ -1697,7 +1697,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     slug: "client-work",
     name: "6 credits: client work",
     load: "6 credits · 20 hours a week",
-    blurb: "Faculty place you on a Foundry consulting team or embedded with a company as an intern.",
+    blurb: "Faculty place you on a Foundry consulting team or in a Foundry Internship with a client.",
     team: {
       label: "On a consulting team: a faculty advisor, one MBA and one undergraduate.",
       seats: [
@@ -1757,9 +1757,9 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
   },
   {
     slug: "partner-internship",
-    name: "Unpaid internship with a partner company",
+    name: "Partner internship",
     load: "3 credits · 10 hours a week",
-    blurb: "An unpaid internship with a Foundry partner company that chooses to hire you.",
+    blurb: "An internship with a Foundry partner company that chooses to hire you. Usually unpaid.",
     team: {
       label: "One or more student interns at the company.",
       seats: [
@@ -1860,7 +1860,7 @@ export type LanePage = {
 
 export const LANE_PAGES: Record<LaneSlug, LanePage> = {
   "client-work": {
-    line: "Client work, on a Foundry consulting team or embedded with a company as an intern.",
+    line: "Client work, on a Foundry consulting team or in a Foundry Internship with a client.",
     courses: "6 credits. Graduate students: MBA 693R. Undergraduates: STRAT 490R or STRAT 477R, confirmed before registration.",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who want client work. Faculty place each " +
@@ -1878,12 +1878,12 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "6 credits.",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A weekly check-in with your faculty advisor, and with the client\u2019s project leader when you are placed in an internship.",
+      "A weekly check-in with your faculty advisor, and with the client\u2019s project leader when you are placed in a Foundry Internship.",
     ],
     get: [
       "Pay: paid as a BYU student employee for your 20 hours a week.",
       "A Claude Team plan seat, paid for by the Foundry.",
-      "Mentorship from Foundry faculty, and from the client\u2019s project leader when you are placed in an internship.",
+      "Mentorship from Foundry faculty, and from the client\u2019s project leader when you are placed in a Foundry Internship.",
       "Consulting and product building experience on client work.",
       "A letter grade, based on what you ship and on faculty, client and peer feedback.",
       "AI Foundry gear.",
@@ -1998,26 +1998,26 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     ],
   },
   "partner-internship": {
-    line: "An unpaid internship with a Foundry partner company that chooses to hire you.",
+    line: "An internship with a Foundry partner company that chooses to hire you. Usually unpaid.",
     courses: "STRAT 477R.",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who want an internship. After you apply, " +
       "you choose the partner companies you are interested in, and only those companies see your " +
-      "profile. Each company makes its own hiring decision. An unpaid internship is 3 credits and 10 " +
-      "hours a week; it has no 6-credit version.",
+      "profile. Each company makes its own hiring decision. Craig Clawson leads partner internships.",
     fit: [
       "You want product or startup experience inside a company.",
       "You are ready to interview with partner companies.",
       "You can commit 10 hours a week.",
     ],
     give: [
-      "10 hours a week at the company.",
+      "10 hours a week for credit. Some companies would like 20; any hours beyond 10 are your choice.",
       "3 credits in STRAT 477R.",
       CLASS_LINE + ".",
       "A written update every week.",
       "A check-in with your company mentor every week.",
     ],
     get: [
+      "Pay: most partner internships are unpaid; a few pay. Each listing shows its pay.",
       "Mentorship from the company\u2019s project leader, with a faculty advisor.",
       "Credit toward your degree for real work.",
       "A letter grade, based on what you ship and on faculty, company and peer feedback.",
@@ -2098,13 +2098,13 @@ export type StudentTrack = {
 export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTrack[] }[] = [
   {
     heading: "6 credits · 20 hours a week",
-    lead: "Client work, paid as a BYU student employee. Faculty place you on a consulting team or in a client internship, and may move you between them as client needs change. 12 spots for Winter 2027.",
+    lead: "Client work, paid as a BYU student employee. Faculty place you on a consulting team or in a Foundry Internship with a client, and may move you between them as client needs change. 12 spots for Winter 2027.",
     tracks: [
       {
         name: "Client work",
         icon: "group",
         load: "6 credits · 20 hours a week",
-        line: "On a Foundry consulting team, or embedded with a company as an intern.",
+        line: "On a Foundry consulting team or in a Foundry Internship with a client.",
         rows: [
           { k: "Second-year MBA", v: "Senior Product Manager" },
           { k: "Undergraduate", v: "Product Manager or Forward Deployed Engineer" },
@@ -2149,7 +2149,7 @@ export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTr
         href: "/students/bring-your-own",
       },
       {
-        name: "Unpaid internship with a partner company",
+        name: "Partner internship",
         icon: "enterprise",
         load: "3 credits · 10 hours a week",
         line: "Depends on a partner company choosing to hire you.",
@@ -2478,7 +2478,7 @@ export const INTERNSHIPS_PAGE = {
     { k: "Term", v: TERM },
     { k: "Class", v: "Tuesdays and Thursdays, 9:30 to 10:45 AM" },
     { k: "Mentorship", v: "Your project leader, with Foundry faculty" },
-    { k: "Faculty lead", v: "Craig Clawson leads Foundry Internships" },
+    { k: "Faculty lead", v: "Scott Murff leads Foundry Internship placements" },
   ],
   respHeading: "Responsibilities",
   youProvide: [
