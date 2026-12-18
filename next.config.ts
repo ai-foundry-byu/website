@@ -65,7 +65,8 @@ const nextConfig: NextConfig = {
       // Site redesign 2026-12-17: /clients/internships replaces /host (the old company page for
       // hosting interns). /students/bring-your-own has its own page since 2026-12-18.
       { source: "/host", destination: "/clients/internships", permanent: true },
-      // The Get in touch form moved from /quote to /contact (2026-12-18). /api/quote is unchanged.
+      // The Get in touch form moved from /quote to /contact (2026-12-18). It posts to /app/api/contact;
+      // the website's own /api/quote was removed the same day.
       { source: "/quote", destination: "/contact", permanent: true },
       // Unpublished 2026-12-18 (outdated): the October update, the Bay Area Trek page and the roadmap.
       // The pages are gone from the tree; git history keeps them.
@@ -88,8 +89,11 @@ const nextConfig: NextConfig = {
      * rules carry everything, and its sign-in cookie binds to aifoundry.byu.edu.
      * Rollback: point this back at https://ai-foundry-cockpit.vercel.app.
      * Plan: docs/PLATFORM-PLAN.md and docs/CUTOVER.md in the Strategy repo.
+     *
+     * APP_REWRITE_ORIGIN overrides the target for local testing only (for example
+     * http://foundry.localhost:3117, the app's `npm run dev:local -- --foundry`). Unset everywhere else.
      */
-    const cockpit = "https://ai-foundry-app.vercel.app"
+    const cockpit = process.env.APP_REWRITE_ORIGIN || "https://ai-foundry-app.vercel.app"
     return {
       // /app runs before this site's own routing. Next 16 turns a page's
       // segment-prefetch requests (header Next-Router-Segment-Prefetch) into

@@ -20,6 +20,10 @@ import {
   Favorite,
   User,
   Warning,
+  Partnership,
+  UserFollow,
+  Education,
+  Email,
   type CarbonIconType,
 } from "@carbon/icons-react"
 
@@ -57,6 +61,11 @@ const ICONS: Record<string, CarbonIconType> = {
   "network--3": Network_3,
   favorite: Favorite,
   user: User,
+  /* the Get in touch reasons (2026-12-18) */
+  partnership: Partnership,
+  "user--follow": UserFollow,
+  education: Education,
+  email: Email,
 }
 
 export function Icon({

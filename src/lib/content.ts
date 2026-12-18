@@ -94,7 +94,7 @@ export const CLOSE_DOORS: { who: string; label: string; href: string }[] = [
 
 /** The one line under the home hero shapes, a label like the line above the heading (no period). */
 export const HOME_HERO_LINE =
-  "BYU MBAs and undergraduates, led by faculty from McKinsey, NVIDIA, and AT&T"
+  "MBAs and undergraduates, led by faculty from McKinsey, NVIDIA, and AT&T"
 
 /** The lead on /clients (redesign 2026-12-17). */
 export const FACULTY_LINE =
@@ -652,81 +652,111 @@ export const OFFERINGS: Offering[] = [
   },
 ]
 
-/** Under the button. Sets the effort expectation without itemising the form. */
-export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
-
-export const QUOTE_LEAD =
-  "Tell us about the work. A Foundry faculty member will reply to set up a first conversation. All information is treated as confidential."
-
 /**
- * The redesign splits QUOTE_LEAD into a headline sentence and the rest, on
- * both the landing CTA band and the /quote intro. Derived, not retyped, so
- * an edit to QUOTE_LEAD flows through.
+ * The Get in touch form on /contact (2026-12-18, from the approved mockup contact-merged): one
+ * form, six reasons. It posts to the AI Foundry app's /app/api/contact (Strategy repo,
+ * src/app/api/contact/route.ts; the reasons and option keys are its src/lib/contact.ts, so change
+ * them there too). "stay" joins the mailing list and sends no message; every other reason is
+ * saved and emailed to Scott Murff. /contact?reason=<key> preselects a reason.
  */
-/** No trailing period: it renders as the /contact h1 (redesign 2026-12-17). */
-export const QUOTE_HEADLINE = QUOTE_LEAD.slice(0, QUOTE_LEAD.indexOf(". "))
+export const CONTACT_HEADING = "Get in touch"
 
-export const QUOTE_FOLLOW = QUOTE_LEAD.slice(QUOTE_LEAD.indexOf(". ") + 2)
+export const CONTACT_LEAD =
+  "Choose a reason and we will route it to the right person. All information is treated as confidential."
 
-/** The confirmation state after a successful submission, from the redesign. */
-export const QUOTE_CONFIRM = {
-  eyebrow: "Request received",
-  title: "We will follow up within a few days",
-  detail: "A conversation first, then a written scope of work with deliverables and schedule.",
-}
+export type ContactReasonKey = "work" | "mentor" | "hire" | "give" | "stay" | "student"
 
-/**
- * The eight fields that go on the page.
- *
- * BYU Marketing Lab's quote form, the closest comparable and the one this site
- * is modelled on, asks exactly six: first name, last name, phone, email,
- * company, brief project description. Those six are all here.
- *
- * Two are added, and only two. Website and timeline are each a single tap and
- * each changes how the work gets scoped, which is the bar a field has to clear
- * to earn a place before first contact.
- *
- * Budget is deliberately NOT here. It is the strongest qualifier in the brief
- * and the fastest way to lose a first-time visitor who has not yet been given a
- * reason to trust the program. It moves to the follow-up survey, once there is
- * a conversation to hang it on.
- *
- * The other thirty-odd fields in the intake brief are the follow-up survey
- * below. Nothing from the brief is lost, it is just sequenced.
- */
-export type QuoteField = {
+export type ContactReason = {
+  key: ContactReasonKey
   label: string
-  type: "text" | "email" | "tel" | "url" | "textarea" | "select"
-  required: boolean
-  help?: string
-  options?: string[]
+  sub: string
+  /** A Carbon icon name from components/ds/Icon. */
+  icon: string
+  /** Optional checkboxes: key sent to the app, label shown. */
+  options?: { label: string; items: { key: string; label: string }[] }
+  /** none: no message field. */
+  message: "required" | "optional" | "none"
+  hint?: string
+  /** A line under the fields, with an optional link. */
+  note?: { text: string; link?: { label: string; href: string } }
 }
 
-export const QUOTE_FIELDS: QuoteField[] = [
-  { label: "First name", type: "text", required: true },
-  { label: "Last name", type: "text", required: true },
-  { label: "Email", type: "email", required: true },
-  { label: "Phone number", type: "tel", required: false },
-  { label: "Company", type: "text", required: true },
-  { label: "Website", type: "url", required: false },
+export const CONTACT_REASONS: ContactReason[] = [
   {
-    label: "What do you want built",
-    type: "textarea",
-    required: true,
-    help: "A few sentences is plenty. If you are not sure yet, say so. That is a normal place to start.",
+    key: "work",
+    label: "Work with the Foundry",
+    sub: "Consulting, internships or AI enablement",
+    icon: "enterprise",
+    options: {
+      label: "Interested in",
+      items: [
+        { key: "consulting", label: "Foundry Consulting" },
+        { key: "internships", label: "Foundry Internships" },
+        { key: "enablement", label: "AI enablement" },
+        { key: "unsure", label: "Not sure yet" },
+      ],
+    },
+    message: "required",
+    hint: "A few sentences about the work and your organization.",
   },
   {
-    label: "When do you need it",
-    type: "select",
-    required: false,
-    options: [
-      "As soon as possible",
-      "Within three months",
-      "Within the year",
-      "Exploring, no date yet",
-    ],
+    key: "mentor",
+    label: "Mentor, advise or speak",
+    sub: "Coach a team, guest lecture, join the advisory board",
+    icon: "partnership",
+    options: {
+      label: "How you would like to help",
+      items: [
+        { key: "mentor_team", label: "Mentor a student team" },
+        { key: "guest_lecture", label: "Guest lecture" },
+        { key: "team_room", label: "Visit the team room" },
+        { key: "advisory_board", label: "Advisory board" },
+      ],
+    },
+    message: "optional",
+    hint: "Anything you would like us to know.",
+  },
+  {
+    key: "hire",
+    label: "Hire Foundry students",
+    sub: "Full-time roles or internships at your organization",
+    icon: "user--follow",
+    message: "required",
+    hint: "The role, and a link to the posting if you have one.",
+  },
+  {
+    key: "give",
+    label: "Give to the Foundry",
+    sub: "Support students and the program",
+    icon: "favorite",
+    message: "optional",
+    hint: "What you have in mind.",
+    note: { text: "Ways to give to the Foundry:", link: { label: "For donors", href: "/donors" } },
+  },
+  {
+    key: "stay",
+    label: "Stay in touch",
+    sub: "Updates and event invitations",
+    icon: "email",
+    message: "none",
+    note: { text: "We will add you to the Foundry mailing list. You can unsubscribe anytime." },
+  },
+  {
+    key: "student",
+    label: "I am a student",
+    sub: "Questions about tracks or applying",
+    icon: "education",
+    message: "required",
+    hint: "Your question.",
+    note: { text: "Every student fills out one application and selects a track.", link: { label: "For students", href: "/students" } },
   },
 ]
+
+/** The confirmation after a successful send: one for the mailing list, one for a message. */
+export const CONTACT_CONFIRM = {
+  message: { eyebrow: "Message received", title: "We will reply within a few days", detail: "The reply comes to the email address you gave." },
+  stay: { eyebrow: "Thank you", title: "You are on the list", detail: "We will add you to the Foundry mailing list. You can unsubscribe anytime." },
+}
 
 /** What happens after the form. Three steps, so nobody wonders. Step 2 promised a longer intake
  *  survey until 2026-11-27; there is none (Scott), so it promises only the conversation. */
@@ -760,28 +790,9 @@ export const SURVEY_SECTIONS: IntakeSection[] = [
    Join the network
    ──────────────────────────────────────────────────────────── */
 
-/** The "Stay in touch" form on /network. Keys are what the app's
- *  /api/network/signup turns into list tags (interns -> intern_host, the rest
- *  ai_foundry_<key>). The two hiring boxes come first and in bold: they are
- *  what Scott asks employers about. */
-export const STAY_INTERESTS: { key: string; label: string; detail?: string; strong?: boolean }[] = [
-  {
-    key: "interns",
-    label: "I'd consider hiring AI Foundry builder-consultants for an internship",
-    strong: true,
-  },
-  { key: "project", label: "I'd consider hiring AI Foundry builder-consultants for a specific project", strong: true },
-  { key: "advisor", label: "I'd be interested in serving on the AI Foundry Board of Advisors" },
-  { key: "events", label: "I'd like invitations to AI events at BYU" },
-  { key: "digest", label: "I'd like the newsletter" },
-  { key: "student", label: "I'm a student interested in joining" },
-]
-
-export const STAY_CONFIRM = {
-  eyebrow: "Thank you",
-  title: "You're on the list",
-  detail: "We'll be in touch about what you checked.",
-}
+/** The email-only signup on /network (2026-12-18): name and email, sent to the app's
+ *  /app/api/contact as reason "stay", the same mailing list as Stay in touch on /contact. */
+export const STAY_LEAD = "Employers, alumni, clients and students. Leave your name and email for Foundry updates and event invitations."
 
 /* ────────────────────────────────────────────────────────────
    People
@@ -926,8 +937,9 @@ export const CONSTITUTION_LINK: NavLink = { label: "Read the full Constitution",
 /* ────────────────────────────────────────────────────────────
    Forms
 
-   As of 2026-08-01 the forms are native components posting to the same
-   Supabase project the previous site used: QuoteForm to /api/quote.
+   As of 2026-12-18 /contact (ContactForm) and /network (StayInTouchForm) post to
+   the AI Foundry app's /app/api/contact, which writes the Strategy database.
+   QuoteForm and /api/quote (the previous site's project_proposals) are gone.
    NetworkForm and /api/network were retired 2026-10-08: joining the network
    is now a Join button into the app (APP_JOIN), where requests wait for
    faculty or a leader. The embedded Google Forms era, including
@@ -1669,21 +1681,30 @@ export const LANES = { mba: "Second-year MBAs", ug: "Undergraduate juniors and s
 
 export type Lane = { role: string; spots: string; detail: string; /** Pips drawn; omit when spots are shared. */ n?: number }
 
-/** Who is on a team: navy = second-year MBA, light = undergraduate, outline = either. */
+/** A role's spots, drawn as pips: navy = second-year MBA, light = undergraduate, outline = either. */
 export type Seat = "mba" | "ug" | "any"
 
-/** What a team works on, drawn as the right-hand end of the team diagram. */
-export type Partner = { label: string; icon: "client" | "product" | "venture" | "company"; verb: string }
-
-/** mba and ug are omitted for a track with no roles or spots of its own (Bring your own internship). */
-export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: Seat[]; partner: Partner; mba?: Lane; ug?: Lane }[] = [
+/**
+ * mba and ug are omitted for a track with no roles or spots of its own (Bring your own internship).
+ * team is who sits on it, drawn as avatars on the track page the way /clients draws a team
+ * (TeamVisual, 2026-12-18; it replaced the "MBA or undergrad, works at, Your employer" chip).
+ * teamRoom is the track's minimum in the team room (the application's teamRoomMinimum).
+ */
+export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string; team: { label: string; seats: TeamSeat[] }; teamRoom: string; mba?: Lane; ug?: Lane }[] = [
   {
     slug: "consulting",
     name: "Foundry Consulting",
     load: "6 credits · 20 hours a week",
     blurb: "A team of two on one outside client engagement, with a faculty advisor.",
-    team: ["mba", "ug"],
-    partner: { label: "An outside client", icon: "client", verb: "serves" },
+    team: {
+      label: "Foundry team: a faculty advisor, one MBA and one undergraduate.",
+      seats: [
+        { kind: "fac", label: "Faculty advisor" },
+        { kind: "mba", label: "MBA" },
+        { kind: "ug", label: "Undergraduate" },
+      ],
+    },
+    teamRoom: "at least 6 hours a week",
     mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
     ug: { role: "Forward Deployed Engineer", spots: "6 spots", n: 6, detail: "Build and consult on the client engagement." },
   },
@@ -1692,8 +1713,15 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Products",
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products, reviewed every week.",
-    team: ["mba", "ug", "ug"],
-    partner: { label: "A Foundry product", icon: "product", verb: "builds" },
+    team: {
+      label: "Foundry team: a faculty advisor and a team of three MBAs or undergraduates.",
+      seats: [
+        { kind: "fac", label: "Faculty advisor" },
+        { kind: "any", label: "MBA or undergraduate" },
+        { kind: "more", label: "One or more" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week",
     mba: { role: "Senior Product Manager (Internal)", spots: "3 spots", n: 3, detail: "Lead the product team." },
     ug: { role: "Product Manager", spots: "6 spots", n: 6, detail: "Build the product with your team." },
   },
@@ -1702,8 +1730,15 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Ventures",
     load: "3 credits · 10 hours a week",
     blurb: "Build your own company alongside other student founders. The Foundry takes no ownership in it.",
-    team: ["any"],
-    partner: { label: "Your own company", icon: "venture", verb: "builds" },
+    team: {
+      label: "Foundry team: one or more founders, with a faculty mentor.",
+      seats: [
+        { kind: "any", label: "Founder" },
+        { kind: "more", label: "One or more" },
+        { kind: "fac", label: "Faculty mentor" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week",
     mba: { role: "MBA Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
     ug: { role: "Undergraduate Founder", spots: "5 spots shared", detail: "Already building a company of your own." },
   },
@@ -1712,8 +1747,14 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Foundry Internships",
     load: "6 credits · 20 hours a week",
     blurb: "Product work at a company, with a faculty advisor.",
-    team: ["any"],
-    partner: { label: "A host company", icon: "company", verb: "works at" },
+    team: {
+      label: "Foundry team: one or more student interns.",
+      seats: [
+        { kind: "any", label: "Student intern" },
+        { kind: "more", label: "One or more" },
+      ],
+    },
+    teamRoom: "at least 3 hours a week if your internship is remote or hybrid",
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
     ug: { role: "Product Manager", spots: "10 spots", n: 10, detail: "Matched with a Foundry partner company, or bring an internship of your own." },
   },
@@ -1722,8 +1763,11 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     name: "Bring your own internship",
     load: "3 credits · 10 hours a week",
     blurb: "Credit for an internship you already have.",
-    team: ["any"],
-    partner: { label: "Your employer", icon: "company", verb: "works at" },
+    team: {
+      label: "Foundry team: one MBA or undergraduate.",
+      seats: [{ kind: "any", label: "MBA or undergraduate" }],
+    },
+    teamRoom: "at least 3 hours a week",
   },
 ]
 
@@ -1734,6 +1778,58 @@ export const TRACKS_NOTE =
   "reference. Internships applicants also list their relevant coursework; those bringing their own " +
   "internship offer fill in a shorter application, confirmed with their supervisor. First-year MBAs take " +
   "the foundation course and apply in their second year."
+
+/**
+ * The team room (/students#team-room, 2026-12-18, from the approved mockup students-team-room).
+ * The minimums are the application's (Strategy repo, src/lib/practice/team-room.ts teamRoomMinimum
+ * and application.ts teamRoomNeed): change them there first, then here. The open hours and rooms
+ * are the Winter 2027 reservation. The constitution's Team room section has the rules.
+ */
+export const TEAM_ROOM = {
+  id: "team-room",
+  eyebrow: "Every track",
+  heading: "The team room",
+  lead:
+    "Foundry students on every track spend time together in the team room. Time together in person " +
+    "speeds up the work and makes it better.",
+  minimums: [
+    { k: "Foundry Consulting", v: "At least 6 hours a week", strong: true },
+    { k: "Products, Ventures, Bring your own", v: "At least 3 hours a week", strong: true },
+    { k: "Internships", v: "At least 3 hours a week if remote or hybrid; none if in person", strong: true },
+    { k: "Everyone", v: "Choose your hours in the application. You can change them later.", strong: false },
+  ],
+  points: [
+    {
+      title: "Every track works here.",
+      body: "Consulting, Internships, Bring your own, Ventures and Products students share one room, with the Strategy Leadership Lab.",
+    },
+    {
+      title: "Sit as a team.",
+      body: "Each team takes a table, puts the week's plan on a whiteboard and starts with a five-minute check-in.",
+    },
+    {
+      title: "Ask the room.",
+      body: "Stuck for more than 15 minutes? Ask someone at another table. Answering questions is part of being in the room.",
+    },
+    {
+      title: "Faculty drop in.",
+      body: "Scott Murff, Scott Toborg and Craig Clawson, and visiting mentors from the advisory board.",
+    },
+  ],
+  link: { label: "How the team room works", href: "https://byu-strategy.github.io/ai-foundry/students/00-constitution.html#team-room" },
+  room: "RB 227",
+  roomDetail:
+    "Richards Building, next to the Tanner Building. Team tables, whiteboards, a projector and snacks. " +
+    "Overflow rooms RB 202, 204 and 206 for calls.",
+  hoursLabel: "Open hours, Winter 2027",
+  hours: [
+    { days: "Monday and Wednesday", times: "8:50 AM to 12:00 PM, and 1:20 to 10:00 PM" },
+    { days: "Tuesday", times: "After class until 12:00 PM, and 12:50 to 10:00 PM" },
+    { days: "Thursday", times: "After class until 12:00 PM, and 1:50 to 10:00 PM" },
+    { days: "Friday", times: "8:00 AM to 10:00 PM" },
+  ],
+  classNote: "Class meets Tuesday and Thursday, 9:30 to 10:45 AM.",
+}
 
 /* ────────────────────────────────────────────────────────────
    Track pages: /students/consulting, /products, /ventures, /internships

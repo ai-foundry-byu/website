@@ -1,5 +1,9 @@
 # The three forms
 
+> **2026-12-18.** `/contact` and `/network` post to the AI Foundry app's `/app/api/contact`
+> (Strategy repo, `src/app/api/contact/route.ts`), which saves to the Strategy database and
+> emails Scott. `QuoteForm` and `/api/quote` were removed.
+
 > **Superseded on the site, 2026-08-01.** `/quote` and `/network` now render
 > native forms (QuoteForm, NetworkForm) posting to `/api/quote` and
 > `/api/network`, which write to the Supabase project the previous site used.

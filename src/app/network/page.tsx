@@ -2,14 +2,14 @@ import type { Metadata } from "next"
 import { SiteHeader } from "@/components/SiteHeader"
 import { SiteFooter } from "@/components/SiteFooter"
 import { StayInTouchForm } from "@/components/StayInTouchForm"
-import { APP_JOIN, APP_SIGN_IN, SCHOOL_FULL } from "@/lib/content"
+import { APP_JOIN, APP_SIGN_IN, QUOTE_CTA, SCHOOL_FULL, STAY_LEAD } from "@/lib/content"
 
 export const metadata: Metadata = {
   title: "Join the network",
   description:
     "Join the AI Foundry network at the " +
     SCHOOL_FULL +
-    ". Events, a periodic AI digest, access to the cohort for hiring, and project proposals.",
+    ": Foundry updates and event invitations by email.",
   alternates: { canonical: "/network" },
 }
 
@@ -101,10 +101,10 @@ export default function NetworkPage() {
                 people arriving from a QR code should reach the form first. */}
 
             {/*
-              Two ways in. The form is the main one: email only, no account,
+              Two ways in. The form is the main one: name and email, no account,
               made for a QR code on a slide (/network?from=aipm). It writes to
-              the Strategy database's mailing list through the app (see
-              StayInTouchForm). An account in the app (email and a password,
+              the Strategy database's mailing list through the app's
+              /api/contact, reason "stay" (see StayInTouchForm). An account in the app (email and a password,
               docs/LOGIN-DOOR.md in the Strategy repo) stays below for people
               who want to sign in, and goes through "Almost in" approval.
             */}
@@ -113,11 +113,17 @@ export default function NetworkPage() {
                 Stay in touch
               </h2>
               <p className="text-base leading-relaxed text-text-primary opacity-80" style={{ margin: "0 0 24px" }}>
-                Employers, alumni, clients and students. Leave your email and check what you want to hear about, including whether you could host an intern.
+                {STAY_LEAD}
               </p>
               <StayInTouchForm />
             </div>
             <p className="mt-6 text-center text-base text-text-primary">
+              Something specific, like a project or hiring?{" "}
+              <a href={QUOTE_CTA.href} className="underline">
+                {QUOTE_CTA.label}
+              </a>
+            </p>
+            <p className="mt-2 text-center text-base text-text-primary">
               Want a member account?{" "}
               <a href={APP_JOIN} className="underline">
                 Join with a password
