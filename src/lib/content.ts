@@ -1524,7 +1524,7 @@ export const PEDAGOGY_PRINCIPLES: { title: string; body: string }[] = [
     title: "Responsibility follows what a student has shipped",
     body:
       "A student's record decides what they own on a team: shadowing a project, " +
-      "contributing a piece under supervision, or owning a workstream the client sees their " +
+      "contributing a piece a teammate reviews, or owning a workstream the client sees their " +
       "name on.",
   },
   {
@@ -1710,7 +1710,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     slug: "consulting",
     name: "Foundry Consulting",
     load: "6 credits · 20 hours a week",
-    blurb: "A team of two on one outside client engagement, with a faculty Engagement Advisor.",
+    blurb: "A team of two on one outside client engagement, with a faculty advisor.",
     team: ["mba", "ug"],
     partner: { label: "An outside client", icon: "client", verb: "serves" },
     mba: { role: "Senior Product Manager (External)", spots: "6 spots", n: 6, detail: "Build and consult, and run the engagement day to day." },
@@ -1740,7 +1740,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
     slug: "internships",
     name: "Foundry Internships",
     load: "6 credits · 20 hours a week",
-    blurb: "Product work at a company, with a faculty mentor.",
+    blurb: "Product work at a company, with a faculty advisor.",
     team: ["any"],
     partner: { label: "A host company", icon: "company", verb: "works at" },
     mba: { role: "Senior Product Manager", spots: "5 spots", n: 5, detail: "Bring an internship you have already found." },
@@ -1805,8 +1805,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     courses: "STRAT 490R and MBA 693R (6 credits). MBAs and undergraduates take both.",
     who:
       "Second-year MBAs and undergraduate juniors and seniors who want client work. A team of two " +
-      "works on one outside client engagement and nothing else. An Engagement Advisor, a faculty " +
-      "member, owns the client relationship and works with the team every week. Prepares you for " +
+      "works on one outside client engagement and nothing else. A faculty advisor owns the client relationship and works with the team every week. Prepares you for " +
       "consulting and for product management.",
     fit: [
       "You have built something another person uses.",
@@ -1822,12 +1821,12 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "6 credits in STRAT 490R and MBA 693R.",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A weekly deep dive with your Engagement Advisor, in the last 35 minutes of class.",
+      "A weekly deep dive with your faculty advisor, in the last 35 minutes of class.",
       "At least one meeting a week with the client, and same-day replies to client messages.",
-      "A review every week with your Engagement Advisor: your plan, what you shipped, and a short demo.",
+      "A review every week with your faculty advisor: your plan, what you shipped, and a short demo.",
     ],
     get: [
-      "An apprenticeship with your Engagement Advisor and your client.",
+      "An apprenticeship with your faculty advisor and your client.",
       "Product build and consulting experience on a real engagement.",
       "Your Builder profile, updated after every sprint.",
       "A letter grade.",
@@ -1888,11 +1887,11 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     who:
       "Second-year MBAs and undergraduate juniors and seniors who are already building a company, " +
       "with a product or customers to show. Founders work alongside each other with a faculty " +
-      "mentor, and the Foundry opens its network, advisory board and AI tools to them. Your company " +
+      "advisor, and the Foundry opens its network, advisory board and AI tools to them. Your company " +
       "stays yours: the Foundry takes no ownership in it.",
     fit: [
       "You are already building a company, with a product or customers to show.",
-      "You want a mentor and other founders around you.",
+      "You want a faculty advisor and other founders around you.",
       "You can commit real hours to it this semester.",
     ],
     mbaMore: "A second-year MBA already building a company of their own.",
@@ -1902,11 +1901,11 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "3 credits in STRAT 477R (graduate students: MBA 693R).",
       CLASS_LINE + ".",
       "A written update every week.",
-      "A sprint review every two weeks with your faculty mentor: what you shipped and what customers told you.",
+      "A sprint review every two weeks with your faculty advisor: what you shipped and what customers told you.",
       "What you learn, shared with the other founders.",
     ],
     get: [
-      "A faculty mentor.",
+      "A faculty advisor.",
       "A cohort of student founders.",
       "The Foundry's network, advisory board and AI tools.",
       "Your Builder profile, updated after every sprint.",
@@ -1922,7 +1921,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
     ],
   },
   internships: {
-    line: "Product work at a company, with a faculty mentor.",
+    line: "Product work at a company, with a faculty advisor.",
     courses: "STRAT 477R and MBA 693R (6 credits).",
     who:
       "Second-year MBAs who have found an internship, and undergraduate juniors and seniors who " +
@@ -1944,7 +1943,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "A sprint review every two weeks: what you shipped and what you learned.",
     ],
     get: [
-      "A faculty mentor.",
+      "A faculty advisor.",
       "For undergraduates, a match with a partner company.",
       "Credit toward your degree for real work.",
       "Your Builder profile, updated after every sprint.",
@@ -2150,7 +2149,7 @@ export const STUDENT_TRACKS: StudentTrack[] = [
     icon: "rocket",
     load: "3 credits · 10 hours a week",
     line: "Work on your own company.",
-    rows: [{ k: "Mentorship", v: "A faculty mentor reviews each sprint" }],
+    rows: [{ k: "Mentorship", v: "A faculty advisor reviews each sprint" }],
     more: "About Foundry Ventures",
     href: "/students/ventures",
   },
@@ -2447,14 +2446,14 @@ export const CONSULTING_PAGE = {
     "A demo and your feedback at the end of each two-week sprint.",
     "The work and access, handed over at the end.",
     "Ownership of the work.",
-    "A faculty supervisor for escalations.",
+    "A faculty advisor for escalations.",
   ],
   teamHeading: "Your team",
   teamLead: "The Foundry selects the students.",
   roles: [
     {
       who: "BYU faculty",
-      title: "Faculty Engagement Advisor",
+      title: "Faculty advisor",
       body: "Owns the client relationship, the scope and the result. Reviews deliverables and joins client calls.",
     },
     {
@@ -2493,7 +2492,7 @@ export const INTERNSHIPS_PAGE = {
   ],
   foundryProvides: [
     "Student selection",
-    "A faculty supervisor for every intern",
+    "A faculty advisor for every intern",
     "Class and two-week sprints for every intern",
   ],
   howHeading: "How an internship works",
