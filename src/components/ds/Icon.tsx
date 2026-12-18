@@ -12,6 +12,12 @@ import {
   Menu,
   Portfolio,
   Rocket,
+  Security,
+  ApplicationWeb,
+  UserMultiple,
+  Flow,
+  Network_3,
+  Favorite,
   User,
   Warning,
   type CarbonIconType,
@@ -43,6 +49,13 @@ const ICONS: Record<string, CarbonIconType> = {
   rocket: Rocket,
   cube: Cube,
   "document--add": DocumentAdd,
+  /* the client and About menu items (2026-12-18) */
+  security: Security,
+  "application--web": ApplicationWeb,
+  "user--multiple": UserMultiple,
+  flow: Flow,
+  "network--3": Network_3,
+  favorite: Favorite,
   user: User,
 }
 
