@@ -7,7 +7,7 @@ import { Eyebrow } from "@/components/ds/Eyebrow"
 export const metadata: Metadata = {
   title: "MBA Full-Stack Product Builder Case Competition",
   description:
-    "March 2027, dates to be announced. Twelve teams of two MBA students, each advised by someone from an AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
+    "March 3 to 6, 2027. Twelve teams of two MBA students, each advised by someone from an AI lab, build a working AI product against one case. $10,000 in prizes. Hosted by the AI Foundry at BYU Marriott.",
   alternates: { canonical: "/competition" },
 }
 
@@ -30,7 +30,7 @@ export default function CompetitionPage() {
       <main>
         <section style={{ padding: "64px 24px 48px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
-            <Eyebrow>March 2027, dates to be announced</Eyebrow>
+            <Eyebrow>March 3 to 6, 2027</Eyebrow>
             <h1
               style={{
                 fontFamily: "var(--font-display)",
