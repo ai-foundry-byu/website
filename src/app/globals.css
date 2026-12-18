@@ -81,21 +81,27 @@
      scripts/check-contrast.mjs; body text wants |Lc| >= 75,
      fluent non-body >= 60, large display >= 45):
 
-       navy    on white      13.56:1 |  99.6   any text
+       navy    on white      13.56:1 |  99.6   headings, any text
+       ink #1a1a1a on white  17.4:1  | 104.3   body text (type B, text-primary)
+       grey #4a5563 on white  7.5:1  |  86.3   secondary text (type B, text-meta)
        royal   on white       9.50:1 |  91.0   any text (clears APCA body)
-       navy/70 on white        5.4:1 |  76.8   secondary text, any size
+       navy/70 on white        5.4:1 |  76.8   retired secondary ink (was text-meta)
        slate   on white       7.49:1 |  86.1   metadata (v3 Slate #4a5663)
        white     on navy     13.56:1 | -102.8  headings, buttons, labels
        white/82  on navy       9.5:1 |  -77.8  body-length text on navy
        mist      on navy     10.57:1 |  -84.7  metadata / nav links on navy (v3 Mist)
        navy  on recessed     12.63:1 |  94.6   text on the navy/4 surface
+       ink   on recessed             |  98.8   body text on the recessed surface
        royal on recessed      8.85:1 |  86.0   links on the navy/4 surface
        white on royal         9.50:1 | -95.4   button ink
        royal on navy          1.43:1 |   0.0   NEVER — APCA scores it zero */
 
   /* text inks (true alpha) */
-  --text-primary: var(--navy);
-  --text-meta: rgba(0, 46, 93, 0.7); /* navy/70 — secondary text, AA any size */
+  /* Type option B (approved 2026-12-17): ink body text, a neutral grey for
+     secondary text. Headings, links and accents stay navy and royal.
+     #1a1a1a on white 17.4:1; #4a5563 on white 7.5:1 (AA any size). */
+  --text-primary: #1a1a1a;
+  --text-meta: #4a5563;
 
   /* on-dark text (baked solids) */
   --text-on-dark: var(--white); /* headings, buttons, short labels only */
@@ -143,12 +149,16 @@
      The families arrive via next/font in layout.tsx; the
      --font-archivo / --font-plex-* variables it defines
      already carry fallback stacks. */
-  --font-display: var(--font-archivo), "Archivo", sans-serif;
+  /* Type option B (approved 2026-12-17): IBM Plex Sans everywhere. Display
+     was Archivo Expanded and mono was IBM Plex Mono; there is no monospace
+     anywhere now. The AI FOUNDRY wordmark is drawn as paths (AFBuild), so it
+     keeps its Archivo letterforms. Headings are Plex 600 at normal width. */
+  --font-display: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
   --font-body: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
-  --font-mono: var(--font-plex-mono), "IBM Plex Mono", monospace;
+  --font-mono: var(--font-plex-sans), "IBM Plex Sans", sans-serif;
 
-  --w-cast: 125%;
-  --w-plate: 112.5%; /* Runout: the kit's h2 width (was 100) */
+  --w-cast: 100%;
+  --w-plate: 100%;
   --w-rail: 62%;
 
   --size-hero: 64px;
@@ -156,7 +166,7 @@
   --size-h2: 30px;
   --size-h3: 20px;
   --size-h4: 17px;
-  --size-body: 17px;
+  --size-body: 18px;
   --size-ui: 14px;
   --size-caption: 13px;
   --size-eyebrow: 12px;
@@ -336,7 +346,7 @@ html {
     font-family: var(--font-body);
     font-size: var(--size-body);
     font-weight: 400;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -372,19 +382,20 @@ html {
 
   h1 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-stretch: var(--w-plate);
     font-size: var(--size-h1);
-    letter-spacing: -0.005em;
+    letter-spacing: normal;
     line-height: 1.05;
   }
 
   h2 {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 600;
     font-stretch: var(--w-plate);
     font-size: var(--size-h2);
     line-height: 1.15;
+    color: var(--navy);
   }
 
   /* The cast line: Archivo above 24px, Plex at 24px and below.
@@ -395,6 +406,7 @@ html {
     font-weight: 600;
     font-size: var(--size-h3);
     line-height: 1.3;
+    color: var(--navy);
   }
 
   h4 {
@@ -1797,4 +1809,107 @@ html[data-af-vt] header.sticky::before {
 @media (max-width: 719px) {
   .timeline { display: none; }
   .timeline-steps { display: block; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPE OPTION B (approved 2026-12-17; .mockups/site-2026-12/_type-b.css)
+   The tokens above carry most of it: one family (IBM Plex Sans), headings
+   at 600 and normal width, ink body text, grey secondary text. These rules
+   finish the job on markup that sets its type inline (many pages pass
+   fontWeight 700, letter-spacing and display widths in style props, which
+   only !important can override). Scoped to <main> and the labels; the
+   AI FOUNDRY wordmark is SVG paths and is untouched.
+   ═══════════════════════════════════════════════════════════ */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 600 !important;
+  letter-spacing: normal !important;
+}
+main h2,
+main h3:not(.af-head-dark) {
+  color: var(--navy);
+}
+/* Body copy: 18px, 1.6, ink. Captions stay smaller and grey. */
+main p:not(.caption):not(.lanes__load):not(.lanes__term),
+main li,
+main .role__body,
+main .lane-card__line {
+  font-size: 18px !important;
+  line-height: 1.6 !important;
+}
+main .caption,
+main p.caption {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: var(--text-meta) !important;
+}
+main .lane-card__role,
+main .lane-facts__v {
+  color: var(--text-primary);
+  font-size: 16px !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+main .af-page-hero .lane-facts__v {
+  color: #fff;
+}
+/* Labels, eyebrows, metadata and buttons: Plex 12.5px, uppercase, 0.06em, 600. */
+.lanes__load,
+.lanes__term,
+.lane-facts__k,
+.role__who,
+.lane-card__who,
+.ds-btn {
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 600 !important;
+}
+.lane-card__who,
+.role__who,
+.lanes__load {
+  color: var(--text-meta) !important;
+}
+.lane-card__who {
+  padding-right: 10px;
+  font-size: 11.5px !important;
+}
+@media (max-width: 600px) {
+  .lane-card__who {
+    font-size: 10.5px !important;
+    letter-spacing: 0.03em !important;
+  }
+}
+a.link-draw,
+.lane-card__more {
+  color: var(--royal);
+}
+/* Dark grounds keep light text. */
+main [data-ground="navy"] p,
+main [data-ground="navy"] li,
+main .af-band p,
+main .af-band li,
+main .af-hero-lead,
+main .af-page-hero p {
+  color: var(--text-on-dark-body) !important;
+}
+main [data-ground="navy"] h2,
+main .af-band h2,
+main .af-close h2,
+main .af-close-purpose {
+  color: #fff !important;
+}
+main .students-hero__shapes p,
+main .students-hero__shapes li {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+main .period p,
+main .period span,
+main figure.period * {
+  font-size: 13px !important;
+  line-height: 1.4 !important;
 }

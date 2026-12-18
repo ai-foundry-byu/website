@@ -70,13 +70,12 @@ export function Button({
   const off = disabled || loading
   const look = PALETTES[hover && !off ? variant + "Hover" : variant] || PALETTES.primary
   const s: React.CSSProperties = {
-    /* Kit: Archivo Expanded capitals, tracked open, 2px corners. */
+    /* Type option B (2026-12-17): Plex Sans capitals, 0.06em, 2px corners. */
     fontFamily: "var(--font-display)",
-    fontStretch: "125%",
     fontWeight: 600,
     lineHeight: 1.2,
     textTransform: "uppercase",
-    letterSpacing: "0.08em",
+    letterSpacing: "0.06em",
     fontSize: size === "lg" ? "14px" : "12.5px",
     padding: size === "lg" ? "17px 26px" : "12px 18px",
     borderRadius: "2px",
