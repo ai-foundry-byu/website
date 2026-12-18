@@ -674,7 +674,7 @@ export const OFFERINGS: Offering[] = [
 export const QUOTE_CTA_NOTE = "(Approximately two minutes)"
 
 export const QUOTE_LEAD =
-  "Tell us what you want built. We come back with a scope of work, a cost estimate, and a delivery timeline. All information is treated as confidential."
+  "Tell us about the work. A Foundry faculty member will reply to set up a first conversation. All information is treated as confidential."
 
 /**
  * The redesign splits QUOTE_LEAD into a headline sentence and the rest, on
@@ -1586,7 +1586,7 @@ export const STUDENTS_EYEBROW = "For students"
 export const STUDENTS_HEADING = "Student tracks"
 
 export const STUDENTS_LEAD =
-  "Six tracks. Every student fills out one application and selects a track. " +
+  "Every student fills out one application and selects a track. " +
   "Applications for Winter 2027 close December 31."
 
 export const JOIN_EYEBROW = "How to get in"
@@ -2156,9 +2156,7 @@ export const UNPAID_INTERNSHIP_LINE =
 
 export const APPLY_BLOCK = {
   line: "Every student fills out one application and selects a track.",
-  caption:
-    "Grading is the same on every track: peer, faculty and client feedback. Faculty may admit you " +
-    "to a different track than the one you selected.",
+  caption: "Grading is the same on every track: peer, faculty and client feedback.",
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -2476,7 +2474,7 @@ export const DATA_PAGE = {
     { k: "Device", v: ["Student\u2019s own laptop", "Student\u2019s own laptop", "Client-issued laptop"] },
     { k: "AI accounts", v: ["Foundry Claude Team plan and CES GPT", "Your AI subscription", "Your AI subscription"] },
     { k: "Who administers the AI accounts", v: ["The Foundry", "You", "You"] },
-    { k: "Model training", v: ["None (Foundry account)", "Your account settings", "Your account settings"] },
+    { k: "Model training", v: ["None on the Foundry\u2019s Claude Team plan", "Your account settings", "Your account settings"] },
     { k: "Who controls access to AI accounts", v: ["The Foundry", "You", "You"] },
     { k: "Your data on students\u2019 own devices", v: ["Yes", "Yes", "No"] },
   ],

@@ -16,7 +16,8 @@ const SPONSOR = SPONSORS[0]
  *
  * The mark is a draft lockup (Scott Murff, 2026-11-26): the official BYU Strategy
  * program logo (Marriott's file, unaltered), a hairline rule, then the AI FOUNDRY
- * wordmark drawn live (AFBuild, light, still). The home page drops the bar's Get in
+ * wordmark drawn live (AFBuild, light). On the home page it plays its blueprint build on first
+ * paint and its O hands the hexagon and diamond to the hero (HeroPair). The home page drops the bar's Get in
  * touch button: the hero's For clients door replaces it.
  *
  * Menus are NavMenu (click, hover, Escape, outside click). Below lg the phone and tablet
@@ -35,7 +36,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         <CurtainNavLink href="/" className={`af-lockup no-underline${home ? " af-lockup-home" : ""}`} aria-label={`${PROGRAM}, ${SPONSOR.name}, ${SCHOOL_FULL}`}>
           <Image src={SPONSOR.logo} alt="" width={SPONSOR.width} height={SPONSOR.height} priority className="af-lockup-parent" />
           <span className="af-lockup-rule" aria-hidden="true" />
-          <AFBuild theme="light" id="af-bar-wn" build={false} className="af-lockup-mark" />
+          <AFBuild theme="light" id="af-bar-wn" build={home} className="af-lockup-mark" />
         </CurtainNavLink>
 
         {/* desktop nav — the tabs carry the link-draw underline (motion

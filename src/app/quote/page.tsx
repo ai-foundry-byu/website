@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Tell AI Foundry, an experiential learning program of the " +
     SCHOOL_FULL +
-    ", what you want built. Eight fields, and you get back a scope of work, a cost estimate, and a delivery timeline.",
+    ", about the work. A Foundry faculty member will reply to set up a first conversation.",
   alternates: { canonical: "/quote" },
 }
 

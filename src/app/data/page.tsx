@@ -30,7 +30,7 @@ export default function DataPage() {
       <strong style={{ fontWeight: 600 }}>AI accounts.</strong> Personal AI accounts are never used with your data.
     </>,
     <>
-      <strong style={{ fontWeight: 600 }}>Model training.</strong> No Foundry AI account allows your data to train AI models. Anthropic’s{" "}
+      <strong style={{ fontWeight: 600 }}>Model training.</strong> The Foundry’s Claude Team plan does not allow your data to train AI models. Anthropic’s{" "}
       <a href={p.commercialTerms} target="_blank" rel="noopener noreferrer" className="link-draw" style={{ color: "var(--royal)", textDecoration: "none", fontWeight: 500 }}>
         Commercial Terms
       </a>{" "}

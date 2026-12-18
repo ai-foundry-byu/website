@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/SiteFooter"
 import { ArrowRight } from "lucide-react"
 import { HeroPair } from "@/components/HeroPair"
 import { FacultyFaces } from "@/components/Faculty"
+import { CUT, HEX } from "@/components/AFBuild"
+import { LIFT, STAGGER, heroLift } from "@/lib/heroLift"
 import { Button } from "@/components/ds/Button"
 import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
@@ -42,8 +44,9 @@ import {
 
 /* The hero (Scott Murff, 2026-11-26; redesign 2026-12-17): the studio line, BUILDER-CONSULTANTS
    over the Builder's hexagon and the Consultant's diamond (HeroPair), one plain line about who leads
-   the teams, then three equal doors, one per audience. Since the redesign it renders in its finished
-   state, with no build or lift animation (the bar's wordmark is still too). Styles: src/app/hero.css. */
+   the teams, then three equal doors, one per audience. The bar's AI FOUNDRY builds on first paint and
+   its hexagon and diamond lift out into the two shapes (HeroPair). Styles and clock: src/app/hero.css. */
+const HERO_LIFT_SCRIPT = `(${heroLift.toString()})(${JSON.stringify(HEX)},${JSON.stringify(CUT)},${LIFT},${STAGGER})`
 
 type Door = { who: string; label: string; href: string }
 
@@ -64,13 +67,15 @@ function Doors({ label, doors, wide = false }: { label: string; doors: Door[]; w
 
 function Hero() {
   return (
-    <section className="af-hero" data-ground="navy">
+    <section className="af-hero is-playing" data-ground="navy">
       <div className="af-hero-inner">
         <p className="af-hero-lead">{HERO_STATEMENT}</p>
         <HeroPair />
         <p className="af-hero-fac">{FACULTY_LINE}</p>
         <Doors label="Get involved" doors={HERO_DOORS} wide />
       </div>
+      {/* the lift starts as this HTML is parsed, not when the bundle hydrates (src/lib/heroLift.ts) */}
+      <script dangerouslySetInnerHTML={{ __html: HERO_LIFT_SCRIPT }} />
     </section>
   )
 }
