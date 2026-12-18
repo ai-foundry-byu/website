@@ -67,6 +67,11 @@ const nextConfig: NextConfig = {
       { source: "/host", destination: "/clients/internships", permanent: true },
       // The Get in touch form moved from /quote to /contact (2026-12-18). /api/quote is unchanged.
       { source: "/quote", destination: "/contact", permanent: true },
+      // Unpublished 2026-12-18 (outdated): the October update, the Bay Area Trek page and the roadmap.
+      // The pages are gone from the tree; git history keeps them.
+      { source: "/update", destination: "/", permanent: true },
+      { source: "/trek", destination: "/", permanent: true },
+      { source: "/roadmap", destination: "/", permanent: true },
       // Jobs board retired 2026-10-20 (see the note above). Temporary on purpose.
       { source: "/jobs", destination: "/", permanent: false },
       { source: "/jobs/:path*", destination: "/", permanent: false },

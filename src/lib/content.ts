@@ -1032,7 +1032,7 @@ export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
 
 /**
  * The footer's pages (redesign 2026-12-17): Roadmap and the October update are off it (both pages
- * still exist), "Host an intern" became For clients, "Our work" became "Examples of our work", and
+ * were unpublished 2026-12-18 and redirect to /; ROADMAP_* and UPDATE* below are unused), "Host an intern" became For clients, "Our work" became "Examples of our work", and
  * Data and AI follows Legal (SiteFooter adds Get in touch, Legal and Data and AI).
  */
 export const NAV_ALL: NavLink[] = [
