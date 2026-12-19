@@ -1574,8 +1574,8 @@ export const WAYS_IN: { title: string; blurb: string }[] = [
 
 /**
  * Foundry leadership (Scott, 2026-12-02; the application's LEADERSHIP, checked 2026-12-09):
- * nine unpaid roles for second-year MBAs of any track, in addition to their Builder role, all
- * reporting to Professor Murff. Leaders enroll in Strategy Leadership Lab, STRAT 490R-003; an
+ * nine unpaid roles for second-year MBAs of any track, in addition to their Foundry option, all
+ * reporting to Professor Murff. Plan for 3 to 5 hours a week; attending the Lab is required (Scott, 2026-12-18). Leaders enroll in Strategy Leadership Lab, STRAT 490R-003; an
  * MBA section is being created (Scott, 2026-12-09), so the page says so without a number.
  */
 export const LEADERSHIP_EYEBROW = "For second-year MBAs"
@@ -1584,12 +1584,13 @@ export const LEADERSHIP_HEADING = "Leadership roles"
 
 export const LEADERSHIP_LEAD =
   "Second-year MBAs on any option can also apply to lead the Foundry itself. A leadership role " +
-  "is in addition to your option, takes up to 5 hours a week, and reports to Professor Murff."
+  "is in addition to your Foundry option: plan for 3 to 5 hours a week on top of it. Leadership " +
+  "roles are unpaid and report to Professor Murff."
 
 export const LEADERSHIP_LAB = {
   title: "Strategy Leadership Lab",
   detail: "STRAT 490R-003 · 1.5 credits · Thursdays, 11:00 AM to 12:15 PM. An MBA section is being added.",
-  blurb: "Every leader enrolls. The Student Managing Director runs the weekly leadership meeting in it.",
+  blurb: "Every leader must attend, every Thursday. The Student Managing Director runs the weekly leadership meeting in it.",
 }
 
 export const LEADERSHIP_LEAD_ROLE = {
