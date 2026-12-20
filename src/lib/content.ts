@@ -990,11 +990,11 @@ export const NAV_STUDENTS: NavGroup = {
   label: "For students",
   overview: { label: "Overview", sub: "6 credits or 3 credits, one application", href: "/students" },
   items: [
-    { label: "6 credits: client work", sub: "A consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
+    { label: "Client work", sub: "6 credits: a consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
     { label: "Foundry product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
     { label: "Your company", sub: "3 credits: build your own company", href: "/students/ventures", icon: "rocket" },
-    { label: "Bring your own internship", sub: "3 credits for an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
-    { label: "Partner internship", sub: "3 credits, usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
+    { label: "Bring your own internship", sub: "3 credits: an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
+    { label: "Partner internship", sub: "3 credits: usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
     { label: "Apply", sub: "One application", href: "/students#apply", icon: "document--add" },
   ],
 }
