@@ -8,7 +8,7 @@ import { FacultyFaces } from "@/components/Faculty"
 import { Steps, TeamVisual, Timeline } from "@/components/ClientVisuals"
 import { Band, GetInTouch, HeroText } from "@/components/PageKit"
 import { Reveal } from "@/components/motion/MotionPrimitives"
-import { CLIENT_OFFERS, CLIENTS_PAGE, CONSULTING_TIMELINE, FACULTY_LINE, LEADERSHIP_LABEL, SCHOOL_FULL } from "@/lib/content"
+import { CLIENT_OFFERS, CLIENT_PROFILE_LINE, CLIENT_PROFILE_LINK, CLIENTS_PAGE, CONSULTING_TIMELINE, FACULTY_LINE, ROLE_MAP_ANCHOR, LEADERSHIP_LABEL, SCHOOL_FULL } from "@/lib/content"
 
 export const metadata: Metadata = {
   title: "Ways to work with us",
@@ -32,6 +32,12 @@ export default function ClientsPage() {
           <div className="students-hero">
             <Reveal>
               <HeroText eyebrow={p.eyebrow} title={p.heading} lead={FACULTY_LINE} />
+              <p style={{ margin: "14px 0 0", fontSize: "var(--size-ui)", lineHeight: 1.5, color: "var(--text-on-dark-body)" }}>
+                {CLIENT_PROFILE_LINE}{" "}
+                <Link href={`/approach#${ROLE_MAP_ANCHOR}`} className="link-draw" style={{ color: "var(--af-mist)", fontWeight: 500, textDecoration: "none" }}>
+                  {CLIENT_PROFILE_LINK} →
+                </Link>
+              </p>
               <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "28px" }}>
                 <GetInTouch size="lg" />
               </div>

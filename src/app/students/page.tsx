@@ -47,6 +47,8 @@ import {
   SCHOOL_FULL,
   SELF_ASSESSMENT_URL,
   STANDING_EYEBROW,
+  ROLE_MAP_ANCHOR,
+  ROLE_MAP_LINK_LABEL,
   STANDING_LEAD,
   STUDENTS_EYEBROW,
   STUDENTS_HEADING,
@@ -285,6 +287,9 @@ export default function StudentsPage() {
                 <OutLink href={SELF_ASSESSMENT_URL}>Take the Builder self-assessment</OutLink>
                 <Link href="/approach" className="link-draw" style={{ fontWeight: 500, fontSize: "15px", color: "var(--royal)", textDecoration: "none" }}>
                   The Builder and the Consultant →
+                </Link>
+                <Link href={`/approach#${ROLE_MAP_ANCHOR}`} className="link-draw" style={{ fontWeight: 500, fontSize: "15px", color: "var(--royal)", textDecoration: "none" }}>
+                  {ROLE_MAP_LINK_LABEL} →
                 </Link>
               </div>
             </Reveal>

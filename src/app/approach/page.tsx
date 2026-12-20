@@ -7,6 +7,7 @@ import { Button } from "@/components/ds/Button"
 import { Card } from "@/components/ds/Card"
 import { Eyebrow } from "@/components/ds/Eyebrow"
 import { SectionHeader } from "@/components/ds/SectionHeader"
+import { RoleMap } from "@/components/RoleMap"
 import { DrawRule, Reveal, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives"
 import {
   APPROACH_CLIENT_HEADING,
@@ -31,6 +32,12 @@ import {
   SCHOOL_FULL,
   TOOLKITS_EYEBROW,
   TOOLKITS_HEADING,
+  ROLE_MAP_ANCHOR,
+  ROLE_MAP_EYEBROW,
+  ROLE_MAP_HEADING,
+  ROLE_MAP_LEAD,
+  ROLE_MAP_NOTE,
+  ROLE_MAP_SOURCE,
   type Axis,
 } from "@/lib/content"
 
@@ -119,6 +126,25 @@ export default function ApproachPage() {
                 <Toolkit title={CONSULTANT_TITLE} axes={CONSULTANT_AXES} ring={CONSULTANT_RING} start={-90} measure={CONSULTANT_MEASURE} />
               </StaggerItem>
             </Stagger>
+          </div>
+        </section>
+
+        <section id={ROLE_MAP_ANCHOR} style={{ padding: "8px 24px 64px", position: "relative", scrollMarginTop: "96px" }}>
+          <div style={{ maxWidth: "var(--container)", margin: "0 auto", display: "flex", flexDirection: "column", gap: "20px" }}>
+            <Reveal>
+              <SectionHeader eyebrow={ROLE_MAP_EYEBROW} title={ROLE_MAP_HEADING} />
+            </Reveal>
+            <p style={{ fontSize: "var(--size-body)", lineHeight: 1.55, color: "var(--text-meta)", maxWidth: "68ch", margin: "0 auto", textAlign: "center" }}>
+              {ROLE_MAP_LEAD}
+            </p>
+            <RoleMap />
+            <p style={{ fontSize: "13px", lineHeight: 1.5, color: "var(--text-meta)", maxWidth: "90ch", margin: 0 }}>
+              Source:{" "}
+              <a href={ROLE_MAP_SOURCE.href} className="link-draw" style={{ color: "var(--royal)" }}>
+                {ROLE_MAP_SOURCE.label}
+              </a>
+              . {ROLE_MAP_NOTE}
+            </p>
           </div>
         </section>
 
