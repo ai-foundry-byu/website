@@ -1490,21 +1490,20 @@ export const CONSULTANT_TITLE = "The Consultant"
 
 export const PEDAGOGY_EYEBROW = "Our pedagogy"
 
-export const PEDAGOGY_HEADING = "Two classes, then client work"
+export const PEDAGOGY_HEADING = "Two classes, then real work"
 
 export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[] = [
   {
-    title: "1. Build (the prerequisite)",
-    blurb:
-      "Students build their own product with AI coding agents, two weeks on each of the six " +
-      "Builder skills. Each week we teach one technique, and students apply it to their product.",
-    points: ["MSB 341 · MBA 693R", "Fall and winter"],
+    title: "1. Build",
+    blurb: "Students build their own product with AI coding agents and practice the Builder and Consultant skills.",
+    points: ["STRAT 325 · MSB 341 · MBA 693R", "Or test in with the take-home case and entrance exam"],
   },
   {
     title: "2. The Foundry Lab",
     blurb:
-      "Students spend class time on client projects, working with their team and the faculty " +
-      "advisor. Here they learn the Consultant skills and use the Builder skills for a client.",
+      "Every Foundry student attends, on every option: AI news, a faculty or guest lecture, then " +
+      "student reports, demos and team deep dives. Here they learn the Consultant skills and apply " +
+      "the Builder skills to their own work.",
     points: ["STRAT 477R, STRAT 490R or MBA 693R, by option", "Tuesdays and Thursdays, 9:30 to 10:45 AM"],
   },
   {
@@ -1512,7 +1511,8 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
     blurb:
       "An engagement runs 13 weeks, one semester, and starts in January or September. A team " +
       "is typically one MBA and one undergraduate with a faculty advisor, and each student " +
-      "works 20 hours a week. The client runs the software, and it ships under the students' names.",
+      "works 20 hours a week. The client runs the software, and it ships under the students' names. " +
+      "Students on 3 credits apply the same skills to a Foundry product, their own company or an internship.",
     points: ["13 weeks, one semester", "A faculty advisor on every engagement"],
   },
 ]
