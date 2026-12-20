@@ -1,0 +1,25 @@
+.full {
+  display: block;
+}
+.zoom {
+  display: none;
+}
+@media (max-width: 639px) {
+  .full {
+    display: none;
+  }
+  .zoom {
+    display: block;
+  }
+}
+.note,
+.hover {
+  margin: 8px 0 0;
+  font-size: 13px !important;
+  line-height: 1.5;
+  color: var(--text-meta);
+  text-align: center;
+}
+.hover {
+  min-height: 1.5em;
+}

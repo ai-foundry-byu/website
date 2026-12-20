@@ -1415,7 +1415,28 @@ export const APPROACH_HEADING = "We train full-stack product builder-consultants
 export const APPROACH_LEAD =
   "A builder makes software products. A builder-consultant makes them " +
   "for a client, which also takes judgment, ownership of the outcome, communication, " +
-  "and collaboration. We teach and measure both sets of skills."
+  "and collaboration."
+
+/* The O*NET role map on /approach (Scott, 2026-12-20). Data: src/lib/role-map.json, exported by
+   build_plot_rigor_builder_consultant.py in the Strategy lab notebook
+   (program/onet/scoring/scoring_v5/info_session_chart, method in its DECISIONS.md). */
+export const ROLE_MAP_ANCHOR = "builder-consultant"
+export const ROLE_MAP_EYEBROW = "Where the role sits"
+export const ROLE_MAP_HEADING = "A builder-consultant needs a product manager's rigor and a consultant's influence"
+export const ROLE_MAP_LEAD =
+  "Each grey dot is one of 894 occupations in O*NET, the U.S. Department of Labor's occupational " +
+  "database, placed by how much its work calls for problem-solving rigor and for influence. The " +
+  "builder-consultant combines the rigor of a product manager with the influence of a management consultant."
+export const ROLE_MAP_SOURCE = { label: "O*NET 30.2", href: "https://www.onetcenter.org/database.html" }
+export const ROLE_MAP_NOTE =
+  "Rigor averages 19 reasoning and technical elements; influence averages 17 communication, persuasion " +
+  "and leadership elements. Product manager averages four occupations, since O*NET has no single code " +
+  "for it. The builder-consultant is the Foundry's target profile, not an O*NET occupation: a product " +
+  "manager's rigor and a management consultant's influence."
+export const ROLE_MAP_LINK_LABEL = "Where the builder-consultant sits"
+/** One line in the /clients hero, under the lead. */
+export const CLIENT_PROFILE_LINE = "Every team builds the product and does the client work."
+export const CLIENT_PROFILE_LINK = "See the builder-consultant profile"
 
 export const TOOLKITS_EYEBROW = "Two toolkits"
 
