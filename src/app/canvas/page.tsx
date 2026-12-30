@@ -48,16 +48,20 @@ export default function CanvasGuidePage() {
             <div className="cg-start">
               <Video n={1} title="Connect ChatGPT to Canvas" />
               <div className="cg-copy">
-                <h2>What you need</h2>
+                <h2>Set up in three steps</h2>
                 <ol className="cg-needs">
                   <li>
-                    <strong>The ChatGPT desktop app</strong>
+                    <strong>Get the ChatGPT desktop app</strong>
                     <a href={CHATGPT_URL} target="_blank" rel="noopener noreferrer">Get it from chatgpt.com</a>
                   </li>
                   <li>
-                    <strong>The Canvas plugin</strong>
+                    <strong>Switch it to Codex</strong>
+                    <span>At the top left, click ChatGPT and choose Codex. Codex is the part of ChatGPT that can make changes in Canvas for you, after you approve them.</span>
+                  </li>
+                  <li>
+                    <strong>Add the Canvas plugin</strong>
                     <Button href={PLUGIN_URL} download={PLUGIN_NAME}>Download the plugin</Button>
-                    <span>Leave it in Downloads, and do not unzip it. In Codex, start a new chat and paste this:</span>
+                    <span>Leave it in Downloads, and do not unzip it. In ChatGPT (Codex), start a new chat and paste this:</span>
                     <CopyPrompt text={INSTALL_PROMPT} />
                     <span className="cg-alt">Or, on the Plugins page, click Add, then Upload plugin archive. Not every account has that option.</span>
                   </li>
@@ -72,7 +76,7 @@ export default function CanvasGuidePage() {
 
         <section className="cg-next" aria-labelledby="next">
           <div className="cg-wrap">
-            <SectionHeader id="next" align="left" title="Once you are set up" lead="In Codex, start a new chat, type @, and pick Canvas Course Builder. Then paste one of these prompts." />
+            <SectionHeader id="next" align="left" title="Once you are set up" lead="In ChatGPT (Codex), start a new chat, type @, and pick Canvas Course Builder. Then paste one of these prompts." />
             <div className="cg-cards">
               {TASKS.map((t) => (
                 <section key={t.id} id={t.id} className="cg-card" aria-labelledby={`${t.id}-title`}>
