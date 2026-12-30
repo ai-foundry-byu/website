@@ -57,7 +57,7 @@ export default function CanvasGuidePage() {
                   <li>
                     <strong>The Canvas plugin</strong>
                     <Button href={PLUGIN_URL} download={PLUGIN_NAME}>Download the plugin</Button>
-                    <span>Do not unzip it. In Codex, drag the file into a new chat and paste this:</span>
+                    <span>Leave it in Downloads, and do not unzip it. In Codex, start a new chat and paste this:</span>
                     <CopyPrompt text={INSTALL_PROMPT} />
                     <span className="cg-alt">Or, on the Plugins page, click Add, then Upload plugin archive. Not every account has that option.</span>
                   </li>
