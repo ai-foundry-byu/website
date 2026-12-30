@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/SiteFooter"
 import { SiteHeader } from "@/components/SiteHeader"
 import { Button } from "@/components/ds/Button"
 import { SectionHeader } from "@/components/ds/SectionHeader"
-import { CALENDAR_URL, CANVAS_FILES, CHATGPT_URL, CHEAT_SHEET_URL, PLUGIN_NAME, PLUGIN_URL, TASKS } from "@/lib/canvas-guide"
+import { CALENDAR_URL, CANVAS_FILES, CHATGPT_URL, CHEAT_SHEET_URL, INSTALL_PROMPT, PLUGIN_NAME, PLUGIN_URL, TASKS } from "@/lib/canvas-guide"
 import "./canvas.css"
 
 /**
@@ -56,8 +56,10 @@ export default function CanvasGuidePage() {
                   </li>
                   <li>
                     <strong>The Canvas plugin</strong>
-                    <span>The video shows where to add it. Do not unzip it.</span>
                     <Button href={PLUGIN_URL} download={PLUGIN_NAME}>Download the plugin</Button>
+                    <span>Do not unzip it. In Codex, drag the file into a new chat and paste this:</span>
+                    <CopyPrompt text={INSTALL_PROMPT} />
+                    <span className="cg-alt">Or, on the Plugins page, click Add, then Upload plugin archive. Not every account has that option.</span>
                   </li>
                 </ol>
                 <p className="cg-sheet">

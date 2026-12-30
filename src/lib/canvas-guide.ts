@@ -13,6 +13,8 @@ export const PLUGIN_NAME = "Canvas Course Builder.zip"
 export const PLUGIN_URL = `${CANVAS_FILES}/canvas-course-builder.zip?download=${encodeURIComponent(PLUGIN_NAME)}`
 export const CHEAT_SHEET_URL = `${CANVAS_FILES}/canvas-with-chatgpt-quick-start.pdf`
 export const CALENDAR_URL = "https://academiccalendar.byu.edu/"
+/** Pasted into a Codex chat with the downloaded zip. INSTALL.md inside the zip tells Codex what to run. */
+export const INSTALL_PROMPT = "Install the Canvas Course Builder plugin from this zip file. Follow INSTALL.md inside it."
 export const CHATGPT_URL = "https://chatgpt.com/download"
 
 export type GuideTask = { id: string; video: number; title: string; length: string; first: string; prompt: string; calendar?: boolean }
