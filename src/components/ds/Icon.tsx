@@ -70,7 +70,7 @@ const ICONS: Record<string, CarbonIconType> = {
   "user--follow": UserFollow,
   education: Education,
   email: Email,
-  /* the Foundry products (2026-12-31) */
+  /* the Foundry Products (2026-12-31) */
   language: Language,
   music: Music,
   home: Home,

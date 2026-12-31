@@ -10,7 +10,7 @@ import { NAV_CTA, NAV_GROUPS, PROGRAM, SCHOOL_FULL, SPONSORS } from "@/lib/conte
 const SPONSOR = SPONSORS[0]
 
 /**
- * Top bar: co-brand lockup left, the three menus (For clients, For students, About), the door into
+ * Top bar: co-brand lockup left, the four menus (Clients, Products, Students, About), the door into
  * the app (AccountMenu), and the Get in touch button right (redesign 2026-12-17). Port of
  * design_handoff .../navigation/NavBar.jsx onto the repo's nav content.
  *
@@ -20,7 +20,7 @@ const SPONSOR = SPONSORS[0]
  * paint and its O hands the hexagon and diamond to the hero (HeroPair). Get in touch shows on every page,
  * the home page included (Scott Murff, 2026-12-18).
  *
- * Menus are NavMenu (click, hover, Escape, outside click). Below 1140px the phone and tablet
+ * Menus are NavMenu (click, hover, Escape, outside click). Below 1100px the phone and tablet
  * menu lists the same three groups flat, under small group labels.
  */
 export function SiteHeader({ home = false }: { home?: boolean }) {
@@ -41,7 +41,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
 
         {/* desktop nav — the tabs carry the link-draw underline (motion
             plan #2) so header hover speaks the same hairline language. */}
-        <nav aria-label="Main" className="hidden items-center gap-7 min-[1140px]:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 min-[1100px]:flex">
           {NAV_GROUPS.map((g) => (
             <NavMenu key={g.label} group={g} />
           ))}
@@ -55,11 +55,11 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
 
         {/* mobile and tablet nav: a native disclosure that MobileMenu closes on a pick,
             an outside tap, Escape and a route change. The bar
-            switches at 1140px, since a fourth menu (Products) ran into the lockup at 1024px
+            switches at 1100px, since a fourth menu (Products) ran into the lockup at 1024px
             (2026-12-31). It was lg, not md, before that: with About and Sign in beside
             three tabs and the button, at 768 to 900px the bar squeezed the
             lockup to 36 to 190px wide (measured 2026-10-15). */}
-        <MobileMenu className="relative min-[1140px]:hidden">
+        <MobileMenu className="relative min-[1100px]:hidden">
           <summary
             className="cursor-pointer list-none px-2 py-2 [&::-webkit-details-marker]:hidden"
             style={{ fontFamily: "var(--font-body)", fontWeight: 500, fontSize: "var(--size-ui)", color: "var(--navy)" }}

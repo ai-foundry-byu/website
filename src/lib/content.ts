@@ -970,12 +970,12 @@ export type NavGroup = { label: string; overview: NavItem; items: NavItem[] }
 
 /**
  * The top bar since the redesign (2026-12-17, .mockups/site-2026-12/BUILD-NOTES.md):
- * For clients, For students and About, each a menu that starts with an Overview, then Sign in and
+ * Clients, Products, Students and About (plain nouns, Scott 2026-12-31), each a menu that starts with an Overview, then Sign in and
  * the Get in touch button. Clients now have a door of their own (/clients), with the two offers,
  * Foundry Consulting and Foundry Internships, under it.
  */
 export const NAV_CLIENTS: NavGroup = {
-  label: "For clients",
+  label: "Clients",
   overview: { label: "Overview", sub: "Consulting and internships compared", href: "/clients" },
   items: [
     { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting", icon: "group" },
@@ -999,11 +999,11 @@ export const NAV_PRODUCTS: NavGroup = {
 
 /** The five options under the two credit loads (2026-12-18, the student guide and the application). */
 export const NAV_STUDENTS: NavGroup = {
-  label: "For students",
+  label: "Students",
   overview: { label: "Overview", sub: "6 credits or 3 credits, one application", href: "/students" },
   items: [
     { label: "Client work", sub: "6 credits: a consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
-    { label: "Foundry product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
+    { label: "Foundry Product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
     { label: "Your company", sub: "3 credits: build your own company", href: "/students/ventures", icon: "rocket" },
     { label: "Bring your own internship", sub: "3 credits: an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
     { label: "Partner internship", sub: "3 credits: usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
@@ -1034,8 +1034,8 @@ export const NAV_ALL: NavLink[] = [
   { label: "Examples of our work", href: "/work" },
   { label: "Products", href: "/products" },
   { label: "Our approach", href: "/approach" },
-  { label: "For students", href: "/students" },
-  { label: "For clients", href: "/clients" },
+  { label: "Clients", href: "/clients" },
+  { label: "Students", href: "/students" },
   { label: "About us", href: "/about" },
   { label: "Join the network", href: "/network" },
   { label: "Donors", href: "/donors" },
@@ -1525,7 +1525,7 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
       "An engagement runs 13 weeks, one semester, and starts in January or September. A team " +
       "is typically one MBA and one undergraduate with a faculty advisor, and each student " +
       "works 20 hours a week. The client runs the software, and it ships under the students' names. " +
-      "Students on 3 credits apply the same skills to a Foundry product, their own company or an internship.",
+      "Students on 3 credits apply the same skills to a Foundry Product, their own company or an internship.",
     points: ["13 weeks, one semester", "A faculty advisor on every engagement"],
   },
 ]
@@ -1649,7 +1649,7 @@ export const APPLICATION_STEP = {
   points: ["Profiles: GitHub, LinkedIn, resume", "Take-home case, entrance exam and one reference"],
 }
 
-export const TRACK_STEP = { title: "Your option", points: ["6 credits: client work", "3 credits: a Foundry product, your company, or an internship"] }
+export const TRACK_STEP = { title: "Your option", points: ["6 credits: client work", "3 credits: a Foundry Product, your company, or an internship"] }
 
 /** One class period, Tuesday and Thursday, 9:30 to 10:45 AM, the same plan both days (Scott,
  *  2026-12-03; the application's wording). Minutes add to 75. */
@@ -1678,7 +1678,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
       { label: "6 credits: client work", value: "Graduate students: MBA 693R. Undergraduates: STRAT 490R or STRAT 477R, confirmed before registration" },
-      { label: "Foundry product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
+      { label: "Foundry Product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
       { label: "Your company", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
       { label: "Bring your own internship", value: "STRAT 477R, 3 credits" },
       { label: "Partner internship", value: "STRAT 477R, 3 credits" },
@@ -1747,7 +1747,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
   },
   {
     slug: "products",
-    name: "Foundry product",
+    name: "Foundry Product",
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products.",
     team: {
@@ -2157,12 +2157,12 @@ export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTr
     lead: "Choose what you will work on.",
     tracks: [
       {
-        name: "Foundry product",
+        name: "Foundry Product",
         icon: "cube",
         load: "3 credits · 10 hours a week",
         line: "Build one of the Foundry\u2019s own products on a team of three.",
         rows: [{ k: "Mentorship", v: "A faculty advisor" }],
-        more: "About Foundry products",
+        more: "About Foundry Products",
         href: "/students/products",
       },
       {
@@ -2555,7 +2555,7 @@ export const DATA_PAGE = {
 /* ────────────────────────────────────────────────────────────
    /products: the products the Foundry builds and runs itself (2026-12-31).
    /work is evidence for clients and keeps client and builder products; this page is for the
-   people who would use a Foundry product. Every fact restates the product's own live site.
+   people who would use a Foundry Product. Every fact restates the product's own live site.
    Smarter Sheet Music copy never says "AI".
    ──────────────────────────────────────────────────────────── */
 
@@ -2573,12 +2573,16 @@ export type FoundryProduct = {
 }
 
 export const PRODUCTS_PAGE = {
-  heading: "Foundry products",
-  lead: "Four products the AI Foundry builds and runs, alongside its work for clients",
+  heading: "Foundry Products",
+  lead: "Products that help people learn French, play the piano, design a house and understand how an economy works",
+  why:
+    "We build them for two reasons: to help the people who use them, and to develop the students who run them. " +
+    "A client project lasts 13 weeks. A Foundry Product continues from one semester to the next, so students " +
+    "release to real users, hear what is wrong and fix it.",
   students: {
-    title: "Build a Foundry product",
+    title: "Build a Foundry Product",
     body: "In Winter 2027, student teams take on these products for 3 credits. A faculty advisor works with each team.",
-    cta: { label: "The Foundry product option", href: "/students/products" },
+    cta: { label: "The Foundry Product option", href: "/students/products" },
   },
   clients: {
     title: "Build one with us",

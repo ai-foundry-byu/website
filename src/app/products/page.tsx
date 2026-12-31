@@ -24,7 +24,9 @@ export default function ProductsPage() {
         <section className="af-page-hero" data-ground="navy">
           <div className="students-hero">
             <Reveal>
-              <HeroText title={p.heading} lead={p.lead} />
+              <HeroText title={p.heading} />
+              <p className="prod-lead">{p.lead}</p>
+              <p className="prod-why">{p.why}</p>
             </Reveal>
             <Reveal>
               <ul className="prod-index">
