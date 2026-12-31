@@ -29,6 +29,7 @@ export default function ProductsPage() {
               <p className="prod-why">{p.why}</p>
             </Reveal>
             <Reveal>
+              <p className="prod-index__lead">{p.portfolio}</p>
               <ul className="prod-index">
                 {FOUNDRY_PRODUCTS.map((f) => (
                   <li key={f.id}>

@@ -2574,11 +2574,11 @@ export type FoundryProduct = {
 
 export const PRODUCTS_PAGE = {
   heading: "Foundry Products",
-  lead: "Products that help people learn French, play the piano, design a house and understand how an economy works",
-  why:
-    "We build them for two reasons: to help the people who use them, and to develop the students who run them. " +
-    "A client project lasts 13 weeks. A Foundry Product continues from one semester to the next, so students " +
-    "release to real users, hear what is wrong and fix it.",
+  /** The Foundry's purpose, then how this lane serves it. Names no product, so it holds as the
+   *  portfolio grows (Scott, 2026-12-31). */
+  lead: PURPOSE.replace(/\.$/, ""),
+  why: "Foundry Products are one way we do that.",
+  portfolio: "Our initial portfolio includes",
   students: {
     title: "Build a Foundry Product",
     body: "In Winter 2027, student teams take on these products for 3 credits. A faculty advisor works with each team.",
