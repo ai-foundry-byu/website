@@ -2647,8 +2647,8 @@ export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
     runsOn: "Web",
     today: "For early decisions. Plans are conceptual, not a permit set",
     site: { label: "Visit alberticad.com", href: "https://alberticad.com" },
-    image: "/showcase/product-alberticad.jpg",
-    imageAlt: "AlbertiCAD showing its example house in 3D on a wooded site",
+    image: "/showcase/product-alberticad-three-gable.jpg",
+    imageAlt: "AlbertiCAD showing a three-gable house in 3D on a hillside",
   },
   {
     id: "la-grandville",
