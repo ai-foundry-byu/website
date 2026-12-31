@@ -970,12 +970,12 @@ export type NavGroup = { label: string; overview: NavItem; items: NavItem[] }
 
 /**
  * The top bar since the redesign (2026-12-17, .mockups/site-2026-12/BUILD-NOTES.md):
- * For clients, For students and About, each a menu that starts with an Overview, then Sign in and
+ * Clients, Products, Students and About (plain nouns, Scott 2026-12-31), each a menu that starts with an Overview, then Sign in and
  * the Get in touch button. Clients now have a door of their own (/clients), with the two offers,
  * Foundry Consulting and Foundry Internships, under it.
  */
 export const NAV_CLIENTS: NavGroup = {
-  label: "For clients",
+  label: "Clients",
   overview: { label: "Overview", sub: "Consulting and internships compared", href: "/clients" },
   items: [
     { label: "Foundry Consulting", sub: "A scoped outcome", href: "/clients/consulting", icon: "group" },
@@ -985,13 +985,25 @@ export const NAV_CLIENTS: NavGroup = {
   ],
 }
 
+/** The products the Foundry builds and runs (/products). Each item goes to its section on the page. */
+export const NAV_PRODUCTS: NavGroup = {
+  label: "Products",
+  overview: { label: "Overview", sub: "What the Foundry builds and runs", href: "/products" },
+  items: [
+    { label: "French 80/20", sub: "Learn French", href: "/products#french-80-20", icon: "language" },
+    { label: "Smarter Sheet Music", sub: "Piano arrangements", href: "/products#smarter-sheet-music", icon: "music" },
+    { label: "AlbertiCAD", sub: "House design", href: "/products#alberticad", icon: "home" },
+    { label: "La Grandville", sub: "Economics app and textbook", href: "/products#la-grandville", icon: "chart--network" },
+  ],
+}
+
 /** The five options under the two credit loads (2026-12-18, the student guide and the application). */
 export const NAV_STUDENTS: NavGroup = {
-  label: "For students",
+  label: "Students",
   overview: { label: "Overview", sub: "6 credits or 3 credits, one application", href: "/students" },
   items: [
     { label: "Client work", sub: "6 credits: a consulting team or a Foundry Internship", href: "/students/client-work", icon: "group" },
-    { label: "Foundry product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
+    { label: "Foundry Product", sub: "3 credits: build the Foundry\u2019s own products", href: "/students/products", icon: "cube" },
     { label: "Your company", sub: "3 credits: build your own company", href: "/students/ventures", icon: "rocket" },
     { label: "Bring your own internship", sub: "3 credits: an internship you already have", href: "/students/bring-your-own", icon: "portfolio" },
     { label: "Partner internship", sub: "3 credits: usually unpaid", href: "/students/partner-internship", icon: "enterprise" },
@@ -1011,7 +1023,7 @@ export const NAV_ABOUT: NavGroup = {
   ],
 }
 
-export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
+export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_PRODUCTS, NAV_STUDENTS, NAV_ABOUT]
 
 /**
  * The footer's pages (redesign 2026-12-17): Roadmap and the October update are off it (both pages
@@ -1020,9 +1032,10 @@ export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
  */
 export const NAV_ALL: NavLink[] = [
   { label: "Examples of our work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "Our approach", href: "/approach" },
-  { label: "For students", href: "/students" },
-  { label: "For clients", href: "/clients" },
+  { label: "Clients", href: "/clients" },
+  { label: "Students", href: "/students" },
   { label: "About us", href: "/about" },
   { label: "Join the network", href: "/network" },
   { label: "Donors", href: "/donors" },
@@ -1512,7 +1525,7 @@ export const PEDAGOGY_STEPS: { title: string; blurb: string; points: string[] }[
       "An engagement runs 13 weeks, one semester, and starts in January or September. A team " +
       "is typically one MBA and one undergraduate with a faculty advisor, and each student " +
       "works 20 hours a week. The client runs the software, and it ships under the students' names. " +
-      "Students on 3 credits apply the same skills to a Foundry product, their own company or an internship.",
+      "Students on 3 credits apply the same skills to a Foundry Product, their own company or an internship.",
     points: ["13 weeks, one semester", "A faculty advisor on every engagement"],
   },
 ]
@@ -1636,7 +1649,7 @@ export const APPLICATION_STEP = {
   points: ["Profiles: GitHub, LinkedIn, resume", "Take-home case, entrance exam and one reference"],
 }
 
-export const TRACK_STEP = { title: "Your option", points: ["6 credits: client work", "3 credits: a Foundry product, your company, or an internship"] }
+export const TRACK_STEP = { title: "Your option", points: ["6 credits: client work", "3 credits: a Foundry Product, your company, or an internship"] }
 
 /** One class period, Tuesday and Thursday, 9:30 to 10:45 AM, the same plan both days (Scott,
  *  2026-12-03; the application's wording). Minutes add to 75. */
@@ -1665,7 +1678,7 @@ export const COURSES_TERMS: { term: string; note?: string; rows: { label: string
     rows: [
       { label: "Foundation course", value: "MSB 341 (MBAs: MBA 693R-021)" },
       { label: "6 credits: client work", value: "Graduate students: MBA 693R. Undergraduates: STRAT 490R or STRAT 477R, confirmed before registration" },
-      { label: "Foundry product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
+      { label: "Foundry Product", value: "STRAT 490R-005 for undergraduates, MBA 693R-023 for MBAs, 3 credits" },
       { label: "Your company", value: "STRAT 477R (graduate students: MBA 693R), 3 credits" },
       { label: "Bring your own internship", value: "STRAT 477R, 3 credits" },
       { label: "Partner internship", value: "STRAT 477R, 3 credits" },
@@ -1734,7 +1747,7 @@ export const TRACKS: { slug: LaneSlug; name: string; load: string; blurb: string
   },
   {
     slug: "products",
-    name: "Foundry product",
+    name: "Foundry Product",
     load: "3 credits · 10 hours a week",
     blurb: "A team of three building one of the Foundry's own products.",
     team: {
@@ -1924,7 +1937,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "Second-year MBAs and undergraduate juniors and seniors who want to build with AI while their " +
       "semester is full with courses, a job or recruiting. Each product has a team of three: a " +
       "Senior Product Manager and two Product Managers. The products are ones the Foundry runs for " +
-      "years: the Learning Harness, the client delivery harness, and the AI Foundry website and app. " +
+      "years: French 80/20, Smarter Sheet Music, AlbertiCAD and La Grandville. " +
       "A faculty advisor works with each team.",
     fit: [
       "You have built something another person uses.",
@@ -2144,12 +2157,12 @@ export const STUDENT_OPTIONS: { heading: string; lead: string; tracks: StudentTr
     lead: "Choose what you will work on.",
     tracks: [
       {
-        name: "Foundry product",
+        name: "Foundry Product",
         icon: "cube",
         load: "3 credits · 10 hours a week",
         line: "Build one of the Foundry\u2019s own products on a team of three.",
         rows: [{ k: "Mentorship", v: "A faculty advisor" }],
-        more: "About Foundry products",
+        more: "About Foundry Products",
         href: "/students/products",
       },
       {
@@ -2538,3 +2551,121 @@ export const DATA_PAGE = {
   closing: "Engagement-specific terms are in the client guide we send after a first conversation.",
   commercialTerms: "https://www.anthropic.com/legal/commercial-terms",
 }
+
+/* ────────────────────────────────────────────────────────────
+   /products: the products the Foundry builds and runs itself (2026-12-31).
+   /work is evidence for clients and keeps client and builder products; this page is for the
+   people who would use a Foundry Product. Every fact restates the product's own live site.
+   Smarter Sheet Music copy never says "AI".
+   ──────────────────────────────────────────────────────────── */
+
+export type FoundryProduct = {
+  id: string
+  name: string
+  /** The product's own app icon, in public/products/. */
+  logo: string
+  /** What the product is for, in the hero list. An aim, never a claim about results. */
+  mission: string
+  line: string
+  audience: string
+  points: string[]
+  runsOn: string
+  today: string
+  site: NavLink
+  image: string
+  imageAlt: string
+}
+
+export const PRODUCTS_PAGE = {
+  heading: "Foundry Products",
+  /** The Foundry's purpose, then how this lane serves it. Names no product, so it holds as the
+   *  portfolio grows (Scott, 2026-12-31). */
+  lead: PURPOSE.replace(/\.$/, ""),
+  why: "We are building a portfolio of products that we hope will do that.",
+  portfolio: "Our initial portfolio includes",
+  students: {
+    title: "Build a Foundry Product",
+    body: "In Winter 2027, student teams take on these products for 3 credits. A faculty advisor works with each team.",
+    cta: { label: "The Foundry Product option", href: "/students/products" },
+  },
+  clients: {
+    title: "Build one with us",
+    body: "Foundry teams also build products for organizations. Each team is led by BYU faculty.",
+    cta: { label: "Ways to work with us", href: "/clients" },
+  },
+}
+
+export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
+  {
+    id: "french-80-20",
+    name: "French 80/20",
+    logo: "/products/french-80-20.png",
+    mission: "Connect people across cultures through language",
+    line: "A French course that starts with the words people use most",
+    audience: "People learning French",
+    points: [
+      "Words ranked by how often they appear in 65 million words of French films and novels",
+      "Dialogues on topics you pick, and classic French novels",
+      "Speech recognition that scores every attempt",
+    ],
+    runsOn: "Web and iPhone",
+    today: "Free to start",
+    site: { label: "Visit french8020.com", href: "https://french8020.com" },
+    image: "/showcase/product-french-80-20.jpg",
+    imageAlt: "The French 80/20 home page",
+  },
+  {
+    id: "smarter-sheet-music",
+    name: "Smarter Sheet Music",
+    logo: "/products/smarter-sheet-music.png",
+    mission: "Help more people experience the joy of playing music",
+    line: "Piano arrangements with everything a new reader needs printed on the page",
+    audience: "Beginner and intermediate pianists",
+    points: [
+      "Every song in two levels, beginner and intermediate",
+      "Finger numbers, note names and pedal marked",
+      "Officially licensed, through Sheet Music Direct",
+    ],
+    runsOn: "Web",
+    today: "First two songs coming soon to Sheet Music Direct",
+    site: { label: "Visit smartersheetmusic.com", href: "https://smartersheetmusic.com" },
+    image: "/showcase/product-smarter-sheet-music.jpg",
+    imageAlt: "The Smarter Sheet Music home page, with a marked-up line of Silent Night",
+  },
+  {
+    id: "alberticad",
+    name: "AlbertiCAD",
+    logo: "/products/alberticad.png",
+    mission: "Make good homes faster to build, less expensive and available to more people",
+    line: "House design on real ground, through drawings, cost, permit and construction",
+    audience: "Home buyers, designers, engineers and builders",
+    points: [
+      "Loads the ground, sun and public records for the spot you choose",
+      "Design by hand in 2D and 3D, or ask for a change in words",
+      "Works out structure, drawing sheets and cost from the same house",
+    ],
+    runsOn: "Web",
+    today: "For early decisions. Plans are conceptual, not a permit set",
+    site: { label: "Visit alberticad.com", href: "https://alberticad.com" },
+    image: "/showcase/product-alberticad.jpg",
+    imageAlt: "AlbertiCAD showing its example house in 3D on a wooded site",
+  },
+  {
+    id: "la-grandville",
+    name: "La Grandville",
+    logo: "/products/la-grandville.png",
+    mission: "Help people understand the economy well enough to steer it for good",
+    line: "An economics textbook and a working model of an economy in one app",
+    audience: "People studying economics",
+    points: [
+      "Every balance sheet in an economy on one screen",
+      "Step through each transaction and see what it changes",
+      "Build an economy from zero, starting with one person",
+    ],
+    runsOn: "Web, no account needed",
+    today: "Introduction and first nine chapters are written",
+    site: { label: "Visit lagrandville.com", href: "https://lagrandville.com" },
+    image: "/showcase/product-la-grandville.jpg",
+    imageAlt: "La Grandville showing who owes whom in an example economy",
+  },
+]

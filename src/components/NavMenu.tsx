@@ -19,7 +19,7 @@ const CLOSE_DELAY = 160
 const HOVER_GRACE = 600
 
 /**
- * A top-bar menu (For clients, For students, About; redesign 2026-12-17). The label is a
+ * A top-bar menu (Clients, Products, Students, About). The label is a
  * <button>: Tab reaches it, Enter or Space opens it, and the panel's links follow it in the tab
  * order. The panel opens on click and on hover, and closes on Escape (focus returns to the
  * button), a click outside, focus leaving the menu, choosing a page, and a route change. Same
