@@ -4,9 +4,9 @@ main .prod-why { margin: 14px 0 0; max-width: 56ch; color: var(--text-on-dark-bo
 main .prod-index__lead { margin: 0 0 14px; color: var(--text-on-dark-body); }
 .prod-index { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--af-rule-dark); }
 .prod-index li { border-top: 1px solid var(--af-rule-dark); }
-.prod-index a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4px 20px; align-items: baseline; padding: 13px 0; text-decoration: none; color: var(--white); }
+.prod-index a { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 4px 20px; align-items: baseline; padding: 13px 0; text-decoration: none; color: var(--white); }
 .prod-index__name { font-weight: 600; font-size: 16px; }
-.prod-index__for { font-size: 14px; line-height: 1.45; color: var(--text-on-dark-body); }
+.prod-index__mission { font-size: 15px; line-height: 1.45; text-wrap: pretty; color: var(--text-on-dark-body); }
 .prod-index a:hover .prod-index__name, .prod-index a:focus-visible .prod-index__name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 
 .prod-list { max-width: calc(var(--container) + 2 * var(--container-pad)); margin: 0 auto; padding: 0 var(--container-pad); }

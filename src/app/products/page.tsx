@@ -35,7 +35,7 @@ export default function ProductsPage() {
                   <li key={f.id}>
                     <a href={`#${f.id}`}>
                       <span className="prod-index__name">{f.name}</span>
-                      <span className="prod-index__for">{f.audience}</span>
+                      <span className="prod-index__mission">{f.mission}</span>
                     </a>
                   </li>
                 ))}

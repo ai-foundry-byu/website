@@ -2562,6 +2562,8 @@ export const DATA_PAGE = {
 export type FoundryProduct = {
   id: string
   name: string
+  /** What the product is for, in the hero list. An aim, never a claim about results. */
+  mission: string
   line: string
   audience: string
   points: string[]
@@ -2595,6 +2597,7 @@ export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
   {
     id: "french-80-20",
     name: "French 80/20",
+    mission: "Connect people across cultures through language",
     line: "A French course that starts with the words people use most",
     audience: "People learning French",
     points: [
@@ -2611,6 +2614,7 @@ export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
   {
     id: "smarter-sheet-music",
     name: "Smarter Sheet Music",
+    mission: "Help more people experience the joy of playing music",
     line: "Piano arrangements with everything a new reader needs printed on the page",
     audience: "Beginner and intermediate pianists",
     points: [
@@ -2627,6 +2631,7 @@ export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
   {
     id: "alberticad",
     name: "AlbertiCAD",
+    mission: "Make good homes faster to build, less expensive and available to more people",
     line: "House design on real ground, through drawings, cost, permit and construction",
     audience: "Home buyers, designers, engineers and builders",
     points: [
@@ -2643,6 +2648,7 @@ export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
   {
     id: "la-grandville",
     name: "La Grandville",
+    mission: "Help people understand the economy well enough to steer it for good",
     line: "An economics textbook and a working model of an economy in one app",
     audience: "People studying economics",
     points: [
