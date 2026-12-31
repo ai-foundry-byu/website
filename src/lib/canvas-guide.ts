@@ -11,7 +11,7 @@ export const CANVAS_FILES =
 
 export const PLUGIN_NAME = "Canvas Course Builder.zip"
 /** Bump PLUGIN_VERSION with each new zip, so the storage cache cannot serve an older copy. */
-export const PLUGIN_VERSION = "0.3.1"
+export const PLUGIN_VERSION = "0.4.0"
 export const PLUGIN_URL = `${CANVAS_FILES}/canvas-course-builder.zip?v=${PLUGIN_VERSION}&download=${encodeURIComponent(PLUGIN_NAME)}`
 export const CHEAT_SHEET_URL = `${CANVAS_FILES}/canvas-with-chatgpt-quick-start.pdf`
 export const CALENDAR_URL = "https://academiccalendar.byu.edu/"
