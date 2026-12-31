@@ -6,6 +6,8 @@ Vercel project: `website` in `sdmurffs-projects`.
 
 ## Changes reach `main` by pull request (read this before you push)
 
+**Scott Murff (`sdmurff`) is exempt** and pushes straight to `main`, with no pull request or video. This section is for everyone else.
+
 Since 2026-11-19 `main` is protected. Every change goes out as a pull request
 that someone other than its author approves (Scott, or another collaborator),
 with two checks passing: **Build & Lint** (`ci.yml`) and **Demo video**
