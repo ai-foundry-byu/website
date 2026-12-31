@@ -34,8 +34,11 @@ export default function ProductsPage() {
                 {FOUNDRY_PRODUCTS.map((f) => (
                   <li key={f.id}>
                     <a href={`#${f.id}`}>
-                      <span className="prod-index__name">{f.name}</span>
-                      <span className="prod-index__mission">{f.mission}</span>
+                      <Image src={f.logo} alt="" width={56} height={56} className="prod-index__logo" />
+                      <span className="prod-index__text">
+                        <span className="prod-index__name">{f.name}</span>
+                        <span className="prod-index__mission">{f.mission}</span>
+                      </span>
                     </a>
                   </li>
                 ))}
