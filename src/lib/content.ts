@@ -985,6 +985,18 @@ export const NAV_CLIENTS: NavGroup = {
   ],
 }
 
+/** The products the Foundry builds and runs (/products). Each item goes to its section on the page. */
+export const NAV_PRODUCTS: NavGroup = {
+  label: "Products",
+  overview: { label: "Overview", sub: "What the Foundry builds and runs", href: "/products" },
+  items: [
+    { label: "French 80/20", sub: "Learn French", href: "/products#french-80-20", icon: "language" },
+    { label: "Smarter Sheet Music", sub: "Piano arrangements", href: "/products#smarter-sheet-music", icon: "music" },
+    { label: "AlbertiCAD", sub: "House design", href: "/products#alberticad", icon: "home" },
+    { label: "La Grandville", sub: "Economics app and textbook", href: "/products#la-grandville", icon: "chart--network" },
+  ],
+}
+
 /** The five options under the two credit loads (2026-12-18, the student guide and the application). */
 export const NAV_STUDENTS: NavGroup = {
   label: "For students",
@@ -1011,7 +1023,7 @@ export const NAV_ABOUT: NavGroup = {
   ],
 }
 
-export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
+export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_PRODUCTS, NAV_STUDENTS, NAV_ABOUT]
 
 /**
  * The footer's pages (redesign 2026-12-17): Roadmap and the October update are off it (both pages
@@ -1020,6 +1032,7 @@ export const NAV_GROUPS: NavGroup[] = [NAV_CLIENTS, NAV_STUDENTS, NAV_ABOUT]
  */
 export const NAV_ALL: NavLink[] = [
   { label: "Examples of our work", href: "/work" },
+  { label: "Products", href: "/products" },
   { label: "Our approach", href: "/approach" },
   { label: "For students", href: "/students" },
   { label: "For clients", href: "/clients" },
@@ -1924,7 +1937,7 @@ export const LANE_PAGES: Record<LaneSlug, LanePage> = {
       "Second-year MBAs and undergraduate juniors and seniors who want to build with AI while their " +
       "semester is full with courses, a job or recruiting. Each product has a team of three: a " +
       "Senior Product Manager and two Product Managers. The products are ones the Foundry runs for " +
-      "years: the Learning Harness, the client delivery harness, and the AI Foundry website and app. " +
+      "years: French 80/20, Smarter Sheet Music, AlbertiCAD and La Grandville. " +
       "A faculty advisor works with each team.",
     fit: [
       "You have built something another person uses.",
@@ -2538,3 +2551,105 @@ export const DATA_PAGE = {
   closing: "Engagement-specific terms are in the client guide we send after a first conversation.",
   commercialTerms: "https://www.anthropic.com/legal/commercial-terms",
 }
+
+/* ────────────────────────────────────────────────────────────
+   /products: the products the Foundry builds and runs itself (2026-12-31).
+   /work is evidence for clients and keeps client and builder products; this page is for the
+   people who would use a Foundry product. Every fact restates the product's own live site.
+   Smarter Sheet Music copy never says "AI".
+   ──────────────────────────────────────────────────────────── */
+
+export type FoundryProduct = {
+  id: string
+  name: string
+  line: string
+  audience: string
+  points: string[]
+  runsOn: string
+  today: string
+  site: NavLink
+  image: string
+  imageAlt: string
+}
+
+export const PRODUCTS_PAGE = {
+  heading: "Foundry products",
+  lead: "Four products the AI Foundry builds and runs, alongside its work for clients",
+  students: {
+    title: "Build a Foundry product",
+    body: "In Winter 2027, student teams take on these products for 3 credits. A faculty advisor works with each team.",
+    cta: { label: "The Foundry product option", href: "/students/products" },
+  },
+  clients: {
+    title: "Build one with us",
+    body: "Foundry teams also build products for organizations. Each team is led by BYU faculty.",
+    cta: { label: "Ways to work with us", href: "/clients" },
+  },
+}
+
+export const FOUNDRY_PRODUCTS: FoundryProduct[] = [
+  {
+    id: "french-80-20",
+    name: "French 80/20",
+    line: "A French course that starts with the words people use most",
+    audience: "People learning French",
+    points: [
+      "Words ranked by how often they appear in 65 million words of French films and novels",
+      "Dialogues on topics you pick, and classic French novels",
+      "Speech recognition that scores every attempt",
+    ],
+    runsOn: "Web and iPhone",
+    today: "Free to start",
+    site: { label: "Visit french8020.com", href: "https://french8020.com" },
+    image: "/showcase/product-french-80-20.jpg",
+    imageAlt: "The French 80/20 home page",
+  },
+  {
+    id: "smarter-sheet-music",
+    name: "Smarter Sheet Music",
+    line: "Piano arrangements with everything a new reader needs printed on the page",
+    audience: "Beginner and intermediate pianists",
+    points: [
+      "Every song in two levels, beginner and intermediate",
+      "Finger numbers, note names and pedal marked",
+      "Officially licensed, through Sheet Music Direct",
+    ],
+    runsOn: "Web",
+    today: "First two songs coming soon to Sheet Music Direct",
+    site: { label: "Visit smartersheetmusic.com", href: "https://smartersheetmusic.com" },
+    image: "/showcase/product-smarter-sheet-music.jpg",
+    imageAlt: "The Smarter Sheet Music home page, with a marked-up line of Silent Night",
+  },
+  {
+    id: "alberticad",
+    name: "AlbertiCAD",
+    line: "House design on real ground, through drawings, cost, permit and construction",
+    audience: "Home buyers, designers, engineers and builders",
+    points: [
+      "Loads the ground, sun and public records for the spot you choose",
+      "Design by hand in 2D and 3D, or ask for a change in words",
+      "Works out structure, drawing sheets and cost from the same house",
+    ],
+    runsOn: "Web",
+    today: "For early decisions. Plans are conceptual, not a permit set",
+    site: { label: "Visit alberticad.com", href: "https://alberticad.com" },
+    image: "/showcase/product-alberticad.jpg",
+    imageAlt: "AlbertiCAD showing its example house in 3D on a wooded site",
+  },
+  {
+    id: "la-grandville",
+    name: "La Grandville",
+    line: "An economics textbook and a working model of an economy in one app",
+    audience: "People studying economics",
+    points: [
+      "Every balance sheet in an economy on one screen",
+      "Step through each transaction and see what it changes",
+      "Build an economy from zero, starting with one person",
+    ],
+    runsOn: "Web, no account needed",
+    today: "Introduction and first nine chapters are written",
+    site: { label: "Visit lagrandville.com", href: "https://lagrandville.com" },
+    image: "/showcase/product-la-grandville.jpg",
+    imageAlt: "La Grandville showing who owes whom in an example economy",
+  },
+]

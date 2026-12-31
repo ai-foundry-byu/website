@@ -24,6 +24,10 @@ import {
   UserFollow,
   Education,
   Email,
+  Language,
+  Music,
+  Home,
+  ChartNetwork,
   type CarbonIconType,
 } from "@carbon/icons-react"
 
@@ -66,6 +70,11 @@ const ICONS: Record<string, CarbonIconType> = {
   "user--follow": UserFollow,
   education: Education,
   email: Email,
+  /* the Foundry products (2026-12-31) */
+  language: Language,
+  music: Music,
+  home: Home,
+  "chart--network": ChartNetwork,
 }
 
 export function Icon({
