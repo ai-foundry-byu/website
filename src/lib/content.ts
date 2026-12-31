@@ -2579,7 +2579,7 @@ export const PRODUCTS_PAGE = {
   /** The Foundry's purpose, then how this lane serves it. Names no product, so it holds as the
    *  portfolio grows (Scott, 2026-12-31). */
   lead: PURPOSE.replace(/\.$/, ""),
-  why: "Foundry Products are one way we do that.",
+  why: "We are building a portfolio of products that we hope will do that.",
   portfolio: "Our initial portfolio includes",
   students: {
     title: "Build a Foundry Product",
